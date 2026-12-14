@@ -28,7 +28,7 @@ const CARTES_CHERES: Array[String] = [
 ]
 
 const FIN_SCENE := "res://end_screen/end_screen.tscn"
-const PLAYER_PATH := "res://character_creation/Data/out/created_player.tres"
+const PLAYER_PATH := "user://created_player.tres"
 
 var card_view_scene: PackedScene = preload("res://cards/CardView.tscn")
 var manager: CardManager

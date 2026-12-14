@@ -120,14 +120,14 @@ func _on_confirm_pressed()->void:
 	if player == null:
 		return
 		
-	var div_err := DirAccess.make_dir_recursive_absolute("res://character_creation/Data/out")
+	var div_err := DirAccess.make_dir_recursive_absolute("user://")
 	
 	if div_err != OK:
 		push_error("Unable to create folder: %s" % error_string(div_err))
 		confirm_button.disabled = false
 		return
 		
-	var save_err := ResourceSaver.save(player.copy(), "res://character_creation/Data/out/created_player.tres")
+	var save_err := ResourceSaver.save(player.copy(), "user://created_player.tres")
 	if save_err != OK:
 		push_error("Unable to save player: %s" % error_string(save_err))
 		confirm_button.disabled = false;

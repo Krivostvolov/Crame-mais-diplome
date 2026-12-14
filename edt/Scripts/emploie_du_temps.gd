@@ -181,7 +181,7 @@ func _planifier_sieste() -> void:
 	remplir_jour(lendemain, sans_cours)
 	# On memorise les effets reellement appliques, pour pouvoir les annuler si la carte est retiree
 	entree_sieste["appliques"] = card_panel.valider_placement(sieste)
-	card_panel.afficher_message("Nuit blanche : demain matin, tu sèches les cours.")
+	card_panel.afficher_message("Demain matin, tu sèches les cours (sieste).")
 
 ## Appelé quand le joueur valide la semaine (numero = 1 à 5, l'EDT compte à partir de 0)
 func _on_semaine_changee(numero: int) -> void:
