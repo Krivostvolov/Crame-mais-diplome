@@ -8,8 +8,13 @@ extends Panel
 
 ## Descriptions affichées au survol. Clé = id de l'effet (StringName), à compléter.
 const DESCRIPTIONS_EFFETS: Dictionary = {
-	&"disciplined": "tu tiens tes engagements plus facilement.",
-	&"motivated": "tu as de l'énergie pour t'investir dans tes activités.",
+	&"disciplined" : "Discipline : pertes de santé mentale -50 %",
+	&"undisciplined" : "Faible discipline : pertes de santé mentale +50 %",
+	&"motivated" : "Motivation : gains d'intelligence +50 %",
+	&"unmotivated" : "Faible motivation : gains d'intelligence -50 %",
+	&"resilient" : "Endurance : tu peux aller au deuxième cours après une nuit blanche",
+	&"delicate" : "Faible endurance",
+	&"run-down" : "Toutes tes caractéristiques sont réduites de 1"
 }
 
 var _buffs: Array = []
@@ -25,6 +30,8 @@ func _ready() -> void:
 func afficher(joueur: Player) -> void:
 	if joueur == null:
 		return
+	joueur.refresh_buffs()
+	joueur.refresh_debuffs()
 	_buffs = _lire_liste(joueur, "buffs")
 	_debuffs = _lire_liste(joueur, "debuffs")
 	_lbl_ressources.text = "Ressources financières : %d" % joueur.money
@@ -61,9 +68,16 @@ func _cacher_popup() -> void:
 	_popup.visible = false
 
 ## Stat sur 10 -> 5 étoiles
-func _etoiles(v: int) -> String:
-	var n := clampi(roundi(v / 2.0), 0, 5)
-	return "★".repeat(n) + "☆".repeat(5 - n)
+func _etoiles(v: float) -> String:
+	var points := clampi(roundi(v), 0, 10)
+	var pleines := points / 2
+	var demi := points % 2 == 1
+	var vides := 5 - pleines - (1 if demi else 0)
+	var s := "★".repeat(pleines)
+	if demi:
+		s += "⯪"
+	s += "☆".repeat(vides)
+	return s
 
 func _effets(liste: Array) -> String:
 	if liste.is_empty():

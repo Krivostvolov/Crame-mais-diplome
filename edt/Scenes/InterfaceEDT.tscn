@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://baxrll0xbymjm"]
 
-[ext_resource type="Theme" path="res://Design/themes/theme_commun.tres" id="9_theme"]
-
 [ext_resource type="PackedScene" uid="uid://bxm724nsas88g" path="res://edt/Scenes/EmploieDuTemps.tscn" id="1_grille"]
 [ext_resource type="Script" uid="uid://bh53j8g71ovt8" path="res://edt/Scripts/panel_cartes.gd" id="2_cartes"]
 [ext_resource type="PackedScene" uid="uid://disxvaf18q23l" path="res://edt/Scenes/PanelInfos.tscn" id="3_infos"]
+[ext_resource type="Theme" uid="uid://bx18p6aeshkao" path="res://Design/themes/theme_commun.tres" id="9_theme"]
 
 [sub_resource type="StyleBoxFlat" id="Style_normal"]
 bg_color = Color(0.85, 0.89, 0.97, 1)
@@ -56,13 +55,13 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [node name="InterfaceEDT" type="Panel" unique_id=1732953448]
-theme = ExtResource("9_theme")
-theme_type_variation = &"ScreenBackground"
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("9_theme")
+theme_type_variation = &"ScreenBackground"
 
 [node name="Marges" type="MarginContainer" parent="." unique_id=2142342344]
 layout_mode = 1
@@ -75,7 +74,6 @@ theme_override_constants/margin_left = 6
 theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 6
-
 
 [node name="Colonne" type="VBoxContainer" parent="Marges" unique_id=1013936235]
 layout_mode = 2
