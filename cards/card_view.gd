@@ -48,6 +48,7 @@ func setup(c: ActionCard) -> void:
 	_description.text = card.description
 	_effects.text = card.format_effects()
 	_button.text = "Placer"
+	tooltip_text = CardTips.pour(card.id)
 
 	var style := StyleBoxFlat.new()
 	style.bg_color = couleur_pour(card)
