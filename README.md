@@ -10,6 +10,16 @@ Sensibiliser les étudiants à la santé mentale et au bien-être étudiant apr�
 
 Jeu de gestion d'emploi du temps par cartes, sur cinq semaines. Le joueur crée d'abord son personnage, puis il place chaque semaine des cartes d'actions (réviser, faire du sport, sortir entre amis, travailler, faire des démarches...) dans une grille de créneaux de 30 minutes. Chaque carte modifie les caractéristiques du personnage : santé mentale, intelligence, endurance, discipline, motivation et argent. L'objectif est d'arriver au bout des cinq semaines avec son diplôme, sans s'épuiser. Le jeu est équilibré pour qu'aucune stratégie extrême (tout réviser, ne faire que du sport, ne rien faire) ne permette de réussir : il faut alterner travail, repos et argent.
 
+## Captures
+
+| Menu principal | Création du personnage |
+| --- | --- |
+| ![Menu principal](docs/captures/menu.png) | ![Création du personnage](docs/captures/creation.png) |
+
+| Emploi du temps | Fin de partie |
+| --- | --- |
+| ![Emploi du temps](docs/captures/edt.png) | ![Fin de partie](docs/captures/fin.png) |
+
 ## Comment jouer
 
 1. Menu principal : « Commencer ».
