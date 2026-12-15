@@ -6,7 +6,6 @@
 script = ExtResource("1_card")
 id = &"reviser"
 title = "Réviser"
-beginnig = 20
 end_limit = 28
 duration_hours = 4
 max_per_week = 5

@@ -52,3 +52,32 @@ func copy()->Player:
 		buffs,
 		debuffs
 	)
+
+func refresh_buffs()-> void:
+	var conditional:Array[StringName] = []
+	
+	if discipline > 7:
+		conditional.append(&"disciplined")
+		
+	if motivation > 7:
+		conditional.append(&"motivated")
+		
+	if endurance > 7:
+		conditional.append(&"resilient")
+	buffs = conditional
+	
+func refresh_debuffs()-> void:
+	var conditional : Array[StringName] = []
+	
+	if discipline < 4:
+		conditional.append(&"undisciplined")
+		
+	if motivation < 4:
+		conditional.append(&"unmotivated")
+		
+	if endurance < 4:
+		conditional.append(&"delicate")
+		
+	if mental_health < 3:
+		conditional.append(&"run-down")
+	debuffs = conditional
