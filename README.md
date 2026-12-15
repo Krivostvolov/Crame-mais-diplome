@@ -41,6 +41,43 @@ La touche F11 active le plein écran.
 - Oleksii Dovbysh : menu principal, création du personnage, sons et thème graphique.
 - Mounir Chargui : cartes d'actions, retrait des cartes et écran de fin.
 
+## Documentation
+
+- `DESCRIPTION.md` : objectifs pédagogiques, description du jeu, actions du joueur, informations renvoyées au joueur, création du personnage.
+- `CONVENTIONS.md` : conventions de code, de nommage et de travail avec Git.
+- `LICENSE` et `THIRD_PARTY_NOTICES.txt` : licence du jeu et crédits des composants tiers.
+
+## Développement
+
+Outils : Godot 4.7 (rendu Compatibility), GDScript, Git et GitLab.
+
+### Ajouter une carte
+
+1. Dans Godot, créer une ressource `ActionCard` dans `cards/Data/` (clic droit, Nouvelle ressource).
+2. Remplir ses champs : `id`, `title`, jours autorisés (`allowed_days`, 0 = lundi), premier créneau (`beginnig`), limite de fin (`end_limit`), durée (`duration_hours`, en créneaux de 30 minutes), nombre de placements par semaine (`max_per_week`) et effets (`effect_*`). Le créneau 0 correspond à 8h.
+3. Ajouter le chemin de la carte à la liste `CARD_PATHS` de `edt/Scripts/panel_cartes.gd`.
+
+### Ajouter un profil
+
+1. Créer une ressource `PlayerRole` dans `character_creation/Data/` (valeurs de départ, argent, portrait, description).
+2. L'ajouter au tableau `Roles` de la scène `character_creation/UI/character_creation.tscn` (inspecteur).
+3. Utiliser son `id` dans le champ `profile` d'une carte pour la réserver à ce profil.
+
+### Modifier les cours
+
+Les cours sont décrits dans `edt/Scripts/EDTData.gd` : un dictionnaire par semaine, avec pour chaque jour (0 = lundi) une liste de cours (`debut` en créneaux, `duree`, `nom`). Les semaines 2 à 5 reprennent par défaut les cours de la semaine 1 ; pour en définir d'autres, ajouter une entrée dans `emploie_du_temps` (clé 1 pour la semaine 2, et ainsi de suite).
+
+### Autres points d'entrée
+
+- Règles de fin de partie et score : `cards/Logic/game_result.gd`.
+- Effets des buffs et des débuffs sur les cartes : `cards/Logic/action_card.gd`.
+- Sons : `SoundFX.play_effect()` (autoload) et `MusicPlayer` pour la musique.
+- Le personnage créé est enregistré dans `user://created_player.tres`, hors du dépôt.
+
+## Procédure de travail avec Git
+
+Chaque ajout est développé sur sa propre branche, testé dans Godot, puis intégré dans `main` par une merge request relue et approuvée par un autre membre de l'équipe. Les commits sont courts et décrits en français. Les tâches sont suivies dans les issues et le milestone « Livraison finale 18/12/2026 » du GitLab. Les conventions complètes sont dans `CONVENTIONS.md`.
+
 ## Licence et crédits
 
 Logiciel sous licence d'utilisation propriétaire : voir le fichier `LICENSE`. Les composants tiers (moteur Godot, sous licence MIT) sont crédités dans `THIRD_PARTY_NOTICES.txt`.
