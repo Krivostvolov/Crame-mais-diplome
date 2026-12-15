@@ -13,3 +13,9 @@ Prérequis, sur un PC Windows : Inno Setup 6.3 ou plus récent (https://jrsoftwa
 1. Exporter le jeu pour Windows depuis Godot, puis copier `CrameMaisDiplome.exe` et `CrameMaisDiplome.pck` dans `installer/build/`.
 2. Ouvrir `installer/CrameMaisDiplome.iss` avec Inno Setup, puis menu Build, Compile.
 3. L'installateur `CrameMaisDiplome-Setup.exe` est créé dans `installer/sortie/`.
+
+## Tout reconstruire en une commande
+
+Le jeu évolue jusqu'au gel du code : après chaque changement, refaire les livrables avec une seule commande. Elle exporte Linux et Windows depuis la branche en cours, crée les archives zip et le paquet .deb, et affiche les empreintes des fichiers.
+
+Les fichiers sont créés dans `~/exports/`. L'installateur Windows se recompile ensuite sur un PC Windows avec le nouvel exécutable (voir plus haut).
