@@ -1,3 +1,52 @@
+# Cramé mais Diplômé : description du jeu
+
+Cramé mais Diplômé est un jeu sérieux 2D, en français, qui se joue seul sur cinq semaines de vie étudiante. Cette page décrit les objectifs pédagogiques, le type de jeu, les actions du joueur et les informations que le jeu lui renvoie. La partie sur la création du personnage se trouve plus bas.
+
+## Objectifs pédagogiques
+
+Parmi les objectifs du cahier des charges, nous en avons retenu quatre :
+
+1. **Sensibiliser à la santé mentale et au bien-être des étudiants.** La santé mentale est une jauge que le joueur doit protéger : elle baisse avec le travail, les démarches, la fatigue et le manque d'argent, et la partie s'arrête si elle tombe à zéro.
+2. **Faire découvrir les difficultés liées à la mobilité et à la migration étudiante.** Le profil d'étudiant étranger commence avec d'autres valeurs et doit faire une démarche obligatoire à la préfecture chaque semaine à partir de la semaine 2.
+3. **Montrer l'effet de la précarité financière.** Un loyer est prélevé chaque semaine. Quand l'argent tombe à zéro, un job devient obligatoire et les repas à la maison et les sorties sont bloqués.
+4. **Faire comprendre qu'il faut arbitrer entre réussite scolaire et bien-être.** Chaque carte a un gain et un coût : réviser fait progresser l'intelligence mais fatigue, le ménage et les sorties soulagent le moral mais coûtent de l'intelligence, une nuit blanche rapporte beaucoup mais fait sécher les cours du lendemain.
+
+## Description du jeu
+
+**Genre :** jeu sérieux de gestion d'emploi du temps par cartes, au tour par tour (un tour = une semaine), dans un décor de vie étudiante.
+
+**Déroulement :** menu principal, création du personnage, puis cinq semaines à organiser. Chaque semaine, le joueur place des cartes d'actions dans une grille de 7 jours découpée en créneaux de 30 minutes, de 8h à 23h, autour des cours déjà inscrits. Quand tout est placé, il valide la semaine. À la fin de la cinquième semaine, il passe les examens et la partie se termine.
+
+**Personnage :** trois profils (étudiant natif, étranger ou résident) avec cinq caractéristiques (santé mentale, intelligence, endurance, discipline, motivation) et de l'argent. Certaines valeurs débloquent des bonus ou des malus : par exemple, une forte discipline réduit les pertes de santé mentale.
+
+**Cartes :** réviser, faire du sport, sortir entre amis, repas maison, faire le ménage, job étudiant, job en restauration, nuit blanche, et des cartes obligatoires (inscription, chercher un logement, aller à la préfecture pour les étudiants étrangers). Chaque carte a des jours et des horaires autorisés, une durée, un nombre de placements par semaine et des effets sur les caractéristiques. Après une nuit blanche, une sieste remplace les cours du lendemain matin.
+
+**Fins :** abandon (santé mentale à zéro), échec académique, diplômé épuisé, diplômé serein. Un score permet de comparer les parties.
+
+## Actions du joueur
+
+- **Créer son personnage :** choisir un profil, répartir les points sur les caractéristiques, puis confirmer.
+- **Placer une carte :** cliquer sur « Placer » sous une carte. Elle est posée au premier créneau libre autorisé du jour affiché.
+- **Retirer une carte :** cliquer sur une carte posée dans la grille. Ses effets sont annulés et elle redevient disponible (sauf la sieste, qui est automatique).
+- **Changer de jour :** utiliser les flèches ‹ et › sous la grille.
+- **Valider la semaine :** cliquer sur le bouton de validation, possible quand les cartes obligatoires sont placées. À la dernière semaine, le bouton devient « Passer les examens ».
+- **Lire les effets actifs :** survoler la zone des buffs et débuffs de la barre du haut.
+- **Régler le son :** musique et effets sonores depuis les paramètres du menu principal.
+- **Plein écran :** touche F11 pendant la partie.
+- **Rejouer :** bouton de l'écran de fin, qui ramène au menu principal.
+
+## Informations renvoyées au joueur
+
+- **Barre du haut :** les cinq caractéristiques en étoiles, les ressources financières, et les buffs et débuffs actifs (leur description s'affiche au survol).
+- **Sur chaque carte :** le titre, les jours, les horaires et la durée autorisés, le nombre de placements restants, et les effets chiffrés sur les caractéristiques.
+- **Dans la grille :** les cours, les pauses et les cartes posées avec leurs effets.
+- **Messages à l'écran :** carte refusée (mauvais jour ou horaire, plus de place, place gardée pour une carte obligatoire), carte retirée, sieste après une nuit blanche, loyer payé, passage en job obligatoire.
+- **Bouton de semaine :** il indique s'il reste des cartes obligatoires à placer, la semaine à valider ou le passage des examens.
+- **Création du personnage :** compteur de points restants, liste des effets actifs, notifications quand un buff ou un débuff apparaît ou disparaît.
+- **Fin de partie :** le titre de la fin obtenue, un message, le score et les valeurs finales (santé mentale, intelligence, argent).
+
+---
+
 # Création de personnage
 
 La scène [character_creation.tscn](character_creation/UI/character_creation.tscn) est ouverte par le bouton « Commencer » du menu principal. Dans Godot, lancer le projet avec **F5**, choisir un rôle, puis répartir les points à l’aide des curseurs. La confirmation enregistre le personnage dans `user://created_player.tres`, hors du dépôt. Ce fichier sert de modèle aux autres scènes.
