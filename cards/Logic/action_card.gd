@@ -23,10 +23,9 @@ const STAT_LABELS: Dictionary[StringName, String] = {
 @export var profile: StringName = &""  # vide = concerne tous les profils
 
 @export_group("Placement")
-@export var beginnig: int = 1  # premier créneau où la carte peut commencer (0 = 8h, 20 = 18h, 28 = 22h)
+@export var beginnig: int = 0  # premier créneau où la carte peut commencer (0 = 8h, 20 = 18h, 28 = 22h)
 @export var end_limit: int = 30  # la carte doit se terminer avant ce créneau
 @export var duration_hours: int = 1  # durée en créneaux de 30 min
-@export var allowed_days: Array[int] = []  # 0 = lundi ... 6 = dimanche ; vide = tous les jours
 @export var max_per_week: int = 1  # nombre de placements possibles par semaine
 @export_range(1, 5) var first_week: int = 1
 @export var recurring: bool = true  # true = revient chaque semaine dès first_week ; false = uniquement à first_week
@@ -90,9 +89,6 @@ func _apply_modifiers(stat_id: StringName, amount: int, target_player: Player) -
 			amount = int(round(amount * 0.5))
 	return amount
 
-func is_allowed_on_day(day: int) -> bool:
-	return allowed_days.is_empty() or allowed_days.has(day)
-
 ## Effets lisibles, une ligne par stat (ex : "Santé mentale +1")
 func format_effects() -> String:
 	var lines: Array[String] = []
@@ -113,14 +109,6 @@ static func slot_to_text(slot: int) -> String:
 		return "%dh" % heures
 	return "%dh30" % heures
 
-func format_days() -> String:
-	if allowed_days.is_empty():
-		return "Tous les jours"
-	var noms: PackedStringArray = []
-	for jour in allowed_days:
-		noms.append(JOURS_COURTS[jour])
-	return "/".join(noms)
-
 func format_window() -> String:
 	if end_limit >= NB_CRENEAUX and end_limit - beginnig > duration_hours:
 		return "dès %s" % slot_to_text(beginnig)
@@ -134,4 +122,4 @@ func format_duration() -> String:
 
 ## Ex : "Lun/Mar/Mer/Jeu · 22h-23h · 1h"
 func format_placement() -> String:
-	return "%s · %s · %s" % [format_days(), format_window(), format_duration()]
+	return "%s · %s" % [format_window(), format_duration()]
