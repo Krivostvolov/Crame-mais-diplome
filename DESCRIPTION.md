@@ -38,12 +38,12 @@ Parmi les objectifs du cahier des charges, nous en avons retenu quatre :
 ## Informations renvoyées au joueur
 
 - **Barre du haut :** les cinq caractéristiques en étoiles, les ressources financières, et les buffs et débuffs actifs (leur description s'affiche au survol).
-- **Sur chaque carte :** le titre, les jours, les horaires et la durée autorisés, le nombre de placements restants, et les effets chiffrés sur les caractéristiques.
+- **Sur chaque carte :** le titre, les jours, les horaires et la durée autorisés, le nombre de placements restants, et les effets chiffrés sur les caractéristiques. Une info-bulle (survol de la carte) explique en une phrase pourquoi cette action aide ou coûte.
 - **Dans la grille :** les cours, les pauses et les cartes posées avec leurs effets.
 - **Messages à l'écran :** carte refusée (mauvais jour ou horaire, plus de place, place gardée pour une carte obligatoire), carte retirée, sieste après une nuit blanche, loyer payé, passage en job obligatoire.
 - **Bouton de semaine :** il indique s'il reste des cartes obligatoires à placer, la semaine à valider ou le passage des examens.
 - **Création du personnage :** compteur de points restants, liste des effets actifs, notifications quand un buff ou un débuff apparaît ou disparaît.
-- **Fin de partie :** le titre de la fin obtenue, un message, le score et les valeurs finales (santé mentale, intelligence, argent).
+- **Fin de partie :** le titre de la fin obtenue, un message, le score, les valeurs finales (santé mentale, intelligence, argent) et un bilan pédagogique qui explique ce que la partie montre selon le profil et les choix du joueur.
 
 ---
 
