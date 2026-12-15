@@ -10,10 +10,11 @@ config_version=5
 
 [application]
 
-config/name="Crame mais Diplome"
+config/name="Cramé mais Diplômé"
 run/main_scene="uid://d2jvrb1a735rp"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://cef0hk6ynenbq"
+config/windows_native_icon="res://Design/crame_mais_diplome.ico"
 
 [autoload]
 
@@ -24,6 +25,7 @@ MusicPlayer="*uid://cqrwk3q0pnxb3"
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

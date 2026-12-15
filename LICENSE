@@ -1,0 +1,37 @@
+LICENCE D'UTILISATION DU LOGICIEL « CRAMÉ MAIS DIPLÔMÉ »
+Version 1.0 - 2026
+
+Copyright (c) 2026 Les 3 (trois) Mousquetaires : Erza Lushtaku, Oleksii Dovbysh, Mounir Chargui.
+Tous droits réservés.
+
+Le présent texte est un contrat de licence entre les titulaires des droits (le « Concédant ») et toute personne qui installe ou utilise le jeu « Cramé mais Diplômé » (l'« Utilisateur »). Le « Logiciel » désigne le jeu, son code, ses textes, ses images, ses sons et sa documentation.
+
+Article 1 - Concession
+Le Concédant concède à l'Utilisateur une licence personnelle, non exclusive, non cessible, non sous-licenciable et mondiale, d'utiliser le Logiciel sur ses appareils personnels, sans limitation de durée sauf résiliation (article 7). Cette licence est un droit d'usage : elle ne transfère aucun droit de propriété sur le Logiciel.
+
+Article 2 - Restrictions
+Sauf autorisation écrite du Concédant, l'Utilisateur s'interdit de :
+a) copier, distribuer, vendre, louer, prêter ou mettre en ligne le Logiciel ;
+b) modifier le Logiciel ou créer une œuvre dérivée ;
+c) extraire ou réutiliser le code, les textes, les images ou les sons du Logiciel ;
+d) contourner toute mesure de protection du Logiciel ;
+e) utiliser le Logiciel à des fins commerciales.
+Le code source n'est pas fourni.
+
+Article 3 - Droits reconnus par la loi
+Les restrictions de l'article 2 s'appliquent sous réserve des droits que la loi reconnaît à l'utilisateur légitime d'un logiciel, notamment : réaliser une copie de sauvegarde, accomplir les actes nécessaires à l'utilisation du Logiciel et étudier son fonctionnement.
+
+Article 4 - Propriété intellectuelle
+Le Logiciel est protégé par le droit d'auteur. Le Concédant en conserve tous les droits, qui ne sont pas expressément concédés ici.
+
+Article 5 - Composants tiers
+Le Logiciel embarque des composants tiers, notamment le moteur Godot Engine (licence MIT), qui restent soumis à leurs propres licences. Leurs notices figurent dans le fichier THIRD_PARTY_NOTICES.txt et dans l'écran « Crédits et licences » du jeu. Aucune clause de la présente licence ne limite les droits que ces licences accordent sur ces composants.
+
+Article 6 - Garantie et responsabilité
+Dans les limites permises par la loi, le Logiciel est fourni en l'état, sans garantie d'absence d'erreur. Ces stipulations ne limitent pas les droits que la loi garantit au consommateur.
+
+Article 7 - Résiliation
+En cas de manquement à la présente licence, le droit d'usage prend fin automatiquement et l'Utilisateur supprime toutes les copies du Logiciel.
+
+Article 8 - Droit applicable
+La présente licence est soumise au droit français.

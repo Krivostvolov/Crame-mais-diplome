@@ -19,6 +19,7 @@ theme_override_constants/separation = 8
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 size_flags_horizontal = 3
+tooltip_text = "Fais glisser le curseur pour modifier cette caractéristique. Chaque niveau coûte 1 point."
 max_value = 10.0
 value = 6.0
 
