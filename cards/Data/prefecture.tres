@@ -12,4 +12,5 @@ end_limit = 9
 duration_hours = 9
 first_week = 2
 effect_mental_health = -4
+recurring = false
 metadata/_custom_type_script = "uid://c37mgy6b0bscs"

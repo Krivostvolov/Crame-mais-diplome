@@ -2,7 +2,7 @@ class_name GameResult
 extends RefCounted
 
 ## Valeurs provisoires, à valider avec l'équipe
-const SEUIL_REUSSITE: int = 5  # intelligence minimale pour valider l'année
+const SEUIL_REUSSITE: int = 6  # intelligence minimale pour valider l'année
 const SEUIL_SEREIN: int = 6    # santé mentale minimale pour finir "serein"
 
 ## Dernier résultat calculé, lu par l'écran de fin (end_screen/end_screen.tscn)
