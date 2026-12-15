@@ -11,3 +11,6 @@ Thumbs.db
 *.tmp
 *.log
 *.swp
+# Installateurs : fichiers fabriqués, pas versionnés
+installer/build/
+installer/sortie/
