@@ -18,6 +18,9 @@ static func calculer_score(joueur: Player) -> int:
 
 ## Calcule la fin de partie, la mémorise dans dernier_resultat et la retourne
 static func evaluer(joueur: Player) -> Dictionary:
+	var profil: String = ""
+	if joueur.role != null:
+		profil = str(joueur.role.id)
 	var fin: String
 	var message: String
 	if est_abandon(joueur):
@@ -38,6 +41,7 @@ static func evaluer(joueur: Player) -> Dictionary:
 		"score": calculer_score(joueur),
 		"sante": joueur.mental_health,
 		"intelligence": joueur.intelligence,
-		"argent": joueur.money
+		"argent": joueur.money,
+		"profil": profil
 	}
 	return dernier_resultat
