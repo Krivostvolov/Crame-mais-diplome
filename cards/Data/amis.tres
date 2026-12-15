@@ -6,9 +6,7 @@
 script = ExtResource("1_card")
 id = &"amis"
 title = "Sortir entre amis"
-beginnig = 20
 duration_hours = 6
-allowed_days = Array[int]([4, 5])
 max_per_week = 2
 effect_mental_health = 2
 effect_intelligence = -2

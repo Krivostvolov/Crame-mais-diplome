@@ -6,7 +6,6 @@
 script = ExtResource("1_card")
 id = &"sport"
 title = "Séance de sport"
-beginnig = 20
 end_limit = 26
 duration_hours = 2
 max_per_week = 3
