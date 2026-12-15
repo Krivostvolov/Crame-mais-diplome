@@ -58,5 +58,5 @@ func _ready() -> void:
 	_button.pressed.connect(_on_bouton_pressed)
 
 func _on_bouton_pressed():
-	print("clic : nom carte = %s" % [_title.text])
+	SoundFX.play_effect()
 	card_clicked.emit(self)

@@ -35,6 +35,8 @@ func update_view(value : int, minn: int, maxx: int,points: int, editable : bool 
 	_minimum_value = minn
 	_maximum_allowed = mini(maxx, value + points)
 	
+	bar.tooltip_text =("Minimum pour cette classe : %d\nChaque niveau supplémentaire coûte 1 point"%_minimum_value)
+	
 	bar.min_value = 0
 	bar.max_value = maxx
 	bar.editable = editable

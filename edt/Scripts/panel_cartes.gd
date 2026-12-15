@@ -28,7 +28,7 @@ const CARTES_CHERES: Array[String] = [
 ]
 
 const FIN_SCENE := "res://end_screen/end_screen.tscn"
-const PLAYER_PATH := "res://character_creation/Data/out/created_player.tres"
+const PLAYER_PATH := "user://created_player.tres"
 
 var card_view_scene: PackedScene = preload("res://cards/CardView.tscn")
 var manager: CardManager
@@ -42,6 +42,10 @@ var _partie_finie: bool = false
 
 func _ready() -> void:
 	player = _charger_joueur()
+	# Une nouvelle partie repart toujours avec des jobs non obligatoires
+	for chemin_job in ["res://cards/Data/job_weekday.tres", "res://cards/Data/job_weekend.tres"]:
+		var carte_job: ActionCard = load(chemin_job)
+		carte_job.is_mandatory = false
 
 	var profile: StringName = &""
 	if player.role != null:
@@ -125,12 +129,14 @@ func _on_valider_semaine() -> void:
 	_print_stats("Début semaine %d" % semaine)
 
 	player.money -= 100
+	var message: String = "Loyer payé (-100 €). Argent : %d €." % player.money
 	var card_weekday: ActionCard = load("res://cards/Data/job_weekday.tres")
 	var card_weekend: ActionCard = load("res://cards/Data/job_weekend.tres")
 	if player.money <= 0:
 		var card: ActionCard = card_weekday if player.role.id == "Étudiant etranger" else card_weekend
 		if not card.is_mandatory:
 			card.is_mandatory = true
+			message = "Plus d'argent : un job devient obligatoire, repas et sorties sont bloqués."
 			_effet_precartie(true)
 			player.mental_health -= 2
 	else:
@@ -138,10 +144,14 @@ func _on_valider_semaine() -> void:
 			card_weekday.is_mandatory = false
 			card_weekend.is_mandatory = false
 			_effet_precartie(false)
+			message = "Tu as de nouveau de l'argent : le job n'est plus obligatoire."
 			player.mental_health += 2
 
+	player.mental_health = clampi(player.mental_health, 0, ActionCard.STAT_MAX)
 	joueur_modifie.emit(player)
 	_maj_bouton_semaine()
+	afficher_message(message)
+	_verifier_game_over()
 
 ## ajoute ou supprime la capacite a poser les actions qui coutent de l'argent
 func _effet_precartie(suppression: bool) -> void:
