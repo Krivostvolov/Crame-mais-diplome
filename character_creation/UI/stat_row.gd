@@ -8,7 +8,8 @@ var _current_value : int = 0
 var _minimum_value : int = 0
 var _maximum_allowed : int = 10
 
-@onready var stat_name : Label = $StatName
+@onready var stat_name : Label = $StatHeader/StatName
+@onready var stat_icon : TextureRect = $StatHeader/StatIcon
 @onready var bar: HSlider = $Controls/Bar
 @onready var marker : ColorRect = $Controls/Bar/minMarker
 @onready var value_label: Label = $Controls/Value
@@ -28,6 +29,7 @@ func _ready()->void:
 func setup(id: StringName, title : String)->void:
 	stat_id= id
 	stat_name.text = title
+	stat_icon.texture = load("res://Design/icons/%s.svg" % stat_id)
 
 ## updates UI after changes
 func update_view(value : int, minn: int, maxx: int,points: int, editable : bool = true)->void:

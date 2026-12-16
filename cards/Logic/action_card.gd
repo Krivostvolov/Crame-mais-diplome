@@ -79,14 +79,14 @@ func retirer_effets(target_player: Player, appliques: Dictionary) -> void:
 func _apply_modifiers(stat_id: StringName, amount: int, target_player: Player) -> int:
 	if stat_id == &"mental_health" and amount < 0:
 		if target_player.buffs.has(&"disciplined"):
-			amount = int(round(amount * 0.5))
+			amount = mini(amount + 1, 0)  # discipliné : chaque perte est réduite de 1
 		elif target_player.debuffs.has(&"undisciplined"):
-			amount = int(round(amount * 1.5))
+			amount -= 1  # peu discipliné : chaque perte est augmentée de 1
 	elif stat_id == &"intelligence" and amount > 0:
 		if target_player.buffs.has(&"motivated"):
-			amount = int(round(amount * 1.5))
+			amount += 1  # motivé : chaque gain est augmenté de 1
 		elif target_player.debuffs.has(&"unmotivated"):
-			amount = int(round(amount * 0.5))
+			amount = maxi(amount - 1, 0)  # peu motivé : chaque gain est réduit de 1
 	return amount
 
 ## Effets lisibles, une ligne par stat (ex : "Santé mentale +1")

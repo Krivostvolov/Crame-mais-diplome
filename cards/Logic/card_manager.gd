@@ -38,20 +38,7 @@ func set_cartes_cheres_actives(actif: bool) -> void:
 
 func get_available_cards() -> Array[ActionCard]:
 	var result: Array[ActionCard] = []
-	# Si une carte job est obligatoire, on masque l'autre
-	var weekday_mandatory := false
-	var weekend_mandatory := false
-	for c in _all_cards:
-		if c.resource_path == "res://cards/Data/job_weekday.tres":
-			weekday_mandatory = c.is_mandatory
-		elif c.resource_path == "res://cards/Data/job_weekend.tres":
-			weekend_mandatory = c.is_mandatory
-
 	for card in _all_cards:
-		if card.resource_path == "res://cards/Data/job_weekday.tres" and weekend_mandatory:
-			continue
-		if card.resource_path == "res://cards/Data/job_weekend.tres" and weekday_mandatory:
-			continue
 		if _matches_week_and_profile(card) and get_remaining(card) > 0:
 			result.append(card)
 	return result
@@ -76,6 +63,10 @@ func unplace_card(card: ActionCard, target_player: Player, appliques: Dictionary
 	card.retirer_effets(target_player, appliques)
 	_placed_counts[card.id] = maxi(int(_placed_counts.get(card.id, 0)) - 1, 0)
 	availability_changed.emit()
+
+## Combien de fois la carte a déjà été placée cette semaine
+func get_placed_count(card_id: StringName) -> int:
+	return int(_placed_counts.get(card_id, 0))
 
 func is_card_placed(card_id: StringName) -> bool:
 	return int(_placed_counts.get(card_id, 0)) > 0
@@ -110,5 +101,3 @@ func _matches_week_and_profile(card: ActionCard) -> bool:
 		week_ok = _current_week == card.first_week
 	var profile_ok: bool = card.profile == &"" or card.profile == _current_profile
 	return week_ok and profile_ok
-	
-	

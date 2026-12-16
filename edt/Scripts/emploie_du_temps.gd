@@ -26,8 +26,6 @@ var edt_data: EDTData = EDTData.new()
 ## Carte choisie dans le panneau, en attente d'un clic sur une case (null = aucune)
 var _carte_en_main: ActionCard = null
 
-@export var _nb_cours_supp: int = 0
-
 var _modele: Dictionary = {}
 var _colonnes: Array[Panel] = []
 var _slot_h: float = 16.0
@@ -105,7 +103,7 @@ func remplir_jour(jour: int, cours_du_jour: Array) -> void:
 			cellule.setup_carte(c["action"], taille)
 
 # ---------------------------------------------------------------------------
-#  Sélection d'une carte (1er clic) puis clic sur une case (2e clic)
+# Sélection d'une carte (1er clic) puis clic sur une case (2e clic)
 # ---------------------------------------------------------------------------
 
 ## 1er clic : le joueur a cliqué sur une carte du panneau. Un 2e clic sur la même carte l'abandonne
@@ -129,7 +127,7 @@ func _maj_aide() -> void:
 		_label_aide.text = "Place « %s » : clique sur la case de départ (%s) · clic droit ou Échap pour annuler" % [
 			_carte_en_main.title, _carte_en_main.format_window()]
 	else:
-		_label_aide.text = "Semaine %d · Choisis une carte, puis une case · Clique sur un cours ou une carte posée pour le retirer" % [
+		_label_aide.text = "Semaine %d · Choisis une carte, puis un créneau libre · Clique sur une carte posée pour la retirer" % [
 			semaine_active + 1]
 
 ## Toute la souris sur la grille arrive ici (les cellules laissent passer les clics)
@@ -152,19 +150,19 @@ func _on_colonne_input(event: InputEvent, jour: int) -> void:
 		_deselectionner()
 
 func _on_clic_case(jour: int, slot: int) -> void:
-	# Une carte est en main : on la pose ici (par-dessus un cours si besoin)
+	# Une carte est en main : on essaie de la poser ici
 	if _carte_en_main != null:
 		_poser_carte(_carte_en_main, jour, slot)
 		return
 
-	# Sinon : un clic retire ce qui se trouve sur la case
+	# Sinon : un clic sur une carte posée la retire. Les cours, eux, ne se suppriment pas.
 	var entree := _entree_a(jour, slot)
 	if entree.is_empty():
 		return
 	if entree["type"] == 1:
 		_retirer_carte_posee(jour, entree)
 	elif String(entree["nom"]).strip_edges() != "":
-		_supprimer_cours(jour, entree)
+		card_panel.afficher_message("Un cours ne se supprime pas. Seules les démarches obligatoires peuvent prendre sa place.")
 
 ## Entrée (carte de préférence, sinon cours) qui occupe le créneau "slot" du jour, ou {}
 func _entree_a(jour: int, slot: int) -> Dictionary:
@@ -179,8 +177,15 @@ func _cours_du_jour(jour: int) -> Array:
 	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
 	return semaine.get(jour, [])
 
+## Vrai si une entrée de la liste chevauche le cours "c"
+func _place_prise(entrees: Array, c: Dictionary) -> bool:
+	for e in entrees:
+		if _chevauche(e, c):
+			return true
+	return false
+
 # ---------------------------------------------------------------------------
-#  Aperçu sous la souris
+# Aperçu sous la souris
 # ---------------------------------------------------------------------------
 
 func _maj_apercu(jour: int, slot: int) -> void:
@@ -194,9 +199,9 @@ func _maj_apercu(jour: int, slot: int) -> void:
 		duree = _carte_en_main.duration_hours
 		valide = plan["ok"]
 	else:
-		# Sans carte en main : on surligne en rouge ce qu'un clic retirerait
+		# Sans carte en main : on surligne en rouge la carte qu'un clic retirerait
 		var entree := _entree_a(jour, slot)
-		if entree.is_empty() or (entree["type"] == 0 and String(entree["nom"]).strip_edges() == ""):
+		if entree.is_empty() or entree["type"] != 1:
 			_cacher_apercu()
 			return
 		debut = entree["debut"]
@@ -213,11 +218,12 @@ func _cacher_apercu() -> void:
 		_apercu.hide()
 
 # ---------------------------------------------------------------------------
-#  Poser une carte
+# Poser une carte
 # ---------------------------------------------------------------------------
 
-## Calcule où la carte atterrit si on clique sur "slot" du jour.
-## Renvoie {ok, debut, message, entree}. Les cours recouverts sont remplacés ; une autre carte bloque.
+## Calcule où la carte atterrit si on clique sur "slot" du jour. Renvoie {ok, debut, message, entree}.
+## Règles : une même carte une seule fois par jour ; une autre carte bloque ;
+## un cours ne peut être remplacé que par une carte obligatoire (démarche) ; une pause peut être remplacée.
 func _planifier(action: ActionCard, jour: int, slot: int) -> Dictionary:
 	var duree: int = action.duration_hours
 	var fin_max: int = mini(action.end_limit, NB_CRENEAUX)
@@ -229,6 +235,17 @@ func _planifier(action: ActionCard, jour: int, slot: int) -> Dictionary:
 		refus["message"] = "« %s » ne peut pas se placer ici (%s)." % [action.title, action.format_window()]
 		return refus
 
+	# Une nuit blanche a besoin d'un lendemain dans la semaine (la sieste)
+	if action.name_effect == "nuit_blanche" and jour >= JOURS - 1:
+		refus["message"] = "Pas de nuit blanche le vendredi : la sieste du lendemain n'entrerait pas dans la semaine."
+		return refus
+
+	# Une même carte une seule fois par jour
+	for c in _cours_du_jour(jour):
+		if c["type"] == 1 and c["action"] == action:
+			refus["message"] = "« %s » est déjà posée ce jour-là : une seule fois par jour." % action.title
+			return refus
+
 	# Si la carte dépasse de la plage, on la recale pour qu'elle tienne
 	debut = clampi(slot, action.beginnig, fin_max - duree)
 	refus["debut"] = debut
@@ -236,11 +253,13 @@ func _planifier(action: ActionCard, jour: int, slot: int) -> Dictionary:
 	var remplaces: Array = []
 	for c in _cours_du_jour(jour):
 		if c["debut"] < debut + duree and c["debut"] + c["duree"] > debut:
-			if c["type"] == 0:
-				remplaces.append(c)
-			else:
+			if c["type"] == 1:
 				refus["message"] = "« %s » occupe déjà cette place : retire-la d'abord." % c["nom"]
 				return refus
+			if String(c["nom"]).strip_edges() != "" and not action.is_mandatory:
+				refus["message"] = "Pas pendant un cours : choisis un créneau libre (pause, début de journée, soirée)."
+				return refus
+			remplaces.append(c)
 
 	var entree := {
 		"debut": debut,
@@ -276,7 +295,10 @@ func _poser_carte(action: ActionCard, jour: int, slot: int) -> void:
 	if card_panel.partie_terminee():
 		return  # game over : la scène de fin prend le relais
 	_deselectionner()
-	if action.name_effect == "nuit_blanche" or action.name_effect == "job":
+	_recalculer_cours_manques()  # les cours recouverts par une démarche comptent comme manqués
+	if card_panel.partie_terminee():
+		return
+	if action.name_effect == "nuit_blanche":
 		_planifier_sieste(action, jour)
 
 func _refuser(action: ActionCard, message: String) -> void:
@@ -304,7 +326,7 @@ func _trouver_creneau_libre(cours: Array, debut: int, fin: int, duree: int) -> i
 
 ## Évite de bloquer la partie : après "candidate" (posée sur "jour_candidat"), chaque obligatoire
 ## en attente doit encore pouvoir se placer sur au moins un jour. Seules les autres cartes comptent
-## comme obstacles : une carte peut toujours être posée par-dessus un cours.
+## comme obstacles : une démarche obligatoire peut toujours être posée par-dessus un cours.
 func _garde_place_pour_obligatoires(candidate: Dictionary, jour_candidat: int) -> bool:
 	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
 	for obligatoire in card_panel.manager.get_pending_mandatory_cards():
@@ -323,7 +345,9 @@ func _garde_place_pour_obligatoires(candidate: Dictionary, jour_candidat: int) -
 			return false
 	return true
 
-## Le lendemain commence par une Sieste qui prend la place des cours du matin
+## Le lendemain commence par une Sieste qui prend la place des cours du matin.
+## Après une nuit blanche : une personne endurante tient jusqu'au deuxième cours,
+## une personne fragile sèche toute la journée.
 func _planifier_sieste(source: ActionCard, jour: int) -> void:
 	var lendemain: int = jour + 1
 	if lendemain >= JOURS:
@@ -332,13 +356,18 @@ func _planifier_sieste(source: ActionCard, jour: int) -> void:
 	var sieste: ActionCard = load(SIESTE_PATH)
 	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
 	var cours: Array = semaine.get(lendemain, [])
-	# Apres une nuit blanche, une personne endurante tient jusqu'au deuxieme cours
+
 	var limite: int = sieste.end_limit
 	var duree: int = sieste.duration_hours
-	var tient_le_coup: bool = source.name_effect == "nuit_blanche" and card_panel.player.buffs.has(&"resilient")
-	if tient_le_coup:
+	var message: String = "Demain matin, tu sèches les cours (sieste)."
+	if source.name_effect == "nuit_blanche" and card_panel.player.buffs.has(&"resilient"):
 		limite = DEUXIEME_COURS
 		duree = DEUXIEME_COURS
+		message = "Nuit blanche : demain tu sèches le premier cours, mais tu tiens jusqu'au deuxième."
+	elif source.name_effect == "nuit_blanche" and card_panel.player.debuffs.has(&"delicate"):
+		limite = NB_CRENEAUX
+		message = "Nuit blanche : tu es trop fragile, tu sèches toute la journée de demain."
+
 	var sans_cours: Array = cours.filter(func(c): return not (c["type"] == 0 and c["debut"] < limite))
 	var debut: int = _trouver_creneau_libre(sans_cours, sieste.beginnig, limite, duree)
 	if debut == -1:
@@ -348,17 +377,14 @@ func _planifier_sieste(source: ActionCard, jour: int) -> void:
 	sans_cours.append(entree_sieste)
 	semaine[lendemain] = sans_cours
 	remplir_jour(lendemain, sans_cours)
-	# On memorise les effets reellement appliques, pour pouvoir les annuler si la carte est retiree
+	# On mémorise les effets réellement appliqués, pour pouvoir les annuler si la carte est retirée
 	entree_sieste["appliques"] = card_panel.valider_placement(sieste)
 	if card_panel.partie_terminee():
 		return
-	if tient_le_coup:
-		card_panel.afficher_message("Nuit blanche : demain tu sèches le premier cours, mais tu tiens jusqu'au deuxième.")
-	else:
-		card_panel.afficher_message("Demain matin, tu sèches les cours (sieste).")
+	card_panel.afficher_message(message)
 
 # ---------------------------------------------------------------------------
-#  Semaines
+# Semaines
 # ---------------------------------------------------------------------------
 
 ## Appelé quand le joueur valide la semaine (numero = 1 à 5, l'EDT compte à partir de 0)
@@ -368,7 +394,7 @@ func _on_semaine_changee(numero: int) -> void:
 		edt_data.emploie_du_temps[semaine_active] = _creer_semaine_vierge()
 	_remplir_tous_les_jours()
 	_deselectionner()
-	card_panel.set_cours_manques(_nb_cours_supp)
+	card_panel.nouvelle_semaine()  # le compteur de cours manqués repart de zéro
 
 ## Nouvelle semaine = copie du modèle de départ (cours de la semaine 0), sans les cartes
 func _creer_semaine_vierge() -> Dictionary:
@@ -395,19 +421,21 @@ func _style_plein(fond: Color, bordure: Color, rayon: int, epaisseur: int) -> St
 	return s
 
 # ---------------------------------------------------------------------------
-#  Retirer ce qui est déjà dans la grille
+# Cours manqués (cours recouverts par une démarche obligatoire)
 # ---------------------------------------------------------------------------
 
-## Clic sur un cours (sans carte en main) : il disparaît de cette semaine seulement
-## (les semaines suivantes repartent du modèle de départ)
-func _supprimer_cours(jour: int, entree: Dictionary) -> void:
-	SoundFX.play_effect()
-	var cours: Array = _cours_du_jour(jour)
-	cours.erase(entree)
-	remplir_jour(jour, cours)
-	card_panel.afficher_message("Cours « %s » supprimé." % entree["nom"])
-	_nb_cours_supp += 1
-	card_panel.set_cours_manques(_nb_cours_supp)
+## Compte les cours manqués de la semaine et laisse le panneau en déduire la perte d'intelligence.
+## Le total est recalculé à chaque fois : tout reste réversible.
+func _recalculer_cours_manques() -> void:
+	var total: int = 0
+	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
+	for jour in JOURS:
+		for e in semaine.get(jour, []):
+			if e["type"] == 1:
+				for c in e.get("remplaces", []):
+					if String(c["nom"]).strip_edges() != "":
+						total += 1
+	card_panel.set_cours_manques(total)
 
 ## Clic sur une carte posée : on la retire (effets annulés, carte de nouveau disponible)
 ## et les cours qu'elle recouvrait reviennent si leur place est libre
@@ -422,8 +450,8 @@ func _retirer_carte_posee(jour: int, entree: Dictionary) -> void:
 	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
 
 	var retire_sieste := false
-	if action.name_effect == "nuit_blanche" or action.name_effect == "job":
-		retire_sieste = _retirer_sieste_liee(semaine, jour, entree)
+	if action.name_effect == "nuit_blanche":
+		retire_sieste = _retirer_sieste_liee(semaine, jour)
 
 	# Retirer la carte d'origine
 	var cours: Array = semaine.get(jour, [])
@@ -434,6 +462,7 @@ func _retirer_carte_posee(jour: int, entree: Dictionary) -> void:
 	_restaurer_cours_remplaces(cours, entree)
 	remplir_jour(jour, cours)
 	card_panel.retirer_carte(action, entree.get("appliques", {}))
+	_recalculer_cours_manques()
 
 	if retire_sieste:
 		card_panel.afficher_message("« %s » retirée (avec la sieste du lendemain)." % action.title)
@@ -446,16 +475,11 @@ func _chevauche(a: Dictionary, b: Dictionary) -> bool:
 ## Remet les cours que la carte avait recouverts (sauf si autre chose occupe maintenant leur place)
 func _restaurer_cours_remplaces(cours: Array, entree: Dictionary) -> void:
 	for c in entree.get("remplaces", []):
-		var libre := true
-		for autre in cours:
-			if _chevauche(autre, c):
-				libre = false
-				break
-		if libre:
+		if not _place_prise(cours, c):
 			cours.append(c)
 
 ## Retire la carte "sieste" du lendemain et renvoie true si trouvée.
-func _retirer_sieste_liee(semaine: Dictionary, jour: int, entree_origine: Dictionary) -> bool:
+func _retirer_sieste_liee(semaine: Dictionary, jour: int) -> bool:
 	var jour_sieste := jour + 1
 	if jour_sieste >= JOURS:
 		return false
@@ -468,13 +492,15 @@ func _retirer_sieste_liee(semaine: Dictionary, jour: int, entree_origine: Dictio
 			_remettre_cours_du_matin(cours_lendemain, jour_sieste, int(e.get("limite", a.end_limit)))
 			remplir_jour(jour_sieste, cours_lendemain)
 			card_panel.retirer_carte(a, e.get("appliques", {}))
-			_nb_cours_supp -= 1
-			card_panel.set_cours_manques(_nb_cours_supp)
 			return true
 	return false
 
-## Remet les cours du matin que la sieste avait remplaces (copies depuis le modele de depart)
+## Remet les cours que la sieste avait remplacés (copies du modèle de départ),
+## sauf ceux dont la place est maintenant prise
 func _remettre_cours_du_matin(cours: Array, jour: int, limite: int) -> void:
 	for c in _modele.get(jour, []):
-		if c["debut"] < limite:
-			cours.append(c.duplicate())
+		if c["debut"] >= limite:
+			continue
+		var copie: Dictionary = c.duplicate()
+		if not _place_prise(cours, copie):
+			cours.append(copie)

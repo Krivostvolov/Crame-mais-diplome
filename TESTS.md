@@ -5,8 +5,18 @@ Objectif : au moins 30 parties complètes (10 par membre), tous profils confondu
 ## Protocole
 
 - Lancer le jeu depuis le menu principal, créer un personnage, puis jouer les 5 semaines jusqu'à l'écran de fin (ou jusqu'à l'abandon).
-- Varier les profils (natif, étranger, résident) et les stratégies (tout réviser, équilibrer, nuits blanches, jobs...).
+- Varier les profils (natif, étranger, résident) et les stratégies (équilibrée, tout réviser, sport et révisions en boucle, nuits blanches, jobs, ne rien faire...).
 - Noter chaque partie dans le tableau, et tout bug rencontré avec la façon de le reproduire.
+
+## Comportements attendus
+
+| Stratégie | Résultat attendu |
+| --- | --- |
+| Ne rien faire | échec académique ou abandon |
+| Sport et révisions en boucle | épuisement ou abandon avant la fin |
+| Tout réviser, sans repos | abandon |
+| Fête et sorties uniquement | échec académique |
+| Jeu varié (repos, repas, job quand l'argent baisse, au moins 2 révisions par semaine) | diplôme |
 
 ## Parties jouées
 
