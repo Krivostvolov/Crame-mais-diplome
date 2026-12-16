@@ -157,20 +157,6 @@ theme_override_font_sizes/font_size = 11
 text = "20h00"
 horizontal_alignment = 2
 
-[node name="H21" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=873215882]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 11
-text = "21h00"
-horizontal_alignment = 2
-
-[node name="H22" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=940882041]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 11
-text = "22h00"
-horizontal_alignment = 2
-
 [node name="ZoneJours" type="Control" parent="Contenu/Tableau" unique_id=920916218]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -373,18 +359,6 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_ligne")
 
 [node name="L20" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=586689762]
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
-theme_override_styles/panel = SubResource("Style_ligne")
-
-[node name="L21" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=1098457904]
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
-theme_override_styles/panel = SubResource("Style_ligne")
-
-[node name="L22" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=399461648]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
