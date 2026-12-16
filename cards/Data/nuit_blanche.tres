@@ -10,4 +10,5 @@ beginnig = 24
 duration_hours = 2
 effect_intelligence = 4
 effect_motivation = 4
+name_effect = "sieste"
 metadata/_custom_type_script = "uid://c37mgy6b0bscs"
