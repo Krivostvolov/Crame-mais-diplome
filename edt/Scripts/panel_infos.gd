@@ -104,8 +104,8 @@ func _etoiles(v: float) -> String:
 	var vides := 5 - pleines - (1 if demi else 0)
 	var s := "★".repeat(pleines)
 	if demi:
-		s += "⯪"
-	s += "☆".repeat(vides)
+		s += "[color=#8fa0c8]★[/color]"  # demi-etoile : etoile pleine plus claire (la police de l IUT n a pas le caractere demi-etoile)
+	s += "[color=#9aa0a6]" + "☆".repeat(vides) + "[/color]"  # etoiles vides en gris
 	return s
 
 func _effets(liste: Array) -> String:
