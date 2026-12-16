@@ -4,8 +4,8 @@ extends RichTextLabel
 const PENCIL_SVG := """
 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
   <g fill="none" stroke="#fff" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M3 21l1.2-5.3L16.5 3.4a2.1 2.1 0 0 1 3 0l1.1 1.1a2.1 2.1 0 0 1 0 3L8.3 19.8Z"/>
-    <path d="M14.4 5.5l4.1 4.1M4.2 15.7l4.1 4.1"/>
+	<path d="M3 21l1.2-5.3L16.5 3.4a2.1 2.1 0 0 1 3 0l1.1 1.1a2.1 2.1 0 0 1 0 3L8.3 19.8Z"/>
+	<path d="M14.4 5.5l4.1 4.1M4.2 15.7l4.1 4.1"/>
   </g>
 </svg>
 """

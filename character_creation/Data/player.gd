@@ -1,17 +1,47 @@
 class_name Player
 extends Resource
 
+const STAT_IDS: Array[StringName] = [
+	&"mental_health",
+	&"intelligence",
+	&"endurance",
+	&"discipline",
+	&"motivation"
+]
+
 @export var role: PlayerRole
 
-@export var mental_health : int
-@export var intelligence : int
-@export var endurance : int
-@export var discipline : int
-@export var motivation : int
+@export var mental_health : int :
+	set(value):
+		mental_health = value
+		refresh_effects()
+		
+@export var intelligence : int :
+	set(value):
+		intelligence = value
+		refresh_effects()
+		
+@export var endurance : int :
+	set(value):
+		endurance = value
+		refresh_effects()
+		
+@export var discipline : int:
+	set(value):
+		discipline = value
+		refresh_effects()
+		
+@export var motivation : int:
+	set(value):
+		motivation = value
+		refresh_effects()
+		
 @export var money : int
 
-@export var buffs : Array[StringName]
-@export var debuffs : Array[StringName]
+@export var buffs : Array[StringName] = []
+@export var debuffs : Array[StringName] = []
+
+var _initializing := true
 
 func _init(
 	selected_role : PlayerRole = null,
@@ -30,6 +60,54 @@ func _init(
 	
 	buffs = active_buffs.duplicate()
 	debuffs = active_debuffs.duplicate()
+	
+	_initializing = false
+	
+	if not stats.is_empty():
+		refresh_effects()
+
+func _set_effect(effects: Array[StringName], id: StringName, active: bool)->void:
+	if active:
+		if not effects.has(id):
+			effects.append(id)
+	else:
+		effects.erase(id)		
+
+func refresh_effects()->void:
+	if _initializing:
+		return
+		
+	# Buffs
+	_set_effect(buffs, &"disciplined", discipline > 7)
+	_set_effect(buffs, &"motivated", motivation > 7)
+	_set_effect(buffs, &"resilient", endurance > 7)
+	_set_effect(buffs, &"quick-witted", intelligence > 8)
+	
+	# Debuffs
+	_set_effect(debuffs, &"undisciplined", discipline < 4)
+	_set_effect(debuffs, &"unmotivated", motivation < 4)
+	_set_effect(debuffs, &"delicate", endurance < 4)
+	_set_effect(debuffs, &"run-down", mental_health < 3)
+	
+	
+func get_stat(stat_id: StringName)->int:
+	if not STAT_IDS.has(stat_id):
+		push_error("Unknown stat : %s"%stat_id)
+		return 0
+	return get(stat_id)
+	
+func change_stat(stat_id: StringName, amount: int)->bool:
+	if not STAT_IDS.has(stat_id):
+		return false
+		
+	set(stat_id, get_stat(stat_id) + amount)
+	return true
+	
+func has_buff(id: StringName)->bool:
+	return buffs.has(id)
+	
+func has_debuff(id: StringName)->bool:
+	return debuffs.has(id)
 
 func copy()->Player:
 	var stats: Dictionary[StringName, int]={
@@ -44,6 +122,8 @@ func copy()->Player:
 	
 	if role != null:
 		role_copy = role.duplicate(true) as PlayerRole
+		
+	
 	
 	return Player.new(
 		role_copy,
