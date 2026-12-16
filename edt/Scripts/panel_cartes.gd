@@ -18,12 +18,15 @@ var CARD_PATHS: Array[String] = [
 	"res://cards/Data/logement.tres",
 	"res://cards/Data/job.tres",
 	"res://cards/Data/repas.tres",
+	"res://cards/Data/courses_semaine.tres",
+	"res://cards/Data/rediger_cv.tres",
 ]
 
 var _cartes_cheres_actives: bool = true
 const CARTES_CHERES: Array[String] = [
 	"res://cards/Data/repas.tres",
 	"res://cards/Data/amis.tres",
+	"res://cards/Data/courses_semaine.tres",
 ]
 
 const FIN_SCENE := "res://end_screen/end_screen.tscn"
@@ -42,6 +45,7 @@ var _carte_selectionnee: ActionCard = null  # carte en attente d'un clic sur la 
 
 var _cours_manques: int = 0           # cours manqués cette semaine (comptés par l'emploi du temps)
 var _intel_perdue_semaine: int = 0    # points d'intelligence réellement perdus cette semaine à cause d'eux
+var _cv_cree: bool = false
 
 # Ces trois éléments sont dans la scène InterfaceEDT.tscn (noms uniques)
 @onready var _cards: VBoxContainer = %Cartes
@@ -196,6 +200,9 @@ func _on_valider_semaine() -> void:
 
 	var job: ActionCard = load("res://cards/Data/job.tres")
 	if player.money <= 0:
+		if not _cv_cree:
+			var card_cv: ActionCard = load("res://cards/Data/rediger_cv.tres")
+			card_cv.is_mandatory = true
 		if not job.is_mandatory:
 			job.is_mandatory = true
 			message = "Plus d'argent : un job devient obligatoire, repas et sorties sont bloqués."
@@ -221,6 +228,76 @@ func _effet_precartie(suppression: bool) -> void:
 	manager.set_cartes_cheres_actives(_cartes_cheres_actives)
 	_populate()
 	_maj_bouton_semaine()
+
+func _appliquer_effet_stat(effet: Dictionary) -> void:
+	var stat: StringName = effet["stat"]
+	var delta: int = effet["delta"]
+	match stat:
+		&"mental_health":
+			player.mental_health = clampi(player.mental_health + delta, 0, ActionCard.STAT_MAX)
+		&"intelligence":
+			player.intelligence = clampi(player.intelligence + delta, 0, ActionCard.STAT_MAX)
+		&"endurance":
+			player.endurance = clampi(player.endurance + delta, 0, ActionCard.STAT_MAX)
+		&"discipline":
+			player.discipline = clampi(player.discipline + delta, 0, ActionCard.STAT_MAX)
+		&"motivation":
+			player.motivation = clampi(player.motivation + delta, 0, ActionCard.STAT_MAX)
+
+const STATS_JOUEUR: Array[StringName] = [
+	&"mental_health", &"intelligence", &"endurance", &"discipline", &"motivation"
+]
+
+## Effets des buffs / debuffs sur les cartes posées.
+## Facteur appliqué aux PERTES (delta < 0) ou aux GAINS (delta > 0) d'une stat.
+const MULTIPLICATEURS_PERTES: Dictionary = {
+	&"disciplined": {"stat": &"mental_health", "facteur": 0.5},
+	&"undisciplined": {"stat": &"mental_health", "facteur": 1.5},
+}
+const MULTIPLICATEURS_GAINS: Dictionary = {
+	&"motivated": {"stat": &"intelligence", "facteur": 1.5},
+	&"unmotivated": {"stat": &"intelligence", "facteur": 0.5},
+}
+## « run-down » : -1 sur chaque caractéristique modifiée par la carte
+const MALUS_RUN_DOWN: int = 1
+
+# Suppléments appliqués par carte (pile), pour pouvoir les annuler si on retire la carte
+var _supplements_par_carte: Dictionary = {}
+
+func _stats_joueur() -> Dictionary:
+	var stats: Dictionary = {}
+	for stat in STATS_JOUEUR:
+		stats[stat] = player.get(stat)
+	return stats
+
+func _a_effet(effet: StringName) -> bool:
+	return player.buffs.has(effet) or player.debuffs.has(effet)
+
+## Compare les stats avant/après la pose, puis ajoute le supplément dû aux buffs/debuffs.
+## Retourne {stat: supplément réellement appliqué} (utilisé pour l'annulation).
+func _appliquer_effets_a_la_pose(avant: Dictionary) -> Dictionary:
+	var supplements: Dictionary = {}
+	for stat in STATS_JOUEUR:
+		var actuel: int = player.get(stat)
+		var delta: int = actuel - avant[stat]
+		if delta == 0:
+			continue
+
+		var facteur: float = 1.0
+		var table: Dictionary = MULTIPLICATEURS_PERTES if delta < 0 else MULTIPLICATEURS_GAINS
+		for effet in table:
+			if table[effet]["stat"] == stat and _a_effet(effet):
+				facteur *= table[effet]["facteur"]
+
+		var voulu: int = roundi(delta * facteur)
+		if _a_effet(&"run-down"):
+			voulu -= MALUS_RUN_DOWN
+
+		var cible: int = clampi(avant[stat] + voulu, 0, ActionCard.STAT_MAX)
+		if cible != actuel:
+			supplements[stat] = cible - actuel
+			player.set(stat, cible)
+	return supplements
 
 ## Game over immédiat si la santé mentale tombe à 0
 func _verifier_game_over() -> void:
@@ -252,8 +329,13 @@ func _make_test_player() -> Player:
 
 func _load_cards() -> Array[ActionCard]:
 	var result: Array[ActionCard] = []
+	var profile: StringName = &""
+	if player != null and player.role != null:
+		profile = player.role.id
 	for path in CARD_PATHS:
 		var card: ActionCard = load(path)
+		if card.profile != &"" and card.profile != profile:
+			continue
 		result.append(card)
 	return result
 
@@ -312,12 +394,19 @@ func valider_placement(card: ActionCard) -> Dictionary:
 		return {}
 	_rafraichir_effets()
 	var appliques: Dictionary = {}
+	var avant: Dictionary = _stats_joueur()
 	if manager.place_card(card, player):
 		appliques = manager.effets_derniere_carte
 		_rafraichir_effets()
+		var supplements: Dictionary = _appliquer_effets_a_la_pose(avant)
+		if not _supplements_par_carte.has(card):
+			_supplements_par_carte[card] = []
+		_supplements_par_carte[card].append(supplements)
 		_print_stats("Après « %s »" % card.title)
 		joueur_modifie.emit(player)
-		_verifier_game_over()
+	if card.id == "rediger_cv" && !_cv_cree:
+		_cv_cree = true
+		card.recurring = false
 	return appliques
 
 ## Retire une carte posée : ses effets sont annulés et elle redevient disponible
@@ -326,7 +415,15 @@ func retirer_carte(card: ActionCard, appliques: Dictionary) -> void:
 		return
 	manager.unplace_card(card, player, appliques)
 	_rafraichir_effets()
+	var pile: Array = _supplements_par_carte.get(card, [])
+	if not pile.is_empty():
+		var supplements: Dictionary = pile.pop_back()
+		for stat in supplements:
+			player.set(stat, clampi(int(player.get(stat)) - supplements[stat], 0, ActionCard.STAT_MAX))
 	_print_stats("Retirée « %s »" % card.title)
+	if card.id == "rediger_cv":
+		_cv_cree = false
+		card.recurring = true
 	joueur_modifie.emit(player)
 
 func _print_stats(label: String) -> void:

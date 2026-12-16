@@ -4,7 +4,7 @@ extends Resource
 ## Valeurs provisoires, à valider avec l'équipe
 const STAT_MIN: int = 0
 const STAT_MAX: int = 10
-const NB_CRENEAUX: int = 30  # une journée = 30 créneaux de 30 min (créneau 0 = 8h00)
+const NB_CRENEAUX: int = 26  # une journée = 26 créneaux de 30 min (créneau 0 = 8h00)
 const JOURS_COURTS: Array[String] = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"]
 const STAT_LABELS: Dictionary[StringName, String] = {
 	&"mental_health": "Santé mentale",
@@ -24,7 +24,7 @@ const STAT_LABELS: Dictionary[StringName, String] = {
 
 @export_group("Placement")
 @export var beginnig: int = 0  # premier créneau où la carte peut commencer (0 = 8h, 20 = 18h, 28 = 22h)
-@export var end_limit: int = 30  # la carte doit se terminer avant ce créneau
+@export var end_limit: int = 26  # la carte doit se terminer avant ce créneau
 @export var duration_hours: int = 1  # durée en créneaux de 30 min
 @export var max_per_week: int = 1  # nombre de placements possibles par semaine
 @export_range(1, 5) var first_week: int = 1
