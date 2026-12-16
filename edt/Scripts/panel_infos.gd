@@ -8,13 +8,13 @@ extends Panel
 
 ## Descriptions affichées au survol. Clé = id de l'effet (StringName), à compléter.
 const DESCRIPTIONS_EFFETS: Dictionary = {
-	&"disciplined" : "Discipline : pertes de santé mentale -50 %",
-	&"undisciplined" : "Faible discipline : pertes de santé mentale +50 %",
-	&"motivated" : "Motivation : gains d'intelligence +50 %",
-	&"unmotivated" : "Faible motivation : gains d'intelligence -50 %",
+	&"disciplined" : "Discipline : chaque perte de santé mentale est réduite de 1",
+	&"undisciplined" : "Faible discipline : chaque perte de santé mentale est augmentée de 1",
+	&"motivated" : "Motivation : chaque gain d'intelligence augmente de 1",
+	&"unmotivated" : "Faible motivation : chaque gain d'intelligence diminue de 1",
 	&"resilient" : "Endurance : tu peux aller au deuxième cours après une nuit blanche",
-	&"delicate" : "Faible endurance",
-	&"run-down" : "Toutes tes caractéristiques sont réduites de 1"
+	&"delicate" : "Faible endurance : après une nuit blanche, tu sèches toute la journée du lendemain",
+	&"run-down" : "Toutes tes caractéristiques baissent de 1 chaque semaine"
 }
 
 var _buffs: Array = []

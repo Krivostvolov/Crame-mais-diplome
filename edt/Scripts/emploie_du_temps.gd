@@ -1,7 +1,7 @@
 extends Control
 
 const CelluleScene = preload("uid://dmpsthcqgyx3l")
-const NB_CRENEAUX := 30
+const NB_CRENEAUX := 26
 const SIESTE_PATH := "res://cards/Data/sieste.tres"
 const JOURS := 5
 const DEUXIEME_COURS := 5  # créneau où commence le deuxième cours du matin
@@ -27,6 +27,9 @@ var edt_data: EDTData = EDTData.new()
 var _carte_en_main: ActionCard = null
 
 @export var _nb_cours_supp: int = 0
+var _nb_cartes_placees : int = 0
+const NB_CARTES_MAX : int = 6
+
 
 var _modele: Dictionary = {}
 var _colonnes: Array[Panel] = []
@@ -250,6 +253,11 @@ func _planifier(action: ActionCard, jour: int, slot: int) -> Dictionary:
 		"action": action,
 		"remplaces": remplaces
 	}
+	
+	if _nb_cartes_placees == NB_CARTES_MAX:
+		refus["message"] = "Vous ne pouvez placer que 6 cartes par semaine."
+		return refus
+	
 	if not _garde_place_pour_obligatoires(entree, jour):
 		refus["message"] = "Garde de la place pour une carte obligatoire."
 		return refus
@@ -261,7 +269,6 @@ func _poser_carte(action: ActionCard, jour: int, slot: int) -> void:
 	if not plan["ok"]:
 		_refuser(action, plan["message"])  # la carte reste en main : on peut réessayer ailleurs
 		return
-
 	SoundFX.play_effect()
 	var entree: Dictionary = plan["entree"]
 	var semaine: Dictionary = edt_data.emploie_du_temps[semaine_active]
@@ -269,12 +276,11 @@ func _poser_carte(action: ActionCard, jour: int, slot: int) -> void:
 	for c in entree["remplaces"]:
 		cours_du_jour.erase(c)
 	cours_du_jour.append(entree)
+	_nb_cartes_placees += 1
 	semaine[jour] = cours_du_jour
 	remplir_jour(jour, cours_du_jour)
 
 	entree["appliques"] = card_panel.valider_placement(action)
-	if card_panel.partie_terminee():
-		return  # game over : la scène de fin prend le relais
 	_deselectionner()
 	if action.name_effect == "nuit_blanche" or action.name_effect == "job":
 		_planifier_sieste(action, jour)
@@ -364,6 +370,7 @@ func _planifier_sieste(source: ActionCard, jour: int) -> void:
 ## Appelé quand le joueur valide la semaine (numero = 1 à 5, l'EDT compte à partir de 0)
 func _on_semaine_changee(numero: int) -> void:
 	semaine_active = numero - 1
+	_nb_cartes_placees = 0
 	if not edt_data.emploie_du_temps.has(semaine_active):
 		edt_data.emploie_du_temps[semaine_active] = _creer_semaine_vierge()
 	_remplir_tous_les_jours()
@@ -431,6 +438,7 @@ func _retirer_carte_posee(jour: int, entree: Dictionary) -> void:
 	if index == -1:
 		return
 	cours.remove_at(index)
+	_nb_cartes_placees -= 1
 	_restaurer_cours_remplaces(cours, entree)
 	remplir_jour(jour, cours)
 	card_panel.retirer_carte(action, entree.get("appliques", {}))
