@@ -3,7 +3,7 @@ extends RefCounted
 
 ## Phrases pédagogiques affichées au survol d'une carte (clé = id de la carte)
 const TIPS: Dictionary = {
-	&"reviser": "Réviser fait progresser l'intelligence et la discipline, mais fatigue : trop de révisions épuisent le moral.",
+	&"reviser": "Réviser fait progresser l'intelligence et la discipline, mais fatigue : trop de révisions épuisent le moral. Il en faut au moins 2 par semaine, sinon tu oublies une partie du cours.",
 	&"sport": "Le sport protège la santé mentale et développe l'endurance, au prix d'un peu de temps.",
 	&"amis": "Voir ses amis soulage le moral, mais ça coûte de l'argent et du temps d'étude.",
 	&"repas": "Bien manger aide le moral et la motivation, mais cuisiner coûte du temps et un peu d'argent.",

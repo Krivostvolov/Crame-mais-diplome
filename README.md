@@ -8,14 +8,24 @@ Sensibiliser les étudiants à la santé mentale et au bien-être étudiant apr�
 
 ## Modèle de jeu
 
-Jeu de gestion d'emploi du temps par cartes, sur cinq semaines. Le joueur crée d'abord son personnage, puis il place chaque semaine des cartes d'actions (réviser, faire du sport, sortir entre amis, travailler, faire des démarches...) dans une grille de créneaux de 30 minutes. Chaque carte modifie les caractéristiques du personnage : santé mentale, intelligence, endurance, discipline, motivation et argent. L'objectif est d'arriver au bout des cinq semaines avec son diplôme, sans s'épuiser.
+Jeu de gestion d'emploi du temps par cartes, sur cinq semaines. Le joueur crée d'abord son personnage, puis il place chaque semaine des cartes d'actions (réviser, faire du sport, sortir entre amis, travailler, faire des démarches...) dans une grille de créneaux de 30 minutes. Chaque carte modifie les caractéristiques du personnage : santé mentale, intelligence, endurance, discipline, motivation et argent. L'objectif est d'arriver au bout des cinq semaines avec son diplôme, sans s'épuiser. Le jeu est équilibré pour qu'aucune stratégie extrême (tout réviser, ne faire que du sport, ne rien faire) ne permette de réussir : il faut alterner travail, repos et argent.
+
+## Captures
+
+| Menu principal | Création du personnage |
+| --- | --- |
+| ![Menu principal](docs/captures/menu.png) | ![Création du personnage](docs/captures/creation.png) |
+
+| Emploi du temps | Fin de partie |
+| --- | --- |
+| ![Emploi du temps](docs/captures/edt.png) | ![Fin de partie](docs/captures/fin.png) |
 
 ## Comment jouer
 
 1. Menu principal : « Commencer ».
 2. Création du personnage : choisir un profil, répartir ses points, puis confirmer. Le profil donne des valeurs de départ et des bonus ou des malus.
-3. Emploi du temps : cliquer sur « Placer » sur une carte pour la poser dans la grille, cliquer sur une carte déjà posée pour la retirer. Les cartes obligatoires (inscription, logement, préfecture pour les étudiants étrangers) doivent être placées avant de valider la semaine.
-4. Une nuit blanche rapporte de l'intelligence et de la motivation, mais le lendemain matin est perdu : une sieste remplace les cours.
+3. Emploi du temps : cliquer sur une carte du panneau, puis sur un créneau libre de la grille pour la poser (clic droit ou Échap pour annuler) ; cliquer sur une carte déjà posée pour la retirer. Les cours ne se suppriment pas, et une carte ne se pose qu'une fois par jour. Les cartes obligatoires (inscription, logement, préfecture pour les étudiants étrangers) doivent être placées avant de valider la semaine.
+4. Une nuit blanche rapporte de l'intelligence et de la motivation, mais le lendemain matin est perdu : une sieste remplace les cours. Chaque nouvelle semaine, le loyer (60 €) et la fatigue (-1 santé mentale) sont prélevés, et moins de 2 révisions dans la semaine font oublier une partie du cours. Toutes les valeurs sont dans `DESCRIPTION.md`.
 5. À la fin de la cinquième semaine, « Passer les examens » affiche la fin de partie et le score. La partie s'arrête plus tôt si la santé mentale tombe à zéro.
 
 La touche F11 active le plein écran.
@@ -46,6 +56,7 @@ La touche F11 active le plein écran.
 - `DESCRIPTION.md` : objectifs pédagogiques, description du jeu, actions du joueur, informations renvoyées au joueur, création du personnage.
 - `CONVENTIONS.md` : conventions de code, de nommage et de travail avec Git.
 - `INSTALL.md` : guide d'installation et d'utilisation (Windows, Linux, depuis les sources).
+- `TESTS.md` : suivi des parties de test.
 - `installer/` : scripts pour fabriquer le paquet .deb et l'installateur Windows.
 - `LICENSE` et `THIRD_PARTY_NOTICES.txt` : licence du jeu et crédits des composants tiers.
 
@@ -56,7 +67,7 @@ Outils : Godot 4.7 (rendu Compatibility), GDScript, Git et GitLab.
 ### Ajouter une carte
 
 1. Dans Godot, créer une ressource `ActionCard` dans `cards/Data/` (clic droit, Nouvelle ressource).
-2. Remplir ses champs : `id`, `title`, jours autorisés (`allowed_days`, 0 = lundi), premier créneau (`beginnig`), limite de fin (`end_limit`), durée (`duration_hours`, en créneaux de 30 minutes), nombre de placements par semaine (`max_per_week`) et effets (`effect_*`). Le créneau 0 correspond à 8h.
+2. Remplir ses champs : `id`, `title`, premier créneau (`beginnig`), limite de fin (`end_limit`), durée (`duration_hours`, en créneaux de 30 minutes), nombre de placements par semaine (`max_per_week`), semaine d'apparition (`first_week`, `recurring`) et effets (`effect_*`). Le créneau 0 correspond à 8h.
 3. Ajouter le chemin de la carte à la liste `CARD_PATHS` de `edt/Scripts/panel_cartes.gd`.
 
 ### Ajouter un profil
@@ -73,6 +84,7 @@ Les cours sont décrits dans `edt/Scripts/EDTData.gd` : un dictionnaire par sema
 
 - Règles de fin de partie et score : `cards/Logic/game_result.gd`.
 - Effets des buffs et des débuffs sur les cartes : `cards/Logic/action_card.gd`.
+- Équilibrage : valeurs des cartes dans `cards/Data/*.tres` ; loyer, fatigue et oubli de révisions dans les constantes de `edt/Scripts/panel_cartes.gd` ; seuils de réussite dans `game_result.gd`.
 - Sons : `SoundFX.play_effect()` (autoload) et `MusicPlayer` pour la musique.
 - Le personnage créé est enregistré dans `user://created_player.tres`, hors du dépôt.
 

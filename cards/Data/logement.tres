@@ -10,5 +10,5 @@ is_mandatory = true
 beginnig = 15
 duration_hours = 4
 recurring = false
-effect_mental_health = -2
+effect_mental_health = -1
 metadata/_custom_type_script = "uid://c37mgy6b0bscs"

@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://vb8j0y43rtyi" path="res://edt/Scripts/panel_infos.gd" id="1_infos"]
 [ext_resource type="Texture2D" uid="uid://vwd30vquldgd" path="res://icon.svg" id="2_icon"]
 
-[node name="PanelInfos" type="Panel" unique_id=1073203586]
+[node name="PanelInfos" type="Panel" unique_id=45789090]
 custom_minimum_size = Vector2(0, 64)
 offset_right = 1152.0
 offset_bottom = 64.0
 script = ExtResource("1_infos")
 
-[node name="Marge" type="MarginContainer" parent="." unique_id=252314913]
+[node name="Marge" type="MarginContainer" parent="." unique_id=1677672347]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,11 +21,11 @@ theme_override_constants/margin_top = 3
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 3
 
-[node name="Ligne" type="HBoxContainer" parent="Marge" unique_id=1208588533]
+[node name="Ligne" type="HBoxContainer" parent="Marge" unique_id=1773447611]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Portrait" type="TextureRect" parent="Marge/Ligne" unique_id=1629733118]
+[node name="Portrait" type="TextureRect" parent="Marge/Ligne" unique_id=836098372]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 0)
 layout_mode = 2
@@ -33,7 +33,7 @@ texture = ExtResource("2_icon")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Button" type="Button" parent="Marge/Ligne/Portrait" unique_id=1803412359]
+[node name="Button" type="Button" parent="Marge/Ligne/Portrait" unique_id=2083013787]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -44,31 +44,33 @@ focus_mode = 0
 mouse_filter = 2
 flat = true
 
-[node name="Ligne2" type="HBoxContainer" parent="Marge/Ligne" unique_id=1031262597]
+[node name="Ligne2" type="HBoxContainer" parent="Marge/Ligne" unique_id=490431800]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="LblStats" type="Label" parent="Marge/Ligne/Ligne2" unique_id=569179717]
+[node name="LblStats" type="RichTextLabel" parent="Marge/Ligne/Ligne2" unique_id=196668156]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 17
-text = "❤️ ☆☆☆☆☆  🧠 ☆☆☆☆☆  🔥 ☆☆☆☆☆  🎯 ☆☆☆☆☆  💪 ☆☆☆☆☆"
-horizontal_alignment = 1
-vertical_alignment = 1
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.5
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 
-[node name="LblEffets" type="Label" parent="Marge/Ligne/Ligne2" unique_id=106557188]
+[node name="LblEffets" type="Label" parent="Marge/Ligne/Ligne2" unique_id=600178624]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 17
-text = "✨ Aucun   💀 Aucun"
 horizontal_alignment = 1
 vertical_alignment = 1
 text_overrun_behavior = 3
 
-[node name="LblRessources" type="Label" parent="Marge/Ligne/Ligne2" unique_id=1280592180]
+[node name="LblRessources" type="Label" parent="Marge/Ligne/Ligne2" unique_id=1411965972]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -77,7 +79,7 @@ text = "Ressources"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Popup" type="PanelContainer" parent="." unique_id=1900012345]
+[node name="Popup" type="PanelContainer" parent="." unique_id=1512541398]
 unique_name_in_owner = true
 visible = false
 top_level = true
@@ -85,14 +87,9 @@ z_index = 100
 layout_mode = 0
 mouse_filter = 2
 
-[node name="PopupLabel" type="Label" parent="Popup" unique_id=1900012346]
+[node name="PopupLabel" type="Label" parent="Popup" unique_id=312550964]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 15
-text = "✨ Buffs
-  Aucun
-
-💀 Debuffs
-  Aucun"
 autowrap_mode = 2
