@@ -6,8 +6,8 @@
 script = ExtResource("1_card")
 id = &"repas"
 title = "Repas maison"
-beginnig = 22
-end_limit = 26
+beginnig = 20
+end_limit = 24
 duration_hours = 2
 max_per_week = 5
 effect_mental_health = 2
