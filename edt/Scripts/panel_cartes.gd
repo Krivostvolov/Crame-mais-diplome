@@ -26,7 +26,6 @@ var _cartes_cheres_actives: bool = true
 const CARTES_CHERES: Array[String] = [
 	"res://cards/Data/repas.tres",
 	"res://cards/Data/amis.tres",
-	"res://cards/Data/courses_semaine.tres",
 ]
 
 const FIN_SCENE := "res://end_screen/end_screen.tscn"
@@ -68,7 +67,6 @@ func _ready() -> void:
 	manager.availability_changed.connect(_populate)
 	manager.availability_changed.connect(_maj_bouton_semaine)
 	_bouton_semaine.pressed.connect(_on_valider_semaine)
-	_bouton_semaine.tooltip_text = "Il faut au moins %d révisions par semaine, sinon tu perds 1 point d'intelligence." % REVISIONS_MIN
 	CardView.utiliser_style_du_theme(_bouton_semaine)
 	_populate()
 	_maj_bouton_semaine()
@@ -118,6 +116,7 @@ func _maj_bouton_semaine() -> void:
 			_bouton_semaine.text = "Passer les examens"
 			_bouton_semaine.disabled = false
 		else:
+			print("Obligatoires en attente : ", manager.get_pending_mandatory_cards().map(func(c): return c.title))
 			_bouton_semaine.text = "Cartes obligatoires à placer"
 			_bouton_semaine.disabled = true
 		return
@@ -156,20 +155,11 @@ func nouvelle_semaine() -> void:
 	_cours_manques = 0
 	_intel_perdue_semaine = 0
 
-## Moins de REVISIONS_MIN révisions dans la semaine : on oublie une partie du cours
-func _appliquer_oubli() -> String:
-	if manager.get_placed_count(&"reviser") >= REVISIONS_MIN or player.intelligence <= 0:
-		return ""
-	player.intelligence -= 1
-	_rafraichir_effets()
-	joueur_modifie.emit(player)
-	return "Pas assez de révisions : tu oublies une partie du cours (-1 intelligence). "
-
 func _on_valider_semaine() -> void:
 	if _partie_finie:
 		return
 	SoundFX.play_effect(click_sound)
-	var oubli: String = _appliquer_oubli()
+	
 	if manager.is_last_week():
 		_terminer_partie()
 		return
@@ -181,7 +171,11 @@ func _on_valider_semaine() -> void:
 	if not manager.advance_week():
 		afficher_message("Place d'abord les cartes obligatoires.")
 		return
-
+		
+	if not manager.get_placed_count(&"reviser") >= REVISIONS_MIN or player.intelligence <= 0:
+		afficher_message("Pas assez de révisions : tu oublies vas une partie du cours. ")
+		return
+		
 	var semaine: int = manager.get_current_week()
 	print("=== Semaine %d ===" % semaine)
 	semaine_changee.emit(semaine)
@@ -219,7 +213,7 @@ func _on_valider_semaine() -> void:
 	_rafraichir_effets()
 	joueur_modifie.emit(player)
 	_maj_bouton_semaine()
-	afficher_message(oubli + message)
+	afficher_message(message)
 	_verifier_game_over()
 
 ## ajoute ou supprime la capacite a poser les actions qui coutent de l'argent
