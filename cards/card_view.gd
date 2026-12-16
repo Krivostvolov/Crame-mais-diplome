@@ -48,6 +48,7 @@ func setup(c: ActionCard) -> void:
 	_description.text = card.description
 	_effects.text = card.format_effects()
 	_button.text = "Placer"
+	tooltip_text = CardTips.pour(card.id)
 
 	var style := StyleBoxFlat.new()
 	style.bg_color = couleur_pour(card)
@@ -58,5 +59,5 @@ func _ready() -> void:
 	_button.pressed.connect(_on_bouton_pressed)
 
 func _on_bouton_pressed():
-	print("clic : nom carte = %s" % [_title.text])
+	SoundFX.play_effect()
 	card_clicked.emit(self)

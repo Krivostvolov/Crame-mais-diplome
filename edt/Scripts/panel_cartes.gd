@@ -16,8 +16,7 @@ var CARD_PATHS: Array[String] = [
 	"res://cards/Data/amis.tres",
 	"res://cards/Data/inscription.tres",
 	"res://cards/Data/logement.tres",
-	"res://cards/Data/job_weekday.tres",
-	"res://cards/Data/job_weekend.tres",
+	"res://cards/Data/job.tres",
 	"res://cards/Data/repas.tres",
 ]
 
@@ -34,6 +33,10 @@ var card_view_scene: PackedScene = preload("res://cards/CardView.tscn")
 var manager: CardManager
 var player: Player
 var _partie_finie: bool = false
+var _carte_selectionnee: ActionCard = null  # carte en attente d'un clic sur la grille
+
+var _cours_manques_semaine: int = 0
+var _intel_perdue: int = 0
 
 # Ces trois éléments sont dans la scène InterfaceEDT.tscn (noms uniques)
 @onready var _cards: VBoxContainer = %Cartes
@@ -42,6 +45,9 @@ var _partie_finie: bool = false
 
 func _ready() -> void:
 	player = _charger_joueur()
+	# Une nouvelle partie repart toujours avec des jobs non obligatoires
+	var carte_job: ActionCard = load("res://cards/Data/job.tres")
+	carte_job.is_mandatory = false
 
 	var profile: StringName = &""
 	if player.role != null:
@@ -106,11 +112,19 @@ func _maj_bouton_semaine() -> void:
 	_bouton_semaine.text = "Valider la semaine %d / %d" % [semaine, CardManager.MAX_WEEK]
 	_bouton_semaine.disabled = false
 
+## Appelé par l'EDT pour transmettre le nombre de cours supprimés cette semaine
+func set_cours_manques(nb: int) -> void:
+	var voulue: int = nb / 5
+	var delta: int = voulue - _intel_perdue
+	player.intelligence = clampi(player.intelligence - delta, 0, ActionCard.STAT_MAX)
+	_intel_perdue = voulue
+	_cours_manques_semaine = nb
+	joueur_modifie.emit(player)
+
 func _on_valider_semaine() -> void:
 	if _partie_finie:
 		return
 	SoundFX.play_effect(click_sound)
-	await SoundFX.finished
 	if manager.is_last_week():
 		_terminer_partie()
 		return
@@ -125,35 +139,82 @@ func _on_valider_semaine() -> void:
 	_print_stats("Début semaine %d" % semaine)
 
 	player.money -= 100
-	var card_weekday: ActionCard = load("res://cards/Data/job_weekday.tres")
-	var card_weekend: ActionCard = load("res://cards/Data/job_weekend.tres")
+	var message: String = "Loyer payé (-100 €). Argent : %d €." % player.money
+	
+	_appliquer_buffs_debuffs()
+
+	var job: ActionCard = load("res://cards/Data/job.tres")
 	if player.money <= 0:
-		var card: ActionCard = card_weekday if player.role.id == "Étudiant etranger" else card_weekend
-		if not card.is_mandatory:
-			card.is_mandatory = true
+		if not job.is_mandatory:
+			job.is_mandatory = true
+			message = "Plus d'argent : un job devient obligatoire, repas et sorties sont bloqués."
 			_effet_precartie(true)
 			player.mental_health -= 2
 	else:
-		if card_weekday.is_mandatory or card_weekend.is_mandatory:
-			card_weekday.is_mandatory = false
-			card_weekend.is_mandatory = false
+		if job.is_mandatory:
+			job.is_mandatory = false
 			_effet_precartie(false)
+			message = "Tu as de nouveau de l'argent : le job n'est plus obligatoire."
 			player.mental_health += 2
 
+	player.mental_health = clampi(player.mental_health, 0, ActionCard.STAT_MAX)
 	joueur_modifie.emit(player)
 	_maj_bouton_semaine()
-
+	afficher_message(message)
+	_verifier_game_over()
+	
 ## ajoute ou supprime la capacite a poser les actions qui coutent de l'argent
 func _effet_precartie(suppression: bool) -> void:
 	_cartes_cheres_actives = not suppression
 	manager.set_cartes_cheres_actives(_cartes_cheres_actives)
 	_populate()
 	_maj_bouton_semaine()
+	
+## Applique les buffs et debuffs actifs du joueur sur ses statistiques.
+## À adapter selon la structure exacte de Player (buffs/debuffs = Array[StringName] ou Dictionary).
+func _appliquer_buffs_debuffs() -> void:
+	# Exemple : chaque buff/debuff est une StringName dans player.buffs / player.debuffs
+	# et modifie une stat selon une table de correspondance.
+	const EFFETS_BUFFS := {
+		&"resilient": {"stat": &"endurance", "delta": 1},
+		&"motivated": {"stat": &"motivation", "delta": 1},
+		&"focused": {"stat": &"discipline", "delta": 1},
+		&"clever": {"stat": &"intelligence", "delta": 1},
+		&"stressed": {"stat": &"mental_health", "delta": -1},
+		&"tired": {"stat": &"endurance", "delta": -1},
+		&"lazy": {"stat": &"discipline", "delta": -1},
+		&"demotivated": {"stat": &"motivation", "delta": -1},
+	}
+	for buff in player.buffs:
+		if EFFETS_BUFFS.has(buff):
+			_appliquer_effet_stat(EFFETS_BUFFS[buff])
+	for debuff in player.debuffs:
+		if EFFETS_BUFFS.has(debuff):
+			_appliquer_effet_stat(EFFETS_BUFFS[debuff])
+
+func _appliquer_effet_stat(effet: Dictionary) -> void:
+	var stat: StringName = effet["stat"]
+	var delta: int = effet["delta"]
+	match stat:
+		&"mental_health":
+			player.mental_health = clampi(player.mental_health + delta, 0, ActionCard.STAT_MAX)
+		&"intelligence":
+			player.intelligence = clampi(player.intelligence + delta, 0, ActionCard.STAT_MAX)
+		&"endurance":
+			player.endurance = clampi(player.endurance + delta, 0, ActionCard.STAT_MAX)
+		&"discipline":
+			player.discipline = clampi(player.discipline + delta, 0, ActionCard.STAT_MAX)
+		&"motivation":
+			player.motivation = clampi(player.motivation + delta, 0, ActionCard.STAT_MAX)
 
 ## Game over immédiat si la santé mentale tombe à 0
 func _verifier_game_over() -> void:
 	if not _partie_finie and GameResult.est_abandon(player):
 		_terminer_partie()
+
+## Vrai dès que la partie est finie (la scène de fin est en cours de chargement)
+func partie_terminee() -> bool:
+	return _partie_finie
 
 func _terminer_partie() -> void:
 	_partie_finie = true
@@ -185,15 +246,39 @@ func _populate() -> void:
 	for child in _cards.get_children():
 		child.queue_free()
 
+	# Sépare obligatoires / normales pour les mettre en haut (ordre préservé)
+	var obligatoires: Array[ActionCard] = []
+	var normales: Array[ActionCard] = []
 	for card in manager.get_available_cards():
 		if not _cartes_cheres_actives and card.resource_path in CARTES_CHERES:
 			continue
+		if card.is_mandatory:
+			obligatoires.append(card)
+		else:
+			normales.append(card)
+	obligatoires.append_array(normales)
+
+	for card in obligatoires:
 		var view: CardView = card_view_scene.instantiate()
 		_cards.add_child(view)
 		view.setup(card)
 		_personnaliser_carte(view, card)
 		view.card_clicked.connect(_on_card_clicked)
 		_laisser_passer_la_molette(view)
+	_appliquer_selection()
+
+## Appelé par l'EDT : la carte choisie reste normale, les autres sont grisées (null = aucune sélection)
+func marquer_selection(card: ActionCard) -> void:
+	_carte_selectionnee = card
+	_appliquer_selection()
+
+func _appliquer_selection() -> void:
+	for enfant in _cards.get_children():
+		var view := enfant as CardView
+		if view == null:
+			continue
+		var grisee := _carte_selectionnee != null and view.card != _carte_selectionnee
+		view.modulate = Color(1, 1, 1, 0.45) if grisee else Color.WHITE
 
 ## Les cartes laissent passer la molette de la souris au ScrollContainer
 func _laisser_passer_la_molette(view: CardView) -> void:
@@ -235,6 +320,9 @@ func _print_stats(label: String) -> void:
 ## Affiche un message pendant 4 secondes
 var _message_generation: int = 0
 func afficher_message(texte: String) -> void:
+	# Après un game over, la scène de fin remplace celle-ci : le panneau n'est plus dans l'arbre
+	if not is_inside_tree():
+		return
 	_message_generation += 1
 	var ma_generation := _message_generation
 	_label_message.text = texte

@@ -1,8 +1,5 @@
 extends Panel
 
-## Émis quand on clique sur une carte posée (pour la retirer)
-signal clic_carte
-
 const COULEUR_COURS := Color(0.65, 0.79, 0.93)
 const COULEUR_PAUSE := Color(0.80, 0.84, 0.91)
 const COULEUR_BORDURE := Color(0.72, 0.58, 0.15)
@@ -23,18 +20,10 @@ func setup_carte(card: ActionCard, taille: int) -> void:
 	action_card = card
 	var texte := card.title + "\n" + card.format_effects().replace("\n", " · ")
 	_appliquer(_style(CardView.couleur_pour(card), 1), texte, taille)
-	# Une carte posée est cliquable : un clic la retire
-	mouse_filter = Control.MOUSE_FILTER_STOP
-	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	tooltip_text = "Clique pour retirer cette carte"
-	gui_input.connect(_on_gui_input)
-
-func _on_gui_input(event: InputEvent) -> void:
-	var clic := event as InputEventMouseButton
-	if clic != null and clic.pressed and clic.button_index == MOUSE_BUTTON_LEFT:
-		clic_carte.emit()
 
 func _appliquer(style: StyleBoxFlat, texte: String, taille: int) -> void:
+	# Les cellules laissent passer la souris : c'est la colonne de la grille qui gère les clics
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_theme_stylebox_override("panel", style)
 	# Le label est cherché ici (et pas dans un @onready) : ça marche même si la cellule n'est pas encore prête
 	var titre := get_node_or_null("Titre") as Label

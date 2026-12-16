@@ -21,12 +21,14 @@ draw_center = false
 border_width_top = 1
 border_color = Color(0.72, 0.58, 0.15, 0.25)
 
-[node name="Grille" type="Control"]
-clip_contents = true
+[node name="Grille" type="Control" unique_id=369104250]
 custom_minimum_size = Vector2(900, 560)
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_edt")
 
-[node name="Fond" type="ColorRect" parent="."]
+[node name="Fond" type="ColorRect" parent="." unique_id=1020956404]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,7 +38,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.9843, 0.9686, 0.9255, 1)
 
-[node name="Contenu" type="VBoxContainer" parent="."]
+[node name="Contenu" type="VBoxContainer" parent="." unique_id=1332760523]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -45,135 +47,135 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 4
 
-[node name="Tableau" type="HBoxContainer" parent="Contenu"]
+[node name="Tableau" type="HBoxContainer" parent="Contenu" unique_id=708388261]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 4
 
-[node name="Heures" type="VBoxContainer" parent="Contenu/Tableau"]
+[node name="Heures" type="VBoxContainer" parent="Contenu/Tableau" unique_id=202104275]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Espace" type="Control" parent="Contenu/Tableau/Heures"]
+[node name="Espace" type="Control" parent="Contenu/Tableau/Heures" unique_id=1141781966]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 
-[node name="Plage" type="VBoxContainer" parent="Contenu/Tableau/Heures"]
+[node name="Plage" type="VBoxContainer" parent="Contenu/Tableau/Heures" unique_id=263626186]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 
-[node name="H8" type="Label" parent="Contenu/Tableau/Heures/Plage"]
+[node name="H8" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=1670567797]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 11
 text = "8h00"
 horizontal_alignment = 2
 
-[node name="H9" type="Label" parent="Contenu/Tableau/Heures/Plage"]
+[node name="H9" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=778307076]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 11
 text = "9h00"
 horizontal_alignment = 2
 
-[node name="H10" type="Label" parent="Contenu/Tableau/Heures/Plage"]
+[node name="H10" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=1677217917]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 11
 text = "10h00"
 horizontal_alignment = 2
 
-[node name="H11" type="Label" parent="Contenu/Tableau/Heures/Plage"]
+[node name="H11" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=136332016]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 11
 text = "11h00"
 horizontal_alignment = 2
 
-[node name="H12" type="Label" parent="Contenu/Tableau/Heures/Plage"]
+[node name="H12" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=411111599]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 11
 text = "12h00"
 horizontal_alignment = 2
 
-[node name="H13" type="Label" parent="Contenu/Tableau/Heures/Plage"]
+[node name="H13" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=771500274]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 11
 text = "13h00"
 horizontal_alignment = 2
 
-[node name="H14" type="Label" parent="Contenu/Tableau/Heures/Plage"]
+[node name="H14" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=652160567]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 11
 text = "14h00"
 horizontal_alignment = 2
 
-[node name="H15" type="Label" parent="Contenu/Tableau/Heures/Plage"]
+[node name="H15" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=104221532]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 11
 text = "15h00"
 horizontal_alignment = 2
 
-[node name="H16" type="Label" parent="Contenu/Tableau/Heures/Plage"]
+[node name="H16" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=493227755]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 11
 text = "16h00"
 horizontal_alignment = 2
 
-[node name="H17" type="Label" parent="Contenu/Tableau/Heures/Plage"]
+[node name="H17" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=1930165296]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 11
 text = "17h00"
 horizontal_alignment = 2
 
-[node name="H18" type="Label" parent="Contenu/Tableau/Heures/Plage"]
+[node name="H18" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=236593353]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 11
 text = "18h00"
 horizontal_alignment = 2
 
-[node name="H19" type="Label" parent="Contenu/Tableau/Heures/Plage"]
+[node name="H19" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=1461039455]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 11
 text = "19h00"
 horizontal_alignment = 2
 
-[node name="H20" type="Label" parent="Contenu/Tableau/Heures/Plage"]
+[node name="H20" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=1471807169]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 11
 text = "20h00"
 horizontal_alignment = 2
 
-[node name="H21" type="Label" parent="Contenu/Tableau/Heures/Plage"]
+[node name="H21" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=873215882]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 11
 text = "21h00"
 horizontal_alignment = 2
 
-[node name="H22" type="Label" parent="Contenu/Tableau/Heures/Plage"]
+[node name="H22" type="Label" parent="Contenu/Tableau/Heures/Plage" unique_id=940882041]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 11
 text = "22h00"
 horizontal_alignment = 2
 
-[node name="ZoneJours" type="Control" parent="Contenu/Tableau"]
+[node name="ZoneJours" type="Control" parent="Contenu/Tableau" unique_id=920916218]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Jours" type="HBoxContainer" parent="Contenu/Tableau/ZoneJours"]
+[node name="Jours" type="HBoxContainer" parent="Contenu/Tableau/ZoneJours" unique_id=1950203999]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -182,12 +184,12 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 4
 
-[node name="Lundi" type="VBoxContainer" parent="Contenu/Tableau/ZoneJours/Jours"]
+[node name="Lundi" type="VBoxContainer" parent="Contenu/Tableau/ZoneJours/Jours" unique_id=333630410]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="Entete" type="Label" parent="Contenu/Tableau/ZoneJours/Jours/Lundi"]
+[node name="Entete" type="Label" parent="Contenu/Tableau/ZoneJours/Jours/Lundi" unique_id=362572277]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
@@ -196,19 +198,19 @@ text = "LUNDI"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Colonne" type="Panel" parent="Contenu/Tableau/ZoneJours/Jours/Lundi"]
+[node name="Colonne" type="Panel" parent="Contenu/Tableau/ZoneJours/Jours/Lundi" unique_id=2121964068]
 clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_colonne")
 
-[node name="Mardi" type="VBoxContainer" parent="Contenu/Tableau/ZoneJours/Jours"]
+[node name="Mardi" type="VBoxContainer" parent="Contenu/Tableau/ZoneJours/Jours" unique_id=614832434]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="Entete" type="Label" parent="Contenu/Tableau/ZoneJours/Jours/Mardi"]
+[node name="Entete" type="Label" parent="Contenu/Tableau/ZoneJours/Jours/Mardi" unique_id=2109473091]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
@@ -217,19 +219,19 @@ text = "MARDI"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Colonne" type="Panel" parent="Contenu/Tableau/ZoneJours/Jours/Mardi"]
+[node name="Colonne" type="Panel" parent="Contenu/Tableau/ZoneJours/Jours/Mardi" unique_id=1854429080]
 clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_colonne")
 
-[node name="Mercredi" type="VBoxContainer" parent="Contenu/Tableau/ZoneJours/Jours"]
+[node name="Mercredi" type="VBoxContainer" parent="Contenu/Tableau/ZoneJours/Jours" unique_id=1632570543]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="Entete" type="Label" parent="Contenu/Tableau/ZoneJours/Jours/Mercredi"]
+[node name="Entete" type="Label" parent="Contenu/Tableau/ZoneJours/Jours/Mercredi" unique_id=396895740]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
@@ -238,19 +240,19 @@ text = "MERCREDI"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Colonne" type="Panel" parent="Contenu/Tableau/ZoneJours/Jours/Mercredi"]
+[node name="Colonne" type="Panel" parent="Contenu/Tableau/ZoneJours/Jours/Mercredi" unique_id=1661981299]
 clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_colonne")
 
-[node name="Jeudi" type="VBoxContainer" parent="Contenu/Tableau/ZoneJours/Jours"]
+[node name="Jeudi" type="VBoxContainer" parent="Contenu/Tableau/ZoneJours/Jours" unique_id=901478964]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="Entete" type="Label" parent="Contenu/Tableau/ZoneJours/Jours/Jeudi"]
+[node name="Entete" type="Label" parent="Contenu/Tableau/ZoneJours/Jours/Jeudi" unique_id=583642304]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
@@ -259,19 +261,19 @@ text = "JEUDI"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Colonne" type="Panel" parent="Contenu/Tableau/ZoneJours/Jours/Jeudi"]
+[node name="Colonne" type="Panel" parent="Contenu/Tableau/ZoneJours/Jours/Jeudi" unique_id=564353018]
 clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_colonne")
 
-[node name="Vendredi" type="VBoxContainer" parent="Contenu/Tableau/ZoneJours/Jours"]
+[node name="Vendredi" type="VBoxContainer" parent="Contenu/Tableau/ZoneJours/Jours" unique_id=1945019680]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="Entete" type="Label" parent="Contenu/Tableau/ZoneJours/Jours/Vendredi"]
+[node name="Entete" type="Label" parent="Contenu/Tableau/ZoneJours/Jours/Vendredi" unique_id=1093083767]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
@@ -280,56 +282,14 @@ text = "VENDREDI"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Colonne" type="Panel" parent="Contenu/Tableau/ZoneJours/Jours/Vendredi"]
+[node name="Colonne" type="Panel" parent="Contenu/Tableau/ZoneJours/Jours/Vendredi" unique_id=1263750541]
 clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_colonne")
 
-[node name="Samedi" type="VBoxContainer" parent="Contenu/Tableau/ZoneJours/Jours"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 4
-
-[node name="Entete" type="Label" parent="Contenu/Tableau/ZoneJours/Jours/Samedi"]
-custom_minimum_size = Vector2(0, 24)
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("Style_entete")
-text = "SAMEDI"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Colonne" type="Panel" parent="Contenu/Tableau/ZoneJours/Jours/Samedi"]
-clip_contents = true
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
-theme_override_styles/panel = SubResource("Style_colonne")
-
-[node name="Dimanche" type="VBoxContainer" parent="Contenu/Tableau/ZoneJours/Jours"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 4
-
-[node name="Entete" type="Label" parent="Contenu/Tableau/ZoneJours/Jours/Dimanche"]
-custom_minimum_size = Vector2(0, 24)
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("Style_entete")
-text = "DIMANCHE"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Colonne" type="Panel" parent="Contenu/Tableau/ZoneJours/Jours/Dimanche"]
-clip_contents = true
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
-theme_override_styles/panel = SubResource("Style_colonne")
-
-[node name="Lignes" type="VBoxContainer" parent="Contenu/Tableau/ZoneJours"]
+[node name="Lignes" type="VBoxContainer" parent="Contenu/Tableau/ZoneJours" unique_id=338522294]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -340,120 +300,107 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="L8" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes"]
+[node name="L8" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=1164515194]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_ligne")
 
-[node name="L9" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes"]
+[node name="L9" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=2064807752]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_ligne")
 
-[node name="L10" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes"]
+[node name="L10" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=782217854]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_ligne")
 
-[node name="L11" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes"]
+[node name="L11" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=980788799]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_ligne")
 
-[node name="L12" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes"]
+[node name="L12" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=1095870651]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_ligne")
 
-[node name="L13" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes"]
+[node name="L13" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=1984940867]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_ligne")
 
-[node name="L14" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes"]
+[node name="L14" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=428269230]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_ligne")
 
-[node name="L15" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes"]
+[node name="L15" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=854887899]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_ligne")
 
-[node name="L16" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes"]
+[node name="L16" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=1086300528]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_ligne")
 
-[node name="L17" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes"]
+[node name="L17" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=1568713687]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_ligne")
 
-[node name="L18" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes"]
+[node name="L18" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=1083108773]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_ligne")
 
-[node name="L19" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes"]
+[node name="L19" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=347180114]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_ligne")
 
-[node name="L20" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes"]
+[node name="L20" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=586689762]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_ligne")
 
-[node name="L21" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes"]
+[node name="L21" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=1098457904]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_ligne")
 
-[node name="L22" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes"]
+[node name="L22" type="Panel" parent="Contenu/Tableau/ZoneJours/Lignes" unique_id=399461648]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_ligne")
 
-[node name="Navigation" type="HBoxContainer" parent="Contenu"]
+[node name="Aide" type="HBoxContainer" parent="Contenu" unique_id=1941999596]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="BtnPrev" type="Button" parent="Contenu/Navigation"]
-custom_minimum_size = Vector2(54, 0)
+[node name="LabelAide" type="Label" parent="Contenu/Aide" unique_id=1339048333]
 layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 24
-text = "‹"
-
-[node name="LabelJour" type="Label" parent="Contenu/Navigation"]
-custom_minimum_size = Vector2(180, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "Lundi · semaine 1"
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "Choisis une carte, puis clique sur une case"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="BtnNext" type="Button" parent="Contenu/Navigation"]
-custom_minimum_size = Vector2(54, 0)
-layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 24
-text = "›"
+autowrap_mode = 3

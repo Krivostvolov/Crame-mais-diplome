@@ -1,0 +1,85 @@
+# Cramé mais Diplômé
+
+Jeu sérieux 2D réalisé avec Godot 4 (GDScript) dans le cadre du projet T3 (BUT2 Informatique, IUT Robert Schuman, Université de Strasbourg). Équipe « Les 3 (trois) Mousquetaires », groupe PET26-T3-F.
+
+## Objectif pédagogique
+
+Sensibiliser les étudiants à la santé mentale et au bien-être étudiant après la crise sanitaire, et leur faire découvrir les difficultés liées à la mobilité et à la migration étudiante. Selon son profil (étudiant natif, résident ou étranger), le joueur subit des contraintes différentes (démarches administratives, argent, fatigue) qu'il doit concilier avec ses études. Le jeu s'adresse principalement aux étudiants de première année du département informatique d'Illkirch.
+
+## Modèle de jeu
+
+Jeu de gestion d'emploi du temps par cartes, sur cinq semaines. Le joueur crée d'abord son personnage, puis il place chaque semaine des cartes d'actions (réviser, faire du sport, sortir entre amis, travailler, faire des démarches...) dans une grille de créneaux de 30 minutes. Chaque carte modifie les caractéristiques du personnage : santé mentale, intelligence, endurance, discipline, motivation et argent. L'objectif est d'arriver au bout des cinq semaines avec son diplôme, sans s'épuiser.
+
+## Comment jouer
+
+1. Menu principal : « Commencer ».
+2. Création du personnage : choisir un profil, répartir ses points, puis confirmer. Le profil donne des valeurs de départ et des bonus ou des malus.
+3. Emploi du temps : cliquer sur « Placer » sur une carte pour la poser dans la grille, cliquer sur une carte déjà posée pour la retirer. Les cartes obligatoires (inscription, logement, préfecture pour les étudiants étrangers) doivent être placées avant de valider la semaine.
+4. Une nuit blanche rapporte de l'intelligence et de la motivation, mais le lendemain matin est perdu : une sieste remplace les cours.
+5. À la fin de la cinquième semaine, « Passer les examens » affiche la fin de partie et le score. La partie s'arrête plus tôt si la santé mentale tombe à zéro.
+
+La touche F11 active le plein écran.
+
+## Lancer le projet
+
+- Installer Godot 4.7 (rendu « Compatibility ») : https://godotengine.org
+- Ouvrir le dossier du projet (fichier `project.godot`) dans Godot, puis appuyer sur F5.
+- Des préréglages d'export pour Windows, Linux et macOS sont fournis (menu Projet, Exporter).
+
+## Organisation du dépôt
+
+- `main_menu/` : menu principal et réglages sonores.
+- `character_creation/` : création du personnage (voir `DESCRIPTION.md`).
+- `cards/` : cartes d'actions, gestionnaire de cartes et calcul de la fin de partie.
+- `edt/` : emploi du temps, panneau de cartes et barre d'informations.
+- `end_screen/` : écran de fin et score.
+- `audio/` et `Design/` : musique, effets sonores, thème graphique et images.
+
+## Équipe
+
+- Erza Lushtaku : responsable d'équipe, logique du jeu et emploi du temps.
+- Oleksii Dovbysh : menu principal, création du personnage, sons et thème graphique.
+- Mounir Chargui : cartes d'actions, retrait des cartes et écran de fin.
+
+## Documentation
+
+- `DESCRIPTION.md` : objectifs pédagogiques, description du jeu, actions du joueur, informations renvoyées au joueur, création du personnage.
+- `CONVENTIONS.md` : conventions de code, de nommage et de travail avec Git.
+- `INSTALL.md` : guide d'installation et d'utilisation (Windows, Linux, depuis les sources).
+- `installer/` : scripts pour fabriquer le paquet .deb et l'installateur Windows.
+- `LICENSE` et `THIRD_PARTY_NOTICES.txt` : licence du jeu et crédits des composants tiers.
+
+## Développement
+
+Outils : Godot 4.7 (rendu Compatibility), GDScript, Git et GitLab.
+
+### Ajouter une carte
+
+1. Dans Godot, créer une ressource `ActionCard` dans `cards/Data/` (clic droit, Nouvelle ressource).
+2. Remplir ses champs : `id`, `title`, jours autorisés (`allowed_days`, 0 = lundi), premier créneau (`beginnig`), limite de fin (`end_limit`), durée (`duration_hours`, en créneaux de 30 minutes), nombre de placements par semaine (`max_per_week`) et effets (`effect_*`). Le créneau 0 correspond à 8h.
+3. Ajouter le chemin de la carte à la liste `CARD_PATHS` de `edt/Scripts/panel_cartes.gd`.
+
+### Ajouter un profil
+
+1. Créer une ressource `PlayerRole` dans `character_creation/Data/` (valeurs de départ, argent, portrait, description).
+2. L'ajouter au tableau `Roles` de la scène `character_creation/UI/character_creation.tscn` (inspecteur).
+3. Utiliser son `id` dans le champ `profile` d'une carte pour la réserver à ce profil.
+
+### Modifier les cours
+
+Les cours sont décrits dans `edt/Scripts/EDTData.gd` : un dictionnaire par semaine, avec pour chaque jour (0 = lundi) une liste de cours (`debut` en créneaux, `duree`, `nom`). Les semaines 2 à 5 reprennent par défaut les cours de la semaine 1 ; pour en définir d'autres, ajouter une entrée dans `emploie_du_temps` (clé 1 pour la semaine 2, et ainsi de suite).
+
+### Autres points d'entrée
+
+- Règles de fin de partie et score : `cards/Logic/game_result.gd`.
+- Effets des buffs et des débuffs sur les cartes : `cards/Logic/action_card.gd`.
+- Sons : `SoundFX.play_effect()` (autoload) et `MusicPlayer` pour la musique.
+- Le personnage créé est enregistré dans `user://created_player.tres`, hors du dépôt.
+
+## Procédure de travail avec Git
+
+Chaque ajout est développé sur sa propre branche, testé dans Godot, puis intégré dans `main` par une merge request relue et approuvée par un autre membre de l'équipe. Les commits sont courts et décrits en français. Les tâches sont suivies dans les issues et le milestone « Livraison finale 18/12/2026 » du GitLab. Les conventions complètes sont dans `CONVENTIONS.md`.
+
+## Licence et crédits
+
+Logiciel sous licence d'utilisation propriétaire : voir le fichier `LICENSE`. Les composants tiers (moteur Godot, sous licence MIT) sont crédités dans `THIRD_PARTY_NOTICES.txt`.

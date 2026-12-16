@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_card")
 id = &"sieste"
-title = "Sieste - vous séchez les cours"
+title = "Sieste : tu sèches les cours"
 beginnig = 0
 end_limit = 10
 duration_hours = 9
