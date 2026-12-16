@@ -66,13 +66,15 @@ func _init(
 	if not stats.is_empty():
 		refresh_effects()
 
+## Adds an effect once or removes it when its condition fails
 func _set_effect(effects: Array[StringName], id: StringName, active: bool)->void:
 	if active:
 		if not effects.has(id):
 			effects.append(id)
 	else:
-		effects.erase(id)		
+		effects.erase(id)
 
+## Updates buffs and debuffs based on the current stat values
 func refresh_effects()->void:
 	if _initializing:
 		return
@@ -90,25 +92,30 @@ func refresh_effects()->void:
 	_set_effect(debuffs, &"run-down", mental_health < 3)
 	
 	
+## Returns the stat value, or reports an unknown ID and returns zero
 func get_stat(stat_id: StringName)->int:
 	if not STAT_IDS.has(stat_id):
 		push_error("Unknown stat : %s"%stat_id)
 		return 0
 	return get(stat_id)
-	
+
+## Changes a known stat and lets its setter update effects
 func change_stat(stat_id: StringName, amount: int)->bool:
 	if not STAT_IDS.has(stat_id):
 		return false
 		
 	set(stat_id, get_stat(stat_id) + amount)
 	return true
-	
+
+## Checks whether the given buff is active
 func has_buff(id: StringName)->bool:
 	return buffs.has(id)
 	
+## Checks whether the given debuff is active
 func has_debuff(id: StringName)->bool:
 	return debuffs.has(id)
 
+## Copies the player's stats, role, and effect lists for a new instance
 func copy()->Player:
 	var stats: Dictionary[StringName, int]={
 		&"mental_health" : mental_health,
@@ -122,8 +129,6 @@ func copy()->Player:
 	
 	if role != null:
 		role_copy = role.duplicate(true) as PlayerRole
-		
-	
 	
 	return Player.new(
 		role_copy,

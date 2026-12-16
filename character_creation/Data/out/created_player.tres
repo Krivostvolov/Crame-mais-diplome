@@ -1,32 +1,33 @@
 [gd_resource type="Resource" script_class="Player" format=3]
 
 [ext_resource type="Script" path="res://cards/Data/action_card.gd" id="1_wkc8c"]
-[ext_resource type="Texture2D" path="res://Design/portraits/etudiant_natif.png" id="2_qtx8y"]
+[ext_resource type="Texture2D" path="res://Design/portraits/etudiant_etranger.png" id="2_qtx8y"]
 [ext_resource type="Script" path="res://character_creation/Data/player_role.gd" id="3_yrqnd"]
 [ext_resource type="Script" path="res://character_creation/Data/player.gd" id="4_exjxm"]
 
 [sub_resource type="Resource" id="Resource_t0304"]
 script = ExtResource("3_yrqnd")
-id = &"etudiant_natif"
-display_name = "Étudiant natif"
-description = "Né en France, il a passé son bac au lycée du coin. À la fac, il est comme un poisson dans l’eau. La suite ? Il verra bien.
+id = &"etudiant_etranger"
+display_name = "Étudiant etranger"
+description = "Avant même de poser sa valise en France, il avait déjà lu le premier chapitre du cours. Son premier défi à la fac ? Trouver l’amphi 2. Il vient de passer deux fois devant.
 
-Il commence avec une solide réserve de santé mentale. Pour le reste, ses stats sont dans la moyenne."
+Il démarre avec une intelligence et une motivation élevées. Son endurance et sa discipline sont dans la moyenne."
 portrait = ExtResource("2_qtx8y")
-base_mental_health = 8
-base_intelligence = 5
+base_mental_health = 5
+base_intelligence = 8
 base_endurance = 5
 base_discipline = 5
-base_motivation = 5
+base_motivation = 8
 base_money = 300
 metadata/_custom_type_script = "uid://dlcehdx71qjd"
 
 [resource]
 script = ExtResource("4_exjxm")
 role = SubResource("Resource_t0304")
-mental_health = 8
-intelligence = 5
+mental_health = 7
+intelligence = 8
 endurance = 5
 discipline = 5
-motivation = 5
+motivation = 8
 money = 300
+buffs = Array[StringName]([&"motivated"])

@@ -14,6 +14,7 @@ var _maximum_allowed : int
 @onready var marker : ColorRect = $Controls/Bar/minMarker
 @onready var value_label: Label = $Controls/Value
 
+## Configures the slider and connects the minimum marker updates
 func _ready()->void:
 	bar.step = 1
 	bar.scrollable = false
@@ -28,7 +29,7 @@ func _ready()->void:
 	
 	_update_marker()
 	
-# sets which stat the row presents
+## Sets the stat ID, label, and icon for this row
 func setup(id: StringName, title : String)->void:
 	stat_id= id
 	stat_name.text = title

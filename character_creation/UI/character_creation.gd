@@ -14,14 +14,14 @@ const STAT_TITLES: Dictionary[StringName, String] = {
 }
 
 const EFFECT_TEXT: Dictionary[StringName, String] = {
-	&"disciplined" : "Discipline : pertes de santé mentale -50%",
-	&"undisciplined" : "Faible discipline : pertes de santé mentale +50%",
-	&"motivated" : "Motivation : gains d'intellignece +50%",
-	&"unmotivated" : "Faible motivation : gains d'intelligence -50%",
-	&"resilient" : "Endurante : possibilité d'aller au deuxième cours après une nuit blanche",
-	&"delicate" : "pass all day",
+	&"disciplined" : "Pertes de santé mentale -50%",
+	&"undisciplined" : "Pertes de santé mentale +50%",
+	&"motivated" : "Gains d'intellignece +50%",
+	&"unmotivated" : "Gains d'intelligence -50%",
+	&"resilient" : "Possibilité d'aller au deuxième cours après une nuit blanche",
+	&"delicate" : "Pour récupérer, vous devez dormir pendant tous les cours de la journée",
 	&"run-down" : "Toutes vos caractéristiques sont réduites de 1",
-	&"quick-witted" : "You can see the changes before pass the lesson"
+	&"quick-witted" : "Vous pouvez désormais faire une séance de révision par semaine au lieu de deux"
 }
 
 @export var roles: Array[PlayerRole] = []
@@ -50,6 +50,7 @@ var _prev_debuffs : Array[StringName] = []
 @onready var stat_container : VBoxContainer = \
 	$Margin/Content/StatsScroll/Stats
 
+## Checks the available roles and prepares the character creation screen
 func _ready()->void:
 	_set_details_visible(false)
 	confirm_button.disabled = true
@@ -63,6 +64,7 @@ func _ready()->void:
 	
 	confirm_button.pressed.connect(_on_confirm_pressed)
 	
+## Reserves index zero for "zero choice" and adds the available roles
 func _setup_role_selector()->void:
 	role_selector.clear()
 	role_selector.add_item("Cliquez pour choisir une classe")
@@ -74,6 +76,7 @@ func _setup_role_selector()->void:
 	role_selector.select(0)
 	role_selector.item_selected.connect(_on_role_selected)
 	
+## Creates one slider row per stat and connects its change requests
 func _create_stat_rows()->void:
 	for stat_id in CharacterDraft.STAT_IDS:
 		var row: StatRow = STAT_ROW_SCENE.instantiate()
@@ -85,6 +88,7 @@ func _create_stat_rows()->void:
 		
 		stat_rows.append(row)
 	
+## Toggles character details and clears notifications when hidden
 func _set_details_visible(show_details : bool)-> void:
 	role_label.visible = show_details
 	$Margin/Content/Summary.visible = show_details
@@ -95,7 +99,8 @@ func _set_details_visible(show_details : bool)-> void:
 	description_label.visible = show_details
 	if not show_details:
 		_reset_notif()
-		
+
+## Starts a new draft without announcing its initial effects
 func _on_role_selected(index : int)->void:
 	if index <= 0 or index > roles.size():
 		return
@@ -121,12 +126,14 @@ func _on_role_selected(index : int)->void:
 	
 	_refresh_ui(false)
 	_set_details_visible(true)
-	
+
+## Asks the draft to validate and apply the requested stat change
 func _on_change_requested(stat_id : StringName, amount : int)->void:
 	if draft == null:
 		return
 	draft.change_stat(stat_id, amount)
-	
+
+## Finalizes the player once, even if saving takes several attempts
 func _on_confirm_pressed()->void:
 	if draft == null or confirm_button.disabled:
 		return
@@ -152,7 +159,8 @@ func _on_confirm_pressed()->void:
 	character_created.emit()
 	
 	_open_next_scene()
-	
+
+## Creates the output folder if needed and saves the player as a resource
 func _save_player()->Error:
 	var err := DirAccess.make_dir_recursive_absolute(PLAYER_PATH.get_base_dir())
 	
@@ -160,7 +168,8 @@ func _save_player()->Error:
 		return err
 		
 	return ResourceSaver.save(player, PLAYER_PATH)
-	
+
+## Opens the next scene if one is assigned
 func _open_next_scene()->void:
 	if next_scene == null:
 		return
@@ -169,7 +178,8 @@ func _open_next_scene()->void:
 	
 	if err != OK:
 		push_error("Unable to open scene : %s"%error_string(err))
-	
+
+## Stops the current animation and clears the notification window
 func _reset_notif()->void:
 	if _notif_tween != null:
 		if _notif_tween.is_valid():
@@ -179,7 +189,8 @@ func _reset_notif()->void:
 	notif_window.hide()
 	notif_window.modulate.a=1.0
 	notif.clear()
-	
+
+## Replaces the current message, flashes it twice, then fades it out
 func _add_notif(message : String, color: StringName = &"")->void:
 	_reset_notif()
 	
@@ -197,7 +208,8 @@ func _add_notif(message : String, color: StringName = &"")->void:
 	_notif_tween.tween_interval(5.4)
 	_notif_tween.tween_property(notif_window, "modulate:a", 0.0, 1.0)
 	_notif_tween.tween_callback(notif_window.hide)
-	
+
+## Reports one change, prioritizing new effects over lost ones
 func _update_notifs(buffs: Array[StringName], debuffs: Array[StringName])->void:
 	for id in buffs:
 		if id not in _prev_buffs:
@@ -230,7 +242,8 @@ func _update_notifs(buffs: Array[StringName], debuffs: Array[StringName])->void:
 				&"NotificationGood"
 			)
 			return
-	
+
+## Updates the controls and summary to match the current draft
 func _refresh_ui(show_notifs:bool = true)->void:
 	var points := draft.get_available_points()
 	var editable := not draft.is_complete()
@@ -244,7 +257,8 @@ func _refresh_ui(show_notifs:bool = true)->void:
 	
 	_refresh_stats(points, editable)
 	_refresh_effects(show_notifs)
-	
+
+## Updates each slider with its value, limits, and remaining points
 func _refresh_stats(points:int, editable: bool)->void:
 	for row in stat_rows:
 		row.update_view(
@@ -255,9 +269,11 @@ func _refresh_stats(points:int, editable: bool)->void:
 			editable
 		)
 
+## Returns the effect description or its ID if no description is available
 func _effect_text(id: StringName)->String:
 	return EFFECT_TEXT.get(id, str(id))
 
+## Displays active effects and remembers them for the next comparison
 func _refresh_effects(show_notif: bool)->void:
 	var buffs := draft.get_buffs()
 	var debuffs := draft.get_debuffs()

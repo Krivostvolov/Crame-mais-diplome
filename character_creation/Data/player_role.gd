@@ -23,6 +23,7 @@ const MAX_STAT := 10
 @export_group("Cards")
 @export var cards : Array[ActionCard] = []
 
+## Returns a fresh dictionary of starting stats for this role
 func get_base_stats()->Dictionary[StringName, int]:
 	return{
 		&"mental_health" : base_mental_health,
