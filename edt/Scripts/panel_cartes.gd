@@ -52,10 +52,6 @@ func _ready() -> void:
 	# Une nouvelle partie repart toujours avec des jobs non obligatoires
 	var carte_job: ActionCard = load("res://cards/Data/job.tres")
 	carte_job.is_mandatory = false
-	
-	if player.role.id == "etudiant_etranger":
-		CARD_PATHS.erase("res://cards/Data/prefecture.tres")
-
 	var profile: StringName = &""
 	if player.role != null:
 		profile = player.role.id
@@ -302,8 +298,13 @@ func _make_test_player() -> Player:
 
 func _load_cards() -> Array[ActionCard]:
 	var result: Array[ActionCard] = []
+	var profile: StringName = &""
+	if player != null and player.role != null:
+		profile = player.role.id
 	for path in CARD_PATHS:
 		var card: ActionCard = load(path)
+		if card.profile != &"" and card.profile != profile:
+			continue
 		result.append(card)
 	return result
 
