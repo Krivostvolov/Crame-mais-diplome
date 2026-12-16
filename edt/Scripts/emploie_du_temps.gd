@@ -20,7 +20,7 @@ signal replacer(ActionCard)
 @onready var _jours: HBoxContainer = $Contenu/Tableau/ZoneJours/Jours
 @onready var _label_aide: Label = $Contenu/Aide/LabelAide
 
-var edt_data: EDTData = EDTData.new()
+var edt_data: EDTData = load("res://edt/Scripts/EDTData.tres")
 @export var semaine_active: int = 0
 
 ## Carte choisie dans le panneau, en attente d'un clic sur une case (null = aucune)
