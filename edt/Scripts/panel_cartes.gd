@@ -438,6 +438,9 @@ func retirer_carte(card: ActionCard, appliques: Dictionary) -> void:
 		var supplements: Dictionary = pile.pop_back()
 		for stat in supplements:
 			player.set(stat, clampi(int(player.get(stat)) - supplements[stat], 0, ActionCard.STAT_MAX))
+	# Une caractéristique reste toujours entre 0 et 10 (retirer dans le désordre peut la faire déborder)
+	for stat in STATS_JOUEUR:
+		player.set(stat, clampi(int(player.get(stat)), ActionCard.STAT_MIN, ActionCard.STAT_MAX))
 	_print_stats("Retirée « %s »" % card.title)
 	if card.id == "rediger_cv":
 		_cv_cree = false

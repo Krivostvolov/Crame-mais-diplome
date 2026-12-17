@@ -74,10 +74,7 @@ func apply_to(target_player: Player) -> Dictionary:
 ## Annule les effets réellement appliqués (valeurs renvoyées par apply_to)
 func retirer_effets(target_player: Player, appliques: Dictionary) -> void:
 	for stat_id in appliques:
-		var nouvelle_valeur: int = int(target_player.get(stat_id)) - int(appliques[stat_id])
-		if stat_id != &"money":
-			nouvelle_valeur = clampi(nouvelle_valeur, STAT_MIN, STAT_MAX)
-		target_player.set(stat_id, nouvelle_valeur)
+		target_player.set(stat_id, int(target_player.get(stat_id)) - int(appliques[stat_id]))
 
 func _apply_modifiers(stat_id: StringName, amount: int, target_player: Player) -> int:
 	if stat_id == &"mental_health" and amount < 0:
