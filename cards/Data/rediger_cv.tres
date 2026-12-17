@@ -6,7 +6,7 @@
 script = ExtResource("1_card")
 id = &"rediger_cv"
 title = "Rédiger un CV"
-description = "Il est obligatoire de rediger votre CV avant de trouver un travaill."
+description = "Il faut rédiger ton CV pour pouvoir travailler. Il devient obligatoire quand tu n'as plus d'argent."
 duration_hours = 4
 effect_discipline = 2
 effect_motivation = -1
