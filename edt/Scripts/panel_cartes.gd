@@ -29,7 +29,7 @@ const CARTES_CHERES: Array[String] = [
 ]
 
 const FIN_SCENE := "res://end_screen/end_screen.tscn"
-const PLAYER_PATH := "res://character_creation/Data/out/created_player.tres"
+const PLAYER_PATH := "user://created_player.tres"
 const LOYER: int = 60
 const FATIGUE_SEMAINE: int = 1  # chaque nouvelle semaine : -1 santé mentale (stress, fatigue)
 var _revisions_min: int = 2  # moins de révisions dans la semaine : -1 intelligence (on oublie)
