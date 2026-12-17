@@ -443,22 +443,22 @@ func _prendre_photo() -> void:
 	_photo_semaine = _stats_joueur()
 	_photo_semaine[&"money"] = player.money
 
-## Repart de la photo du début de semaine, rejoue les cartes posées dans l'ordre,
-## puis retire l'intelligence perdue à cause des cours manqués
+## Repart de la photo du début de semaine, retire l'intelligence perdue à cause des cours manqués,
+## puis rejoue les cartes posées dans l'ordre (les révisions peuvent donc la regagner)
 func _recalculer_caracteristiques() -> void:
 	if _photo_semaine.is_empty():
 		_prendre_photo()
 	for stat in STATS_JOUEUR:
 		player.set(stat, _photo_semaine[stat])
 	player.money = _photo_semaine[&"money"]
-	for carte in _cartes_posees:
-		var avant: Dictionary = _stats_joueur()
-		carte.apply_to(player)
-		_appliquer_effets_a_la_pose(avant)
 	@warning_ignore("integer_division")
 	var perte: int = mini(_cours_manques / COURS_PAR_POINT, player.intelligence)
 	player.intelligence -= perte
 	_intel_perdue_semaine = perte
+	for carte in _cartes_posees:
+		var avant: Dictionary = _stats_joueur()
+		carte.apply_to(player)
+		_appliquer_effets_a_la_pose(avant)
 
 func _print_stats(label: String) -> void:
 	print("[%s] santé mentale=%d | intelligence=%d | endurance=%d | discipline=%d | motivation=%d | argent=%d" % [
