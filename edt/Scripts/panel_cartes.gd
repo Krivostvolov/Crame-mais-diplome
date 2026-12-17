@@ -185,6 +185,7 @@ func set_cours_manques(nb: int) -> void:
 		var gain: int = mini(-ecart, _intel_perdue_semaine)
 		player.intelligence = mini(player.intelligence + gain, ActionCard.STAT_MAX)
 		_intel_perdue_semaine -= gain
+	player.discipline -= 1
 	joueur_modifie.emit(player)
 	if nb != avant:
 		afficher_message("Cours manqués cette semaine : %d \n(-%d intelligence, 1 point tous les %d cours)." % [nb, _intel_perdue_semaine, COURS_PAR_POINT])
@@ -205,18 +206,20 @@ func _appliquer_oubli() -> String:
 func _on_valider_semaine() -> void:
 	if _partie_finie:
 		return
+	
+	if not manager.advance_week():
+		afficher_message("Place d'abord les cartes obligatoires.")
+		return
+	
 	SoundFX.play_effect(click_sound)
 	var oubli: String = _appliquer_oubli()
+	
 	if manager.is_last_week():
 		_terminer_partie()
 		return
 	# Intelligence à zéro en fin de semaine : l'année est perdue
 	if player.intelligence <= 0:
 		_terminer_partie()
-		return
-
-	if not manager.advance_week():
-		afficher_message("Place d'abord les cartes obligatoires.")
 		return
 
 	var semaine: int = manager.get_current_week()
@@ -255,7 +258,10 @@ func _on_valider_semaine() -> void:
 	_rafraichir_effets()
 	joueur_modifie.emit(player)
 	_maj_bouton_semaine()
-	afficher_message(oubli + message)
+	if not oubli == "":
+		afficher_message(oubli + message)
+	else :
+		afficher_message(message)
 	_verifier_game_over()
 
 ## ajoute ou supprime la capacite a poser les actions qui coutent de l'argent
@@ -269,16 +275,6 @@ const STATS_JOUEUR: Array[StringName] = [
 	&"mental_health", &"intelligence", &"endurance", &"discipline", &"motivation"
 ]
 
-## Effets des buffs / debuffs sur les cartes posées.
-## Facteur appliqué aux PERTES (delta < 0) ou aux GAINS (delta > 0) d'une stat.
-const MULTIPLICATEURS_PERTES: Dictionary = {
-	&"disciplined": {"stat": &"mental_health", "facteur": 0.5},
-	&"undisciplined": {"stat": &"mental_health", "facteur": 1.5},
-}
-const MULTIPLICATEURS_GAINS: Dictionary = {
-	&"motivated": {"stat": &"intelligence", "facteur": 1.5},
-	&"unmotivated": {"stat": &"intelligence", "facteur": 0.5},
-}
 ## « run-down » : -1 sur chaque caractéristique modifiée par la carte
 const MALUS_RUN_DOWN: int = 1
 
@@ -298,28 +294,22 @@ func _a_effet(effet: StringName) -> bool:
 ## Retourne {stat: supplément réellement appliqué} (utilisé pour l'annulation).
 func _appliquer_effets_a_la_pose(avant: Dictionary) -> Dictionary:
 	var supplements: Dictionary = {}
+	
 	for stat in STATS_JOUEUR:
 		var actuel: int = player.get(stat)
 		var delta: int = actuel - avant[stat]
+		
 		if delta == 0:
 			continue
-
-		var facteur: float = 1.0
-		var table: Dictionary = MULTIPLICATEURS_PERTES if delta < 0 else MULTIPLICATEURS_GAINS
-		for effet in table:
-			if table[effet]["stat"] == stat and _a_effet(effet):
-				facteur *= table[effet]["facteur"]
-
-		var voulu: int = roundi(delta * facteur)
+		var voulu: int = delta
 		if _a_effet(&"run-down"):
 			voulu -= MALUS_RUN_DOWN
-
-		var cible: int = clampi(avant[stat] + voulu, 0, ActionCard.STAT_MAX)
+		var cible : int = clampi(avant[stat] + voulu, 0, ActionCard.STAT_MAX)
 		if cible != actuel:
 			supplements[stat] = cible - actuel
 			player.set(stat, cible)
 	return supplements
-
+	
 ## Game over si la santé mentale est tombée à 0 (vérifié à la validation de la semaine)
 func _verifier_game_over() -> void:
 	if not _partie_finie and GameResult.est_abandon(player):
@@ -423,7 +413,7 @@ func valider_placement(card: ActionCard) -> Dictionary:
 		_supplements_par_carte[card].append(supplements)
 		_print_stats("Après « %s »" % card.title)
 		joueur_modifie.emit(player)
-	if card.id == "rediger_cv" && !_cv_cree:
+	if card.id == "rediger_cv":
 		_cv_cree = true
 		card.recurring = false
 	return appliques
@@ -432,6 +422,9 @@ func valider_placement(card: ActionCard) -> Dictionary:
 func retirer_carte(card: ActionCard, appliques: Dictionary) -> void:
 	if _partie_finie:
 		return
+	if card.id == "rediger_cv":
+		_cv_cree = false
+		card.recurring = true
 	manager.unplace_card(card, player, appliques)
 	var pile: Array = _supplements_par_carte.get(card, [])
 	if not pile.is_empty():
@@ -439,9 +432,6 @@ func retirer_carte(card: ActionCard, appliques: Dictionary) -> void:
 		for stat in supplements:
 			player.set(stat, clampi(int(player.get(stat)) - supplements[stat], 0, ActionCard.STAT_MAX))
 	_print_stats("Retirée « %s »" % card.title)
-	if card.id == "rediger_cv":
-		_cv_cree = false
-		card.recurring = true
 	joueur_modifie.emit(player)
 
 func _print_stats(label: String) -> void:
