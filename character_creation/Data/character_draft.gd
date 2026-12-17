@@ -69,6 +69,8 @@ func change_stat(stat_id: StringName, amount: int)->bool:
 		
 	_available_points -= amount
 	
+	_preview.refresh_effects()
+	
 	changed.emit()
 	return true
 

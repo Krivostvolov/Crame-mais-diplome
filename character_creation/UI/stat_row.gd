@@ -35,7 +35,7 @@ func setup(id: StringName, title : String)->void:
 	stat_name.text = title
 	stat_icon.texture = load("res://Design/icons/%s.svg"%stat_id)
 
-# updates UI after changes
+## Displays the confirmed value and limits increases to the available points
 func update_view(val:int, base_val:int, max_val: int, available_points:int, editable:bool=true)->void:
 	_current_value = val
 	_minimum_value = base_val
@@ -51,7 +51,8 @@ func update_view(val:int, base_val:int, max_val: int, available_points:int, edit
 	value_label.text = "%d/%d"%[val, max_val]
 	
 	_update_marker()
-	
+
+## Requests a valid change while keeping the last confirmed value
 func _on_value_changed(new_val :float)->void:
 	bar.set_value_no_signal(_current_value)
 	
@@ -69,6 +70,7 @@ func _on_value_changed(new_val :float)->void:
 	if amount != 0:
 		change_requested.emit(stat_id, amount)
 
+## Aligns the marker with the role's minimum on the slider track
 func _update_marker()->void:
 	var fraction := inverse_lerp(
 		bar.min_value,

@@ -11,37 +11,15 @@ const STAT_IDS: Array[StringName] = [
 
 @export var role: PlayerRole
 
-@export var mental_health : int :
-	set(value):
-		mental_health = value
-		refresh_effects()
-		
-@export var intelligence : int :
-	set(value):
-		intelligence = value
-		refresh_effects()
-		
-@export var endurance : int :
-	set(value):
-		endurance = value
-		refresh_effects()
-		
-@export var discipline : int:
-	set(value):
-		discipline = value
-		refresh_effects()
-		
-@export var motivation : int:
-	set(value):
-		motivation = value
-		refresh_effects()
-		
+@export var mental_health : int 
+@export var intelligence : int 
+@export var endurance : int 
+@export var discipline : int
+@export var motivation : int
 @export var money : int
 
 @export var buffs : Array[StringName] = []
 @export var debuffs : Array[StringName] = []
-
-var _initializing := true
 
 func _init(
 	selected_role : PlayerRole = null,
@@ -60,9 +38,7 @@ func _init(
 	
 	buffs = active_buffs.duplicate()
 	debuffs = active_debuffs.duplicate()
-	
-	_initializing = false
-	
+		
 	if not stats.is_empty():
 		refresh_effects()
 
@@ -76,9 +52,6 @@ func _set_effect(effects: Array[StringName], id: StringName, active: bool)->void
 
 ## Updates buffs and debuffs based on the current stat values
 func refresh_effects()->void:
-	if _initializing:
-		return
-		
 	# Buffs
 	_set_effect(buffs, &"disciplined", discipline > 7)
 	_set_effect(buffs, &"motivated", motivation > 7)
@@ -137,32 +110,3 @@ func copy()->Player:
 		buffs,
 		debuffs
 	)
-
-func refresh_buffs()-> void:
-	var conditional:Array[StringName] = []
-	
-	if discipline > 7:
-		conditional.append(&"disciplined")
-		
-	if motivation > 7:
-		conditional.append(&"motivated")
-		
-	if endurance > 7:
-		conditional.append(&"resilient")
-	buffs = conditional
-	
-func refresh_debuffs()-> void:
-	var conditional : Array[StringName] = []
-	
-	if discipline < 4:
-		conditional.append(&"undisciplined")
-		
-	if motivation < 4:
-		conditional.append(&"unmotivated")
-		
-	if endurance < 4:
-		conditional.append(&"delicate")
-		
-	if mental_health < 3:
-		conditional.append(&"run-down")
-	debuffs = conditional

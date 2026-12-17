@@ -29,10 +29,10 @@ const CARTES_CHERES: Array[String] = [
 ]
 
 const FIN_SCENE := "res://end_screen/end_screen.tscn"
-const PLAYER_PATH := "user://created_player.tres"
+const PLAYER_PATH := "res://character_creation/Data/out/created_player.tres"
 const LOYER: int = 60
 const FATIGUE_SEMAINE: int = 1  # chaque nouvelle semaine : -1 santé mentale (stress, fatigue)
-const REVISIONS_MIN: int = 2  # moins de révisions dans la semaine : -1 intelligence (on oublie)
+var _revisions_min: int = 2  # moins de révisions dans la semaine : -1 intelligence (on oublie)
 const COURS_PAR_POINT: int = 2  # 2 cours manqués dans la semaine = -1 point d'intelligence
 const STATS_EPUISE: Array[StringName] = [&"mental_health", &"intelligence", &"endurance", &"discipline", &"motivation"]
 
@@ -69,7 +69,6 @@ func _ready() -> void:
 	manager.availability_changed.connect(_populate)
 	manager.availability_changed.connect(_maj_bouton_semaine)
 	_bouton_semaine.pressed.connect(_on_valider_semaine)
-	_bouton_semaine.tooltip_text = "Il faut au moins %d révisions par semaine, sinon tu perds 1 point d'intelligence." % REVISIONS_MIN
 	CardView.utiliser_style_du_theme(_bouton_semaine)
 	_populate()
 	_maj_bouton_semaine()
@@ -106,8 +105,11 @@ func _charger_joueur() -> Player:
 
 ## Les buffs et débuffs suivent les caractéristiques actuelles (mêmes seuils qu'à la création)
 func _rafraichir_effets() -> void:
-	player.refresh_buffs()
-	player.refresh_debuffs()
+	player.refresh_effects()
+	
+	_revisions_min = 1 if player.has_buff(&"quick-witted") else 2
+	
+	_bouton_semaine.tooltip_text = ("Nombre minimum de révisions par semaine : %d"% _revisions_min)
 
 ## Met à jour le texte et l'état du bouton selon la semaine et les cartes obligatoires
 func _maj_bouton_semaine() -> void:
@@ -147,7 +149,6 @@ func set_cours_manques(nb: int) -> void:
 		var gain: int = mini(-ecart, _intel_perdue_semaine)
 		player.intelligence = mini(player.intelligence + gain, ActionCard.STAT_MAX)
 		_intel_perdue_semaine -= gain
-	_rafraichir_effets()
 	joueur_modifie.emit(player)
 	if nb != avant:
 		afficher_message("Cours manqués cette semaine : %d \n(-%d intelligence, 1 point tous les %d cours)." % [nb, _intel_perdue_semaine, COURS_PAR_POINT])
@@ -159,11 +160,12 @@ func nouvelle_semaine() -> void:
 
 ## Moins de REVISIONS_MIN révisions dans la semaine : on oublie une partie du cours
 func _appliquer_oubli() -> String:
-	if manager.get_placed_count(&"reviser") >= REVISIONS_MIN or player.intelligence <= 0:
+	if manager.get_placed_count(&"reviser") >= _revisions_min or player.intelligence <= 0:
+		print("%s\n"[manager.get_placed_count(&"reviser")])
 		return ""
 	player.intelligence -= 1
-	_rafraichir_effets()
 	joueur_modifie.emit(player)
+	print("%d, %d\n"%[manager.get_placed_count(&"reviser"), _revisions_min])
 	return "Pas assez de révisions : tu oublies une partie du cours (-1 intelligence)."
 
 func _on_valider_semaine() -> void:
@@ -190,10 +192,9 @@ func _on_valider_semaine() -> void:
 
 	player.money -= LOYER
 	player.mental_health = maxi(player.mental_health - FATIGUE_SEMAINE, 0)
-	var message: String = "\nLoyer payé (-%d €), fatigue de la semaine (-%d santé mentale)." % [LOYER, FATIGUE_SEMAINE, player.money]
+	var message: String = "\nLoyer payé (-%d €), fatigue de la semaine (-%d santé mentale)." % [LOYER, FATIGUE_SEMAINE]
 
 	# Épuisé (santé mentale très basse) : toutes les caractéristiques baissent de 1 chaque semaine
-	_rafraichir_effets()
 	if player.debuffs.has(&"run-down"):
 		for stat in STATS_EPUISE:
 			player.set(stat, maxi(int(player.get(stat)) - 1, 0))
@@ -348,7 +349,7 @@ func _make_test_player() -> Player:
 		&"discipline": role.base_discipline,
 		&"motivation": role.base_motivation
 	}
-	return Player.new(role, stats, role.base_money, role.starting_buffs, role.starting_debuffs)
+	return Player.new(role, stats, role.base_money)
 
 func _load_cards() -> Array[ActionCard]:
 	var result: Array[ActionCard] = []
@@ -415,12 +416,10 @@ func _on_card_clicked(view: CardView) -> void:
 func valider_placement(card: ActionCard) -> Dictionary:
 	if _partie_finie:
 		return {}
-	_rafraichir_effets()
 	var appliques: Dictionary = {}
 	var avant: Dictionary = _stats_joueur()
 	if manager.place_card(card, player):
 		appliques = manager.effets_derniere_carte
-		_rafraichir_effets()
 		var supplements: Dictionary = _appliquer_effets_a_la_pose(avant)
 		if not _supplements_par_carte.has(card):
 			_supplements_par_carte[card] = []
@@ -437,7 +436,6 @@ func retirer_carte(card: ActionCard, appliques: Dictionary) -> void:
 	if _partie_finie:
 		return
 	manager.unplace_card(card, player, appliques)
-	_rafraichir_effets()
 	var pile: Array = _supplements_par_carte.get(card, [])
 	if not pile.is_empty():
 		var supplements: Dictionary = pile.pop_back()

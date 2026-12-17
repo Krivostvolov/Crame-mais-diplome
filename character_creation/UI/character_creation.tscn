@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://cfwbtflmg0xcu" path="res://character_creation/Data/etudiant_natif.tres" id="3_0mlfk"]
 [ext_resource type="Resource" uid="uid://cb0bo7muun57u" path="res://character_creation/Data/etudiant_etranger.tres" id="4_0mlfk"]
 [ext_resource type="Resource" uid="uid://d3yv2bgu2scpc" path="res://character_creation/Data/etudiant_resident.tres" id="5_xtxo8"]
+[ext_resource type="PackedScene" uid="uid://baxrll0xbymjm" path="res://edt/Scenes/InterfaceEDT.tscn" id="7_5wbmy"]
 [ext_resource type="Script" uid="uid://ubf0jpbt3hmc" path="res://character_creation/UI/points_counter.gd" id="8_rjtxf"]
 
 [node name="CharacterCreation" type="Control" unique_id=84887927]
@@ -19,6 +20,7 @@ grow_vertical = 2
 theme = ExtResource("1_g65ol")
 script = ExtResource("1_36c1c")
 roles = Array[ExtResource("2_hk65n")]([ExtResource("3_0mlfk"), ExtResource("4_0mlfk"), ExtResource("5_xtxo8")])
+next_scene = ExtResource("7_5wbmy")
 
 [node name="BackGround" type="ColorRect" parent="." unique_id=155587909]
 layout_mode = 1

@@ -14,7 +14,8 @@ const DESCRIPTIONS_EFFETS: Dictionary = {
 	&"unmotivated" : "Faible motivation : chaque gain d'intelligence diminue de 1",
 	&"resilient" : "Endurance : tu peux aller au deuxième cours après une nuit blanche",
 	&"delicate" : "Faible endurance : après une nuit blanche, tu sèches toute la journée du lendemain",
-	&"run-down" : "Toutes tes caractéristiques baissent de 1 chaque semaine"
+	&"run-down" : "Toutes tes caractéristiques baissent de 1 chaque semaine",
+	&"quick-witted" : "Vous pouvez désormais faire une séance de révision par semaine au lieu de deux"
 }
 
 const ICONES_STATS := {
@@ -38,8 +39,6 @@ func _ready() -> void:
 func afficher(joueur: Player) -> void:
 	if joueur == null:
 		return
-	joueur.refresh_buffs()
-	joueur.refresh_debuffs()
 	_buffs = _lire_liste(joueur, "buffs")
 	_debuffs = _lire_liste(joueur, "debuffs")
 	_lbl_ressources.text = "Ressources financières : %d" % joueur.money
@@ -85,7 +84,7 @@ func _cacher_popup() -> void:
 	_popup.visible = false
 
 func _icone(nom: String, valeur: float) -> String:
-	return "[img width=14 height=14]%s[/img] %s" % [ICONES_STATS[nom], _etoiles(valeur)]
+	return "[img width=20 height=20]%s[/img] %s" % [ICONES_STATS[nom], _etoiles(valeur)]
 
 func _ligne_stats(joueur: Player) -> String:
 	return "  ".join([
@@ -99,13 +98,10 @@ func _ligne_stats(joueur: Player) -> String:
 ## Stat sur 10 -> 5 étoiles
 func _etoiles(v: float) -> String:
 	var points := clampi(roundi(v), 0, 10)
-	var pleines := points / 2
-	var demi := points % 2 == 1
-	var vides := 5 - pleines - (1 if demi else 0)
-	var s := "★".repeat(pleines)
-	if demi:
-		s += "[color=#8fa0c8]★[/color]"  # demi-etoile : etoile pleine plus claire (la police de l IUT n a pas le caractere demi-etoile)
-	s += "[color=#9aa0a6]" + "☆".repeat(vides) + "[/color]"  # etoiles vides en gris
+	var pleines := points
+	var vides := 10 - pleines
+	var s := "▮".repeat(pleines)
+	s += "▯".repeat(vides)
 	return s
 
 func _effets(liste: Array) -> String:
