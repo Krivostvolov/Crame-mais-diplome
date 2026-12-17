@@ -30,6 +30,16 @@ Jeu de gestion d'emploi du temps par cartes, sur cinq semaines. Le joueur crée 
 
 La touche F11 active le plein écran.
 
+## Téléchargement
+
+Le jeu est fourni prêt à l'emploi dans le dossier de rendu (Seafile) :
+
+- `CrameMaisDiplome-windows.zip` : Windows 64 bits, à décompresser puis à lancer.
+- `CrameMaisDiplome-linux.zip` : Linux 64 bits, à décompresser puis à lancer.
+- `crame-mais-diplome_1.0_amd64.deb` : paquet Debian/Ubuntu (`sudo apt install ./crame-mais-diplome_1.0_amd64.deb`).
+
+Le guide complet est dans `INSTALL.md`.
+
 ## Lancer le projet
 
 - Installer Godot 4.7 (rendu « Compatibility ») : https://godotengine.org
@@ -78,7 +88,7 @@ Outils : Godot 4.7 (rendu Compatibility), GDScript, Git et GitLab.
 
 ### Modifier les cours
 
-Les cours sont décrits dans `edt/Scripts/EDTData.gd` : un dictionnaire par semaine, avec pour chaque jour (0 = lundi) une liste de cours (`debut` en créneaux, `duree`, `nom`). Chacune des cinq semaines a son propre emploi du temps (clé 0 pour la semaine 1, clé 1 pour la semaine 2, et ainsi de suite). Une semaine sans entrée reprend les cours de la semaine 1.
+Les cours sont décrits dans la ressource `edt/Scripts/EDTData.tres` (sa classe est dans `EDTData.gd`), modifiable dans l'inspecteur de Godot : un dictionnaire par semaine, avec pour chaque jour (0 = lundi) une liste de cours (`debut` en créneaux, `duree`, `nom`). Chacune des cinq semaines a son propre emploi du temps (clé 0 pour la semaine 1, clé 1 pour la semaine 2, et ainsi de suite). Une semaine sans entrée reprend les cours de la semaine 1.
 
 ### Autres points d'entrée
 

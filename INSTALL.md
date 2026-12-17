@@ -13,7 +13,9 @@ Les fichiers à télécharger et leurs liens se trouvent dans le `README.md`, se
 
 ## Installation sous Windows
 
-### Avec l'installateur (recommandé)
+### Avec l'installateur (si le fichier est fourni)
+
+L'installateur `CrameMaisDiplome-Setup.exe` se fabrique sous Windows avec Inno Setup (voir `installer/README.md`). S'il n'est pas fourni, utiliser la version sans installateur ci-dessous.
 
 1. Télécharger `CrameMaisDiplome-Setup.exe`.
 2. Double-cliquer dessus et suivre les étapes (choix du dossier, raccourci sur le Bureau).
