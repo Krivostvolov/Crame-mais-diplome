@@ -24,7 +24,7 @@ Parmi les objectifs du cahier des charges, nous en avons retenu quatre :
 **Règles de la grille :**
 - Une carte se pose en cliquant sur son créneau de départ, dans la plage horaire indiquée sur la carte. Elle peut recouvrir une pause ou un cours, mais pas une autre carte.
 - Un cours recouvert est un cours manqué : deux cours manqués dans la semaine coûtent 1 point d'intelligence. Retirer la carte rend le cours et l'intelligence.
-- Une même carte ne se pose qu'une fois par jour, dans la limite de son nombre de placements par semaine. On ne peut pas poser plus de 6 cartes par semaine (la sieste automatique n'est pas comptée).
+- Une même carte ne se pose qu'une fois par jour, dans la limite de son nombre de placements par semaine. On ne peut pas poser plus de 6 cartes par semaine (la sieste automatique n'est pas comptée). Les cartes obligatoires encore à placer gardent leur place : les autres cartes ne peuvent pas prendre les 6 places.
 - Le jeu refuse une pose qui empêcherait de placer une carte obligatoire encore en attente.
 - Une nuit blanche (ou un job) est impossible le vendredi : la sieste du lendemain n'entrerait pas dans la semaine. Le lendemain, la sieste remplace les cours du matin, et seulement le premier cours pour une personne endurante. La sieste ne se retire pas seule : elle part avec la carte qui l'a déclenchée.
 

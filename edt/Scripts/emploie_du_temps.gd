@@ -253,6 +253,15 @@ func _planifier(action: ActionCard, jour: int, slot: int) -> Dictionary:
 	if _nb_cartes_posees() >= NB_CARTES_MAX:
 		refus["message"] = "Tu ne peux placer que %d cartes par semaine." % NB_CARTES_MAX
 		return refus
+
+	# Les cartes obligatoires encore à placer gardent leur place parmi les 6 cartes de la semaine
+	if not action.is_mandatory:
+		var places_gardees: int = 0
+		for obligatoire in card_panel.manager.get_pending_mandatory_cards():
+			places_gardees += card_panel.manager.get_remaining(obligatoire)
+		if _nb_cartes_posees() + places_gardees >= NB_CARTES_MAX:
+			refus["message"] = "Garde de la place : il te reste %d carte(s) obligatoire(s) à placer cette semaine." % places_gardees
+			return refus
 	
 	var manque := _ce_qui_manque(action)
 	if manque != "":
