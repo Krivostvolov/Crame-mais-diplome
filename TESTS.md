@@ -18,6 +18,20 @@ Objectif : au moins 30 parties complètes (10 par membre), tous profils confondu
 | Fête et sorties uniquement | échec académique |
 | Jeu varié (repos, repas, job quand l'argent baisse, au moins 2 révisions par semaine) | diplôme |
 
+## Tests automatiques
+
+Un simulateur (`tests/simu_jeu.gd`) joue des parties complètes sur le vrai code du jeu : vraies scènes, vraies cartes, vraies règles et vrai écran de fin, pour les trois profils et plusieurs stratégies (au hasard, équilibrée, tout réviser, sport et révisions, ne rien faire, fête, nuits blanches, job). Il vérifie en particulier :
+
+- la création du personnage et sa sauvegarde ;
+- qu'une carte obligatoire peut toujours être posée (aucun blocage) ;
+- que les caractéristiques restent entre 0 et 10 ;
+- que retirer des cartes, dans n'importe quel ordre, remet exactement les valeurs d'avant ;
+- qu'un clic refusé ne modifie rien ;
+- les compteurs de cartes, les chevauchements, le loyer, le passage des semaines ;
+- la fin de partie obtenue, le score et les textes de l'écran de fin.
+
+Mode d'emploi : `tests/LISEZMOI.md`. Ces parties s'ajoutent aux parties jouées à la main ci-dessous, elles ne les remplacent pas.
+
 ## Parties jouées
 
 | N° | Testeur | Profil | Stratégie | Fin obtenue | Score | Bugs ou remarques |
