@@ -47,7 +47,7 @@ Windows peut afficher « Windows a protégé votre ordinateur », car le jeu n'e
 
 ## Utilisation
 
-Les règles du jeu sont dans le `README.md`, section « Comment jouer ». Tout se joue à la souris ; la touche F11 active le plein écran pendant la partie.
+Les règles du jeu sont dans le `README.md`, section « Comment jouer », et en détail dans `DESCRIPTION.md`. Tout se joue à la souris ; la touche F11 active le plein écran pendant la partie.
 
 ## Sauvegarde du personnage
 
