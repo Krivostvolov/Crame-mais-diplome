@@ -56,7 +56,6 @@ La touche F11 active le plein écran.
 - `DESCRIPTION.md` : objectifs pédagogiques, description du jeu, actions du joueur, informations renvoyées au joueur, création du personnage.
 - `CONVENTIONS.md` : conventions de code, de nommage et de travail avec Git.
 - `INSTALL.md` : guide d'installation et d'utilisation (Windows, Linux, depuis les sources).
-- `TESTS.md` : suivi des parties de test.
 - `tests/` : simulateur de parties automatiques sur le vrai code du jeu (mode d'emploi dans `tests/LISEZMOI.md`).
 - `installer/` : scripts pour fabriquer le paquet .deb et l'installateur Windows.
 - `LICENSE` et `THIRD_PARTY_NOTICES.txt` : licence du jeu et crédits des composants tiers.

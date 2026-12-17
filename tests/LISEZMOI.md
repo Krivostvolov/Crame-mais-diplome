@@ -1,6 +1,6 @@
 # Tests automatiques
 
-`simu_jeu.gd` joue des parties complètes sur le vrai code du jeu (vraies scènes, vraies cartes, vraies règles, vrai écran de fin) et écrit un rapport. Les résultats sont décrits dans `TESTS.md`.
+`simu_jeu.gd` joue des parties complètes sur le vrai code du jeu (vraies scènes, vraies cartes, vraies règles, vrai écran de fin) et écrit un rapport.
 
 Depuis la racine du projet (Godot 4.7 installé, commande `godot` ou chemin complet) :
 
