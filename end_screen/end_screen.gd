@@ -9,7 +9,6 @@ const GAME_SCENE := "res://main_menu/main_menu.tscn"
 @onready var _valeur_sante: Label = %ValeurSante
 @onready var _valeur_intelligence: Label = %ValeurIntelligence
 @onready var _valeur_argent: Label = %ValeurArgent
-@onready var _valeur_profil: Label = %ValeurProfil
 @onready var _bilan: Label = %Bilan
 @onready var _bouton_rejouer: Button = %BoutonRejouer
 
@@ -19,7 +18,7 @@ func _ready() -> void:
 		push_warning("Aucun résultat de partie : écran de fin lancé seul (valeurs de test).")
 		resultat = {
 			"fin": "Diplômé par chance",
-			"message": "Oupss, le chien du Z. à mangé ton diplôme...",
+			"message": "Oups, le chien du Z. a mangé ton diplôme...",
 			"score": 67,
 			"sante": 1,
 			"intelligence": 1,

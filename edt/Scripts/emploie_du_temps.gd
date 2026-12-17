@@ -38,6 +38,9 @@ var _style_apercu_ko: StyleBoxFlat
 
 func _ready() -> void:
 	_modele = _copier_sans_cartes(edt_data.emploie_du_temps[0])
+	# Une nouvelle partie repart sans les cartes de la précédente (la ressource EDTData est partagée)
+	for semaine in edt_data.emploie_du_temps.keys():
+		edt_data.emploie_du_temps[semaine] = _copier_sans_cartes(edt_data.emploie_du_temps[semaine])
 
 	var colonnes_jour := _jours.get_children()
 	for jour in colonnes_jour.size():
@@ -198,7 +201,7 @@ func _on_clic_case(jour: int, slot: int) -> void:
 	if entree["type"] == 1:
 		_retirer_carte_posee(jour, entree)
 	elif String(entree["nom"]).strip_edges() != "":
-		card_panel.afficher_message("Un cours ne se supprime pas. Vous pouvez tout de même remplacer un cours par une carte.")
+		card_panel.afficher_message("Un cours ne se supprime pas, mais tu peux poser une carte par-dessus (le cours sera manqué).")
 
 # ---------------------------------------------------------------------------
 # Aperçu sous la souris
@@ -239,7 +242,7 @@ func _cacher_apercu() -> void:
 
 ## Calcule où la carte atterrit si on clique sur "slot" du jour. Renvoie {ok, debut, message, entree}.
 ## Règles : 6 cartes max par semaine ; une même carte une seule fois par jour ; une autre carte bloque ;
-## un cours ne peut être remplacé que par une carte obligatoire ; une pause peut être remplacée ;
+## une carte peut recouvrir un cours (il compte alors comme manqué) ou une pause ;
 ## une nuit blanche exige que la sieste du lendemain ait de la place.
 func _planifier(action: ActionCard, jour: int, slot: int) -> Dictionary:
 	var duree: int = action.duration_hours
@@ -248,7 +251,7 @@ func _planifier(action: ActionCard, jour: int, slot: int) -> Dictionary:
 	var refus := {"ok": false, "debut": debut, "message": ""}
 
 	if _nb_cartes_posees() >= NB_CARTES_MAX:
-		refus["message"] = "Vous ne pouvez placer que %d cartes par semaine." % NB_CARTES_MAX
+		refus["message"] = "Tu ne peux placer que %d cartes par semaine." % NB_CARTES_MAX
 		return refus
 
 	# Le clic doit tomber dans la plage horaire autorisée de la carte
@@ -406,8 +409,7 @@ func _calculer_sieste(jour: int) -> Dictionary:
 		"lendemain": lendemain,
 	}
 
-## Pose la sieste du lendemain (la place a déjà été vérifiée dans _planifier)
-## Le lendemain commence par une Sieste qui prend la place des cours du matin
+## Pose la sieste du lendemain : elle prend la place des cours du matin
 ## (la place a déjà été vérifiée dans _planifier)
 func _planifier_sieste(jour: int) -> void:
 	var plan: Dictionary = _calculer_sieste(jour)
@@ -474,7 +476,7 @@ func _style_plein(fond: Color, bordure: Color, rayon: int, epaisseur: int) -> St
 
 ## Compte les cours manqués de la semaine et laisse le panneau en déduire la perte d'intelligence.
 ## Le total est recalculé à chaque fois : tout reste réversible.
-## La sieste n'est pas comptée ici (comme avant) : voir la remarque sur sieste.
+## La sieste n'est pas comptée ici : les cours qu'elle fait sécher ne coûtent pas d'intelligence.
 func _recalculer_cours_manques() -> void:
 	var total: int = 0
 	for jour in JOURS:

@@ -29,7 +29,7 @@ const CARTES_CHERES: Array[String] = [
 ]
 
 const FIN_SCENE := "res://end_screen/end_screen.tscn"
-const PLAYER_PATH := "res://character_creation/Data/out/created_player.tres"
+const PLAYER_PATH := "user://created_player.tres"
 const LOYER: int = 60
 const FATIGUE_SEMAINE: int = 1  # chaque nouvelle semaine : -1 santé mentale (stress, fatigue)
 var _revisions_min: int = 2  # moins de révisions dans la semaine : -1 intelligence (on oublie)
@@ -57,6 +57,9 @@ func _ready() -> void:
 	# Une nouvelle partie repart toujours avec un job non obligatoire
 	var carte_job: ActionCard = load("res://cards/Data/job.tres")
 	carte_job.is_mandatory = false
+	var carte_cv_depart: ActionCard = load("res://cards/Data/rediger_cv.tres")
+	carte_cv_depart.is_mandatory = false
+	carte_cv_depart.recurring = true
 
 	var profile: StringName = &""
 	if player.role != null:
@@ -161,11 +164,9 @@ func nouvelle_semaine() -> void:
 ## Moins de REVISIONS_MIN révisions dans la semaine : on oublie une partie du cours
 func _appliquer_oubli() -> String:
 	if manager.get_placed_count(&"reviser") >= _revisions_min or player.intelligence <= 0:
-		print("%s\n"[manager.get_placed_count(&"reviser")])
 		return ""
 	player.intelligence -= 1
 	joueur_modifie.emit(player)
-	print("%d, %d\n"%[manager.get_placed_count(&"reviser"), _revisions_min])
 	return "Pas assez de révisions : tu oublies une partie du cours (-1 intelligence)."
 
 func _on_valider_semaine() -> void:
@@ -231,43 +232,6 @@ func _effet_precartie(suppression: bool) -> void:
 	_populate()
 	_maj_bouton_semaine()
 
-## Applique les buffs et debuffs actifs du joueur sur ses statistiques.
-## À adapter selon la structure exacte de Player (buffs/debuffs = Array[StringName] ou Dictionary).
-func _appliquer_buffs_debuffs() -> void:
-	# Exemple : chaque buff/debuff est une StringName dans player.buffs / player.debuffs
-	# et modifie une stat selon une table de correspondance.
-	const EFFETS_BUFFS := {
-		&"resilient": {"stat": &"endurance", "delta": 1},
-		&"motivated": {"stat": &"motivation", "delta": 1},
-		&"focused": {"stat": &"discipline", "delta": 1},
-		&"clever": {"stat": &"intelligence", "delta": 1},
-		&"stressed": {"stat": &"mental_health", "delta": -1},
-		&"tired": {"stat": &"endurance", "delta": -1},
-		&"lazy": {"stat": &"discipline", "delta": -1},
-		&"demotivated": {"stat": &"motivation", "delta": -1},
-	}
-	for buff in player.buffs:
-		if EFFETS_BUFFS.has(buff):
-			_appliquer_effet_stat(EFFETS_BUFFS[buff])
-	for debuff in player.debuffs:
-		if EFFETS_BUFFS.has(debuff):
-			_appliquer_effet_stat(EFFETS_BUFFS[debuff])
-
-func _appliquer_effet_stat(effet: Dictionary) -> void:
-	var stat: StringName = effet["stat"]
-	var delta: int = effet["delta"]
-	match stat:
-		&"mental_health":
-			player.mental_health = clampi(player.mental_health + delta, 0, ActionCard.STAT_MAX)
-		&"intelligence":
-			player.intelligence = clampi(player.intelligence + delta, 0, ActionCard.STAT_MAX)
-		&"endurance":
-			player.endurance = clampi(player.endurance + delta, 0, ActionCard.STAT_MAX)
-		&"discipline":
-			player.discipline = clampi(player.discipline + delta, 0, ActionCard.STAT_MAX)
-		&"motivation":
-			player.motivation = clampi(player.motivation + delta, 0, ActionCard.STAT_MAX)
-
 const STATS_JOUEUR: Array[StringName] = [
 	&"mental_health", &"intelligence", &"endurance", &"discipline", &"motivation"
 ]
@@ -323,7 +287,7 @@ func _appliquer_effets_a_la_pose(avant: Dictionary) -> Dictionary:
 			player.set(stat, cible)
 	return supplements
 
-## Game over immédiat si la santé mentale tombe à 0
+## Game over si la santé mentale est tombée à 0 (vérifié à la validation de la semaine)
 func _verifier_game_over() -> void:
 	if not _partie_finie and GameResult.est_abandon(player):
 		_terminer_partie()
@@ -453,7 +417,7 @@ func _print_stats(label: String) -> void:
 		player.endurance, player.discipline, player.motivation, player.money
 	])
 
-## Affiche un message pendant 4 secondes
+## Affiche un message quelques secondes (2 au minimum, plus s'il est long)
 var _message_generation: int = 0
 func afficher_message(texte: String) -> void:
 	# Après un game over, la scène de fin remplace celle-ci : le panneau n'est plus dans l'arbre
@@ -463,7 +427,7 @@ func afficher_message(texte: String) -> void:
 	_message_generation += 1
 	var ma_generation := _message_generation
 	_label_message.text = texte
-	await get_tree().create_timer(1.0 * (texte.length()/18)).timeout
+	await get_tree().create_timer(maxf(2.0, texte.length() / 18.0)).timeout
 	if is_instance_valid(_label_message) and _message_generation == ma_generation:
 		_label_message.text = ""
 		_label_message.visible = false

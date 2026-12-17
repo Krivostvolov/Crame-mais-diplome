@@ -24,8 +24,8 @@ Jeu de gestion d'emploi du temps par cartes, sur cinq semaines. Le joueur crée 
 
 1. Menu principal : « Commencer ».
 2. Création du personnage : choisir un profil, répartir ses points, puis confirmer. Le profil donne des valeurs de départ et des bonus ou des malus.
-3. Emploi du temps : cliquer sur une carte du panneau, puis sur un créneau libre de la grille pour la poser (clic droit ou Échap pour annuler) ; cliquer sur une carte déjà posée pour la retirer. Les cours ne se suppriment pas, et une carte ne se pose qu'une fois par jour. Les cartes obligatoires (inscription, logement, préfecture pour les étudiants étrangers) doivent être placées avant de valider la semaine.
-4. Une nuit blanche rapporte de l'intelligence et de la motivation, mais le lendemain matin est perdu : une sieste remplace les cours. Chaque nouvelle semaine, le loyer (60 €) et la fatigue (-1 santé mentale) sont prélevés, et moins de 2 révisions dans la semaine font oublier une partie du cours. Toutes les valeurs sont dans `DESCRIPTION.md`.
+3. Emploi du temps : cliquer sur une carte du panneau, puis sur un créneau libre de la grille pour la poser (clic droit ou Échap pour annuler) ; cliquer sur une carte déjà posée pour la retirer. Une carte peut recouvrir une pause ou un cours (un cours recouvert est un cours manqué : deux cours manqués coûtent 1 point d'intelligence). Une même carte ne se pose qu'une fois par jour, et 6 cartes au maximum par semaine. Les cartes obligatoires (courses chaque semaine, inscription et logement en semaine 1, préfecture pour les étudiants étrangers en semaine 2) doivent être placées avant de valider la semaine.
+4. Une nuit blanche rapporte de l'intelligence et de la motivation, mais le lendemain matin est perdu : une sieste remplace les cours (le job a le même effet). À chaque validation de semaine, le loyer (60 €) et la fatigue (-1 santé mentale) sont prélevés, et moins de 2 révisions dans la semaine font oublier une partie du cours. Quand l'argent tombe à zéro, un job et un CV deviennent obligatoires. Toutes les valeurs sont dans `DESCRIPTION.md`.
 5. À la fin de la cinquième semaine, « Passer les examens » affiche la fin de partie et le score. La partie s'arrête plus tôt si la santé mentale tombe à zéro.
 
 La touche F11 active le plein écran.
@@ -67,7 +67,7 @@ Outils : Godot 4.7 (rendu Compatibility), GDScript, Git et GitLab.
 ### Ajouter une carte
 
 1. Dans Godot, créer une ressource `ActionCard` dans `cards/Data/` (clic droit, Nouvelle ressource).
-2. Remplir ses champs : `id`, `title`, premier créneau (`beginnig`), limite de fin (`end_limit`), durée (`duration_hours`, en créneaux de 30 minutes), nombre de placements par semaine (`max_per_week`), semaine d'apparition (`first_week`, `recurring`) et effets (`effect_*`). Le créneau 0 correspond à 8h.
+2. Remplir ses champs : `id`, `title`, premier créneau (`beginnig`), limite de fin (`end_limit`), durée (`duration_hours`, en créneaux de 30 minutes), nombre de placements par semaine (`max_per_week`), semaine d'apparition (`first_week`, `recurring`), caractère obligatoire (`is_mandatory`), profil réservé (`profile`, vide pour tous) et effets (`effect_*`). Le créneau 0 correspond à 8h. Un `name_effect` égal à `sieste` impose une sieste le lendemain.
 3. Ajouter le chemin de la carte à la liste `CARD_PATHS` de `edt/Scripts/panel_cartes.gd`.
 
 ### Ajouter un profil
@@ -83,7 +83,7 @@ Les cours sont décrits dans `edt/Scripts/EDTData.gd` : un dictionnaire par sema
 ### Autres points d'entrée
 
 - Règles de fin de partie et score : `cards/Logic/game_result.gd`.
-- Effets des buffs et des débuffs sur les cartes : `cards/Logic/action_card.gd`.
+- Effets des buffs et des débuffs sur les cartes : `cards/Logic/action_card.gd` et `edt/Scripts/panel_cartes.gd`. Leurs conditions d'apparition : `character_creation/Data/player.gd`.
 - Équilibrage : valeurs des cartes dans `cards/Data/*.tres` ; loyer, fatigue et oubli de révisions dans les constantes de `edt/Scripts/panel_cartes.gd` ; seuils de réussite dans `game_result.gd`.
 - Sons : `SoundFX.play_effect()` (autoload) et `MusicPlayer` pour la musique.
 - Le personnage créé est enregistré dans `user://created_player.tres`, hors du dépôt.
