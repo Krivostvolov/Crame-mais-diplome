@@ -61,7 +61,7 @@ func _ready() -> void:
 	var profile: StringName = &""
 	if player.role != null:
 		profile = player.role.id
-		
+
 	_label_message.visible = false
 
 	manager = CardManager.new(_load_cards())
@@ -119,7 +119,6 @@ func _maj_bouton_semaine() -> void:
 			_bouton_semaine.text = "Passer les examens"
 			_bouton_semaine.disabled = false
 		else:
-			print("Obligatoires en attente : ", manager.get_pending_mandatory_cards().map(func(c): return c.title))
 			_bouton_semaine.text = "Cartes obligatoires à placer"
 			_bouton_semaine.disabled = true
 		return
@@ -191,7 +190,7 @@ func _on_valider_semaine() -> void:
 
 	player.money -= LOYER
 	player.mental_health = maxi(player.mental_health - FATIGUE_SEMAINE, 0)
-	var message: String = "\nLoyer payé (-%d €), fatigue de la semaine (-%d santé mentale). \nArgent : %d €." % [LOYER, FATIGUE_SEMAINE, player.money]
+	var message: String = "\nLoyer payé (-%d €), fatigue de la semaine (-%d santé mentale)." % [LOYER, FATIGUE_SEMAINE, player.money]
 
 	# Épuisé (santé mentale très basse) : toutes les caractéristiques baissent de 1 chaque semaine
 	_rafraichir_effets()
@@ -230,6 +229,28 @@ func _effet_precartie(suppression: bool) -> void:
 	manager.set_cartes_cheres_actives(_cartes_cheres_actives)
 	_populate()
 	_maj_bouton_semaine()
+
+## Applique les buffs et debuffs actifs du joueur sur ses statistiques.
+## À adapter selon la structure exacte de Player (buffs/debuffs = Array[StringName] ou Dictionary).
+func _appliquer_buffs_debuffs() -> void:
+	# Exemple : chaque buff/debuff est une StringName dans player.buffs / player.debuffs
+	# et modifie une stat selon une table de correspondance.
+	const EFFETS_BUFFS := {
+		&"resilient": {"stat": &"endurance", "delta": 1},
+		&"motivated": {"stat": &"motivation", "delta": 1},
+		&"focused": {"stat": &"discipline", "delta": 1},
+		&"clever": {"stat": &"intelligence", "delta": 1},
+		&"stressed": {"stat": &"mental_health", "delta": -1},
+		&"tired": {"stat": &"endurance", "delta": -1},
+		&"lazy": {"stat": &"discipline", "delta": -1},
+		&"demotivated": {"stat": &"motivation", "delta": -1},
+	}
+	for buff in player.buffs:
+		if EFFETS_BUFFS.has(buff):
+			_appliquer_effet_stat(EFFETS_BUFFS[buff])
+	for debuff in player.debuffs:
+		if EFFETS_BUFFS.has(debuff):
+			_appliquer_effet_stat(EFFETS_BUFFS[debuff])
 
 func _appliquer_effet_stat(effet: Dictionary) -> void:
 	var stat: StringName = effet["stat"]
