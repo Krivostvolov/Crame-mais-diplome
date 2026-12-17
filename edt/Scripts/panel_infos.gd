@@ -38,14 +38,78 @@ const ICONES_STATS := {
 	"endurance": "res://Design/icons/endurance.svg",
 }
 
+## Ordre d'affichage des caractéristiques dans la barre du haut
+const ORDRE_STATS: Array[String] = ["mental_health", "intelligence", "motivation", "discipline", "endurance"]
+
+## Barre de 10 cases dessinées : sa largeur est fixe, quelle que soit la police de l'ordinateur
+class BarreStat extends Control:
+	const NB_CASES := 10
+	const CASE_L := 7.0
+	const CASE_H := 16.0
+	const ESPACE := 2.0
+	const COULEUR_PLEINE := Color(0.20, 0.24, 0.33)
+	const COULEUR_VIDE := Color(0.55, 0.58, 0.65)
+
+	var valeur: int = 0
+
+	func _init() -> void:
+		custom_minimum_size = Vector2(NB_CASES * (CASE_L + ESPACE) - ESPACE, CASE_H)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func regler(v: int) -> void:
+		valeur = clampi(v, 0, NB_CASES)
+		queue_redraw()
+
+	func _draw() -> void:
+		for i in NB_CASES:
+			var rect := Rect2(i * (CASE_L + ESPACE), 0.0, CASE_L, CASE_H)
+			if i < valeur:
+				draw_rect(rect, COULEUR_PLEINE)
+			else:
+				draw_rect(rect.grow(-0.5), COULEUR_VIDE, false, 1.0)
+
+var _barres: Dictionary = {}
 var _buffs: Array = []
 var _debuffs: Array = []
 
 func _ready() -> void:
+	_construire_barres()
+	_lbl_ressources.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	# Un Label ignore la souris par défaut : il faut le lui demander
 	_lbl_effets.mouse_filter = Control.MOUSE_FILTER_STOP
 	_lbl_effets.mouse_entered.connect(_afficher_popup)
 	_lbl_effets.mouse_exited.connect(_cacher_popup)
+
+## Remplace le texte des stats par une icône et une barre dessinée par caractéristique
+func _construire_barres() -> void:
+	var ligne := HBoxContainer.new()
+	ligne.add_theme_constant_override("separation", 12)
+	ligne.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	for nom in ORDRE_STATS:
+		var groupe := HBoxContainer.new()
+		groupe.add_theme_constant_override("separation", 4)
+		var icone := TextureRect.new()
+		icone.texture = load(ICONES_STATS[nom])
+		icone.custom_minimum_size = Vector2(20, 20)
+		icone.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icone.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icone.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		groupe.add_child(icone)
+		var barre := BarreStat.new()
+		barre.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		groupe.add_child(barre)
+		ligne.add_child(groupe)
+		_barres[nom] = barre
+	var parent := _lbl_stats.get_parent()
+	parent.add_child(ligne)
+	parent.move_child(ligne, _lbl_stats.get_index())
+	_lbl_stats.visible = false
+
+func _maj_barres(joueur: Player) -> void:
+	if _barres.is_empty():
+		return
+	for nom in ORDRE_STATS:
+		_barres[nom].regler(int(joueur.get(nom)))
 
 ## Appelé par le signal joueur_modifie de PanelCartes
 func afficher(joueur: Player) -> void:
@@ -54,7 +118,7 @@ func afficher(joueur: Player) -> void:
 	_buffs = _lire_liste(joueur, "buffs")
 	_debuffs = _lire_liste(joueur, "debuffs")
 	_lbl_ressources.text = "Ressources financières : %d €" % joueur.money
-	_lbl_stats.text = _ligne_stats(joueur)
+	_maj_barres(joueur)
 	_lbl_effets.text = _texte_effets()
 	if _popup.visible:
 		_afficher_popup()   # rafraîchit le contenu si on survole pendant la mise à jour
@@ -94,27 +158,6 @@ func _afficher_popup() -> void:
 
 func _cacher_popup() -> void:
 	_popup.visible = false
-
-func _icone(nom: String, valeur: float) -> String:
-	return "[img width=20 height=20]%s[/img] %s" % [ICONES_STATS[nom], _etoiles(valeur)]
-
-func _ligne_stats(joueur: Player) -> String:
-	return "  ".join([
-		_icone("mental_health", joueur.mental_health),
-		_icone("intelligence", joueur.intelligence),
-		_icone("motivation", joueur.motivation),
-		_icone("discipline", joueur.discipline),
-		_icone("endurance", joueur.endurance),
-	])
-
-## Stat sur 10 -> 10 cases (pleines, puis vides)
-func _etoiles(v: float) -> String:
-	var points := clampi(roundi(v), 0, 10)
-	var pleines := points
-	var vides := 10 - pleines
-	var s := "▮".repeat(pleines)
-	s += "▯".repeat(vides)
-	return s
 
 func _effets(liste: Array) -> String:
 	if liste.is_empty():
