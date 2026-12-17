@@ -55,6 +55,7 @@ var _dialogue_abandon: ConfirmationDialog
 func _ready() -> void:
 	player = _charger_joueur()
 	_rafraichir_effets()
+	_prendre_photo()
 	# Une nouvelle partie repart toujours avec un job non obligatoire
 	var carte_job: ActionCard = load("res://cards/Data/job.tres")
 	carte_job.is_mandatory = false
@@ -174,17 +175,7 @@ func set_cours_manques(nb: int) -> void:
 		return
 	var avant: int = _cours_manques
 	_cours_manques = nb
-	@warning_ignore("integer_division")
-	var cible: int = nb / COURS_PAR_POINT
-	var ecart: int = cible - _intel_perdue_semaine
-	if ecart > 0:
-		var perte: int = mini(ecart, player.intelligence)
-		player.intelligence -= perte
-		_intel_perdue_semaine += perte
-	elif ecart < 0:
-		var gain: int = mini(-ecart, _intel_perdue_semaine)
-		player.intelligence = mini(player.intelligence + gain, ActionCard.STAT_MAX)
-		_intel_perdue_semaine -= gain
+	_recalculer_caracteristiques()
 	joueur_modifie.emit(player)
 	if nb != avant:
 		afficher_message("Cours manqués cette semaine : %d \n(-%d intelligence, 1 point tous les %d cours)." % [nb, _intel_perdue_semaine, COURS_PAR_POINT])
@@ -193,6 +184,7 @@ func set_cours_manques(nb: int) -> void:
 func nouvelle_semaine() -> void:
 	_cours_manques = 0
 	_intel_perdue_semaine = 0
+	_cartes_posees.clear()
 
 ## Moins de REVISIONS_MIN révisions dans la semaine : on oublie une partie du cours
 func _appliquer_oubli() -> String:
@@ -253,6 +245,7 @@ func _on_valider_semaine() -> void:
 
 	player.mental_health = clampi(player.mental_health, 0, ActionCard.STAT_MAX)
 	_rafraichir_effets()
+	_prendre_photo()
 	joueur_modifie.emit(player)
 	_maj_bouton_semaine()
 	afficher_message(oubli + message)
@@ -282,8 +275,11 @@ const MULTIPLICATEURS_GAINS: Dictionary = {
 ## « run-down » : -1 sur chaque caractéristique modifiée par la carte
 const MALUS_RUN_DOWN: int = 1
 
-# Suppléments appliqués par carte (pile), pour pouvoir les annuler si on retire la carte
-var _supplements_par_carte: Dictionary = {}
+# Les caractéristiques sont recalculées à chaque pose / retrait : on repart de la photo du début de
+# semaine et on rejoue les cartes posées dans l'ordre. Retirer toutes les cartes remet donc exactement
+# les valeurs du début de semaine, quel que soit l'ordre, et les valeurs restent entre 0 et 10.
+var _photo_semaine: Dictionary = {}
+var _cartes_posees: Array[ActionCard] = []
 
 func _stats_joueur() -> Dictionary:
 	var stats: Dictionary = {}
@@ -414,13 +410,10 @@ func valider_placement(card: ActionCard) -> Dictionary:
 	if _partie_finie:
 		return {}
 	var appliques: Dictionary = {}
-	var avant: Dictionary = _stats_joueur()
 	if manager.place_card(card, player):
 		appliques = manager.effets_derniere_carte
-		var supplements: Dictionary = _appliquer_effets_a_la_pose(avant)
-		if not _supplements_par_carte.has(card):
-			_supplements_par_carte[card] = []
-		_supplements_par_carte[card].append(supplements)
+		_cartes_posees.append(card)
+		_recalculer_caracteristiques()
 		_print_stats("Après « %s »" % card.title)
 		joueur_modifie.emit(player)
 	if card.id == "rediger_cv" && !_cv_cree:
@@ -432,20 +425,40 @@ func valider_placement(card: ActionCard) -> Dictionary:
 func retirer_carte(card: ActionCard, appliques: Dictionary) -> void:
 	if _partie_finie:
 		return
-	manager.unplace_card(card, player, appliques)
-	var pile: Array = _supplements_par_carte.get(card, [])
-	if not pile.is_empty():
-		var supplements: Dictionary = pile.pop_back()
-		for stat in supplements:
-			player.set(stat, clampi(int(player.get(stat)) - supplements[stat], 0, ActionCard.STAT_MAX))
-	# Une caractéristique reste toujours entre 0 et 10 (retirer dans le désordre peut la faire déborder)
-	for stat in STATS_JOUEUR:
-		player.set(stat, clampi(int(player.get(stat)), ActionCard.STAT_MIN, ActionCard.STAT_MAX))
+	if appliques.is_empty():
+		return  # carte posée sans effet (2e sieste de la semaine) : rien à retirer
+	manager.unplace_card(card, player, {})  # les effets sont recalculés juste après
+	var rang: int = _cartes_posees.rfind(card)
+	if rang >= 0:
+		_cartes_posees.remove_at(rang)
+	_recalculer_caracteristiques()
 	_print_stats("Retirée « %s »" % card.title)
 	if card.id == "rediger_cv":
 		_cv_cree = false
 		card.recurring = true
 	joueur_modifie.emit(player)
+
+## Mémorise les caractéristiques et l'argent en début de semaine (avant toute carte posée)
+func _prendre_photo() -> void:
+	_photo_semaine = _stats_joueur()
+	_photo_semaine[&"money"] = player.money
+
+## Repart de la photo du début de semaine, rejoue les cartes posées dans l'ordre,
+## puis retire l'intelligence perdue à cause des cours manqués
+func _recalculer_caracteristiques() -> void:
+	if _photo_semaine.is_empty():
+		_prendre_photo()
+	for stat in STATS_JOUEUR:
+		player.set(stat, _photo_semaine[stat])
+	player.money = _photo_semaine[&"money"]
+	for carte in _cartes_posees:
+		var avant: Dictionary = _stats_joueur()
+		carte.apply_to(player)
+		_appliquer_effets_a_la_pose(avant)
+	@warning_ignore("integer_division")
+	var perte: int = mini(_cours_manques / COURS_PAR_POINT, player.intelligence)
+	player.intelligence -= perte
+	_intel_perdue_semaine = perte
 
 func _print_stats(label: String) -> void:
 	print("[%s] santé mentale=%d | intelligence=%d | endurance=%d | discipline=%d | motivation=%d | argent=%d" % [
