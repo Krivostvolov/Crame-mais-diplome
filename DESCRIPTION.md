@@ -53,7 +53,7 @@ Parmi les objectifs du cahier des charges, nous en avons retenu quatre :
 | Chercher un logement (semaine 1, dès 14h) | 2 h | 1 | santé mentale -2 |
 | Préfecture (étranger, semaine 2, matin) | 4 h 30 | 1 | santé mentale -4 |
 
-**Fins :** abandon (santé mentale à zéro), échec académique (intelligence inférieure à 6), diplômé épuisé (santé mentale inférieure à 6), diplômé serein. Le score vaut 100 points par point de santé mentale et d'intelligence, 10 points par point d'endurance, de discipline et de motivation, et 1 point par tranche de 10 € restants.
+**Fins :** abandon (santé mentale à zéro), abandon volontaire (bouton « Abandonner »), échec académique (intelligence inférieure à 6), diplômé épuisé (santé mentale inférieure à 6), diplômé serein. Le score vaut 100 points par point de santé mentale et d'intelligence, 10 points par point d'endurance, de discipline et de motivation, et 1 point par tranche de 10 € restants.
 
 ## Actions du joueur
 
@@ -61,6 +61,7 @@ Parmi les objectifs du cahier des charges, nous en avons retenu quatre :
 - **Placer une carte :** cliquer sur une carte du panneau, puis sur le créneau de départ dans la grille (l'aperçu est vert si la carte peut être posée, rouge sinon). Clic droit ou Échap pour annuler.
 - **Retirer une carte :** cliquer sur une carte posée dans la grille. Ses effets sont annulés et elle redevient disponible. La sieste est automatique : elle part avec la nuit blanche ou le job qui l'a déclenchée.
 - **Valider la semaine :** cliquer sur le bouton de validation, possible quand les cartes obligatoires sont placées. À la dernière semaine, le bouton devient « Passer les examens ».
+- **Abandonner :** bouton « Abandonner la partie » sous le bouton de semaine. Après confirmation, la partie s'arrête et l'écran de fin affiche « Abandon volontaire » avec un bilan pédagogique.
 - **Lire les effets actifs :** survoler la zone des buffs et débuffs de la barre du haut.
 - **Régler le son :** musique et effets sonores depuis les paramètres du menu principal.
 - **Plein écran :** touche F11 pendant la partie (Échap pour en sortir).

@@ -16,6 +16,23 @@ static func calculer_score(joueur: Player) -> int:
 	var bonus: int = joueur.endurance + joueur.discipline + joueur.motivation
 	return joueur.mental_health * 100 + joueur.intelligence * 100 + bonus * 10 + int(joueur.money / 10.0)
 
+## Abandon volontaire (bouton « Abandonner ») : la partie s'arrête tout de suite
+static func abandonner(joueur: Player) -> Dictionary:
+	var profil: String = ""
+	if joueur.role != null:
+		profil = str(joueur.role.id)
+	dernier_resultat = {
+		"fin": "Abandon volontaire",
+		"message": "Tu as décidé d'arrêter ta partie avant la fin des cinq semaines.",
+		"score": calculer_score(joueur),
+		"sante": joueur.mental_health,
+		"intelligence": joueur.intelligence,
+		"argent": joueur.money,
+		"profil": profil,
+		"abandon_volontaire": true
+	}
+	return dernier_resultat
+
 ## Calcule la fin de partie, la mémorise dans dernier_resultat et la retourne
 static func evaluer(joueur: Player) -> Dictionary:
 	var profil: String = ""
