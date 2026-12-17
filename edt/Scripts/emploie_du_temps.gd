@@ -309,6 +309,9 @@ func _planifier(action: ActionCard, jour: int, slot: int) -> Dictionary:
 
 ## Renvoie ce qui manque pour poser la carte ("" si tout va bien)
 func _ce_qui_manque(action: ActionCard) -> String:
+	# Une carte obligatoire doit toujours pouvoir se poser, sinon la semaine ne peut plus être validée
+	if action.is_mandatory:
+		return ""
 	var joueur: Player = card_panel.player
 	for id in Player.STAT_IDS:
 		if joueur.get_stat(id) + action.get("effect_" + id) < 0:
