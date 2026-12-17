@@ -6,8 +6,7 @@
 script = ExtResource("1_card")
 id = &"sport"
 title = "Séance de sport"
-description = "Le sport protège la santé mentale et développe l'endurance, au prix d'un peu de temps.
-"
+description = "Le sport protège la santé mentale et développe l'endurance, au prix d'un peu de temps."
 duration_hours = 2
 max_per_week = 2
 effect_mental_health = 2

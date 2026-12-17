@@ -6,16 +6,28 @@ extends Panel
 @onready var _popup: PanelContainer = find_child("Popup", true, false)
 @onready var _popup_label: Label = find_child("PopupLabel", true, false)
 
-## Descriptions affichées au survol. Clé = id de l'effet (StringName), à compléter.
+## Noms affichés dans la barre du haut. Clé = id de l'effet (StringName).
+const NOMS_EFFETS: Dictionary = {
+	&"disciplined" : "Discipliné",
+	&"undisciplined" : "Indiscipliné",
+	&"motivated" : "Motivé",
+	&"unmotivated" : "Démotivé",
+	&"resilient" : "Endurant",
+	&"delicate" : "Fragile",
+	&"run-down" : "Épuisé",
+	&"quick-witted" : "Vif d'esprit"
+}
+
+## Descriptions affichées au survol. Clé = id de l'effet (StringName).
 const DESCRIPTIONS_EFFETS: Dictionary = {
-	&"disciplined" : "Discipline : chaque perte de santé mentale est réduite de 1",
-	&"undisciplined" : "Faible discipline : chaque perte de santé mentale est augmentée de 1",
-	&"motivated" : "Motivation : chaque gain d'intelligence augmente de 1",
-	&"unmotivated" : "Faible motivation : chaque gain d'intelligence diminue de 1",
-	&"resilient" : "Endurance : tu peux aller au deuxième cours après une nuit blanche",
-	&"delicate" : "Faible endurance : après une nuit blanche, tu sèches toute la journée du lendemain",
-	&"run-down" : "Toutes tes caractéristiques baissent de 1 chaque semaine",
-	&"quick-witted" : "Vous pouvez désormais faire une séance de révision par semaine au lieu de deux"
+	&"disciplined" : "Les pertes de santé mentale des cartes sont réduites",
+	&"undisciplined" : "Les pertes de santé mentale des cartes sont augmentées",
+	&"motivated" : "Les gains d'intelligence des cartes sont augmentés",
+	&"unmotivated" : "Les gains d'intelligence des cartes sont réduits",
+	&"resilient" : "Après une nuit blanche, tu ne sèches que le premier cours du lendemain",
+	&"delicate" : "Aucune atténuation après une nuit blanche : tu sèches tous les cours du lendemain matin",
+	&"run-down" : "Chaque semaine, toutes tes caractéristiques baissent de 1, et chaque carte posée te coûte 1 point de plus",
+	&"quick-witted" : "Une seule séance de révision par semaine te suffit (au lieu de deux)"
 }
 
 const ICONES_STATS := {
@@ -41,7 +53,7 @@ func afficher(joueur: Player) -> void:
 		return
 	_buffs = _lire_liste(joueur, "buffs")
 	_debuffs = _lire_liste(joueur, "debuffs")
-	_lbl_ressources.text = "Ressources financières : %d" % joueur.money
+	_lbl_ressources.text = "Ressources financières : %d €" % joueur.money
 	_lbl_stats.text = _ligne_stats(joueur)
 	_lbl_effets.text = _texte_effets()
 	if _popup.visible:
@@ -95,7 +107,7 @@ func _ligne_stats(joueur: Player) -> String:
 		_icone("endurance", joueur.endurance),
 	])
 
-## Stat sur 10 -> 5 étoiles
+## Stat sur 10 -> 10 cases (pleines, puis vides)
 func _etoiles(v: float) -> String:
 	var points := clampi(roundi(v), 0, 10)
 	var pleines := points
@@ -113,7 +125,7 @@ func _effets(liste: Array) -> String:
 	return ", ".join(noms)
 
 func _nom_effet(id: StringName) -> String:
-	return str(id).replace("_", " ").capitalize()
+	return NOMS_EFFETS.get(id, str(id).replace("_", " ").capitalize())
 
 ## Contenu du panneau : une ligne par buff / debuff avec sa description
 func _texte_popup() -> String:
@@ -122,7 +134,7 @@ func _texte_popup() -> String:
 		lignes.append("BUFFS : ")
 		lignes.append_array(_lignes_effets(_buffs))
 	if not _debuffs.is_empty():
-		lignes.append("DEBUFFS : ")
+		lignes.append("DÉBUFFS : ")
 		lignes.append_array(_lignes_effets(_debuffs))
 	return "\n".join(lignes)
 

@@ -36,7 +36,6 @@ func _on_start_pressed()->void:
 	settings_button.disabled = true;
 	exit_button.disabled = true;
 	SoundFX.play_effect(settings_sound)
-	await SoundFX.finished
 	
 func _on_settings_pressed()->void:
 	SoundFX.play_effect(settings_sound)
