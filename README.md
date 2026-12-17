@@ -32,11 +32,11 @@ La touche F11 active le plein écran.
 
 ## Téléchargement
 
-Le jeu est fourni prêt à l'emploi dans le dossier de rendu (Seafile) :
+Le jeu est fourni prêt à l'emploi dans le dossier `releases/` du dépôt (clic sur un lien pour télécharger) :
 
-- `CrameMaisDiplome-windows.zip` : Windows 64 bits, à décompresser puis à lancer.
-- `CrameMaisDiplome-linux.zip` : Linux 64 bits, à décompresser puis à lancer.
-- `crame-mais-diplome_1.0_amd64.deb` : paquet Debian/Ubuntu (`sudo apt install ./crame-mais-diplome_1.0_amd64.deb`).
+- [CrameMaisDiplome-windows.zip](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/CrameMaisDiplome-windows.zip) : Windows 64 bits, à décompresser puis à lancer.
+- [CrameMaisDiplome-linux.zip](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/CrameMaisDiplome-linux.zip) : Linux 64 bits, à décompresser puis à lancer.
+- [crame-mais-diplome_1.0_amd64.deb](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/crame-mais-diplome_1.0_amd64.deb) : paquet Debian/Ubuntu (`sudo apt install ./crame-mais-diplome_1.0_amd64.deb`).
 
 Le guide complet est dans `INSTALL.md`.
 
