@@ -258,7 +258,11 @@ func _planifier(action: ActionCard, jour: int, slot: int) -> Dictionary:
 	if manque != "":
 		refus["message"] = "Pas assez %s pour « %s »." % [manque, action.title]
 		return refus
-			
+	var stat_de_trop := _ce_qui_est_de_trop(action)
+	if stat_de_trop != "":
+		refus["message"] = "Pas casser la matrice, vous avez trop de %s." % [stat_de_trop]
+		return refus
+
 	# Le clic doit tomber dans la plage horaire autorisée de la carte
 	if slot < action.beginnig or slot >= fin_max or fin_max - action.beginnig < duree:
 		refus["message"] = "« %s » ne peut pas se placer ici (%s)." % [action.title, action.format_window()]
@@ -316,6 +320,17 @@ func _ce_qui_manque(action: ActionCard) -> String:
 	for id in Player.STAT_IDS:
 		if joueur.get_stat(id) + action.get("effect_" + id) < 0:
 			return "de " + action.STAT_LABELS[id]
+	return ""
+
+## Renvoie ce qui manque pour poser la carte ("" si tout va bien)
+func _ce_qui_est_de_trop(action: ActionCard) -> String:
+	# Une carte obligatoire doit toujours pouvoir se poser, sinon la semaine ne peut plus être validée
+	if action.is_mandatory:
+		return ""
+	var joueur: Player = card_panel.player
+	for id in Player.STAT_IDS:
+		if joueur.get_stat(id) + action.get("effect_" + id) > 10:
+			return action.STAT_LABELS[id]
 	return ""
 
 func _poser_carte(action: ActionCard, jour: int, slot: int) -> void:

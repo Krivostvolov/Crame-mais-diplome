@@ -11,5 +11,4 @@ end_limit = 10
 duration_hours = 9
 effect_mental_health = -4
 effect_discipline = -2
-effect_motivation = -4
 metadata/_custom_type_script = "uid://c37mgy6b0bscs"

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://disxvaf18q23l"]
 
 [ext_resource type="Script" uid="uid://vb8j0y43rtyi" path="res://edt/Scripts/panel_infos.gd" id="1_infos"]
-[ext_resource type="Texture2D" uid="uid://vwd30vquldgd" path="res://icon.svg" id="2_icon"]
+[ext_resource type="Texture2D" uid="uid://cef0hk6ynenbq" path="res://Design/miniLogo.png" id="2_ei32k"]
 
 [node name="PanelInfos" type="Panel" unique_id=45789090]
 custom_minimum_size = Vector2(0, 64)
@@ -29,8 +29,8 @@ theme_override_constants/separation = 16
 unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 0)
 layout_mode = 2
-texture = ExtResource("2_icon")
-expand_mode = 1
+texture = ExtResource("2_ei32k")
+expand_mode = 2
 stretch_mode = 5
 
 [node name="Button" type="Button" parent="Marge/Ligne/Portrait" unique_id=2083013787]
