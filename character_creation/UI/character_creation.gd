@@ -2,26 +2,26 @@ extends Control
 
 signal character_created
 
-const PLAYER_PATH := "res://character_creation/Data/out/created_player.tres"
+const PLAYER_PATH := "user://created_player.tres"
 const STAT_ROW_SCENE: PackedScene = preload("res://character_creation/UI/stat_row.tscn")
 
 const STAT_TITLES: Dictionary[StringName, String] = {
 	&"mental_health" : "Santé mentale",
-	&"intelligence" : "Intellignece",
+	&"intelligence" : "Intelligence",
 	&"endurance" : "Endurance",
 	&"discipline" : "Discipline",
 	&"motivation" : "Motivation"
 }
 
 const EFFECT_TEXT: Dictionary[StringName, String] = {
-	&"disciplined" : "Pertes de santé mentale -50%",
-	&"undisciplined" : "Pertes de santé mentale +50%",
-	&"motivated" : "Gains d'intellignece +50%",
-	&"unmotivated" : "Gains d'intelligence -50%",
-	&"resilient" : "Possibilité d'aller au deuxième cours après une nuit blanche",
-	&"delicate" : "Pour récupérer, vous devez dormir pendant tous les cours de la journée",
-	&"run-down" : "Toutes vos caractéristiques sont réduites de 1",
-	&"quick-witted" : "Vous pouvez désormais faire une séance de révision par semaine au lieu de deux"
+	&"disciplined" : "Tes pertes de santé mentale sont réduites",
+	&"undisciplined" : "Tes pertes de santé mentale sont augmentées",
+	&"motivated" : "Tes gains d'intelligence sont augmentés",
+	&"unmotivated" : "Tes gains d'intelligence sont réduits",
+	&"resilient" : "Après une nuit blanche, tu ne sèches que le premier cours du lendemain",
+	&"delicate" : "Aucune atténuation après une nuit blanche : tu sèches tous les cours du lendemain matin",
+	&"run-down" : "Chaque semaine, toutes tes caractéristiques baissent de 1, et chaque carte posée te coûte 1 point de plus",
+	&"quick-witted" : "Une seule séance de révision par semaine te suffit (au lieu de deux)"
 }
 
 @export var roles: Array[PlayerRole] = []
@@ -148,7 +148,7 @@ func _on_confirm_pressed()->void:
 		
 	if err != OK:
 		confirm_button.disabled = false
-		points_label.text = "Échec de la sauvgarde. Réesayez"
+		points_label.text = "Échec de la sauvegarde. Réessaie"
 		push_error("Unable to save player : %s"%error_string(err))
 		return
 	
@@ -287,7 +287,7 @@ func _refresh_effects(show_notif: bool)->void:
 		lines.append("Débuff : "+_effect_text(id))
 		
 	effects_label.text = (
-		"Aucune effet actif" if lines.is_empty()else"\n".join(lines)
+		"Aucun effet actif" if lines.is_empty()else"\n".join(lines)
 	)
 	
 	if show_notif:
