@@ -61,12 +61,15 @@ func _ready() -> void:
 	var profile: StringName = &""
 	if player.role != null:
 		profile = player.role.id
+		
+	_label_message.visible = false
 
 	manager = CardManager.new(_load_cards())
 	manager.start_game(profile)
 	manager.availability_changed.connect(_populate)
 	manager.availability_changed.connect(_maj_bouton_semaine)
 	_bouton_semaine.pressed.connect(_on_valider_semaine)
+	_bouton_semaine.tooltip_text = "Il faut au moins %d révisions par semaine, sinon tu perds 1 point d'intelligence." % REVISIONS_MIN
 	CardView.utiliser_style_du_theme(_bouton_semaine)
 	_populate()
 	_maj_bouton_semaine()
@@ -148,18 +151,27 @@ func set_cours_manques(nb: int) -> void:
 	_rafraichir_effets()
 	joueur_modifie.emit(player)
 	if nb != avant:
-		afficher_message("Cours manqués cette semaine : %d (-%d intelligence, 1 point tous les %d cours)." % [nb, _intel_perdue_semaine, COURS_PAR_POINT])
+		afficher_message("Cours manqués cette semaine : %d \n(-%d intelligence, 1 point tous les %d cours)." % [nb, _intel_perdue_semaine, COURS_PAR_POINT])
 
 ## Nouvelle semaine : on repart d'une grille complète
 func nouvelle_semaine() -> void:
 	_cours_manques = 0
 	_intel_perdue_semaine = 0
 
+## Moins de REVISIONS_MIN révisions dans la semaine : on oublie une partie du cours
+func _appliquer_oubli() -> String:
+	if manager.get_placed_count(&"reviser") >= REVISIONS_MIN or player.intelligence <= 0:
+		return ""
+	player.intelligence -= 1
+	_rafraichir_effets()
+	joueur_modifie.emit(player)
+	return "Pas assez de révisions : tu oublies une partie du cours (-1 intelligence)."
+
 func _on_valider_semaine() -> void:
 	if _partie_finie:
 		return
 	SoundFX.play_effect(click_sound)
-	
+	var oubli: String = _appliquer_oubli()
 	if manager.is_last_week():
 		_terminer_partie()
 		return
@@ -171,11 +183,7 @@ func _on_valider_semaine() -> void:
 	if not manager.advance_week():
 		afficher_message("Place d'abord les cartes obligatoires.")
 		return
-		
-	if not manager.get_placed_count(&"reviser") >= REVISIONS_MIN or player.intelligence <= 0:
-		afficher_message("Pas assez de révisions : tu oublies vas une partie du cours. ")
-		return
-		
+
 	var semaine: int = manager.get_current_week()
 	print("=== Semaine %d ===" % semaine)
 	semaine_changee.emit(semaine)
@@ -183,7 +191,7 @@ func _on_valider_semaine() -> void:
 
 	player.money -= LOYER
 	player.mental_health = maxi(player.mental_health - FATIGUE_SEMAINE, 0)
-	var message: String = "Loyer payé (-%d €), fatigue de la semaine (-%d santé mentale). Argent : %d €." % [LOYER, FATIGUE_SEMAINE, player.money]
+	var message: String = "\nLoyer payé (-%d €), fatigue de la semaine (-%d santé mentale). \nArgent : %d €." % [LOYER, FATIGUE_SEMAINE, player.money]
 
 	# Épuisé (santé mentale très basse) : toutes les caractéristiques baissent de 1 chaque semaine
 	_rafraichir_effets()
@@ -213,7 +221,7 @@ func _on_valider_semaine() -> void:
 	_rafraichir_effets()
 	joueur_modifie.emit(player)
 	_maj_bouton_semaine()
-	afficher_message(message)
+	afficher_message(oubli + message)
 	_verifier_game_over()
 
 ## ajoute ou supprime la capacite a poser les actions qui coutent de l'argent
@@ -432,24 +440,17 @@ func afficher_message(texte: String) -> void:
 	# Après un game over, la scène de fin remplace celle-ci : le panneau n'est plus dans l'arbre
 	if not is_inside_tree():
 		return
+	_label_message.visible = true
 	_message_generation += 1
 	var ma_generation := _message_generation
 	_label_message.text = texte
-	await get_tree().create_timer(4.0).timeout
+	await get_tree().create_timer(1.0 * (texte.length()/18)).timeout
 	if is_instance_valid(_label_message) and _message_generation == ma_generation:
 		_label_message.text = ""
+		_label_message.visible = false
 
 ## Affiche sur la carte son horaire, sa durée, le nombre de placements restants (polices plus lisibles)
 func _personnaliser_carte(view: CardView, card: ActionCard) -> void:
 	var titre: Label = view.find_child("Title", true, false) as Label
-	var description: Label = view.find_child("Description", true, false) as Label
-	var effets: Label = view.find_child("Effects", true, false) as Label
-	if titre != null:
-		titre.add_theme_font_size_override("font_size", 13)
-		if card.max_per_week > 1:
+	if card.max_per_week > 1:
 			titre.text = "%s ×%d" % [card.title, manager.get_remaining(card)]
-	if description != null:
-		description.add_theme_font_size_override("font_size", 10)
-		description.text = card.format_placement()
-	if effets != null:
-		effets.add_theme_font_size_override("font_size", 10)
