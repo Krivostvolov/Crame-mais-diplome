@@ -45,6 +45,7 @@ var _carte_selectionnee: ActionCard = null  # carte en attente d'un clic sur la 
 var _cours_manques: int = 0           # cours manqués cette semaine (comptés par l'emploi du temps)
 var _intel_perdue_semaine: int = 0    # points d'intelligence réellement perdus cette semaine à cause d'eux
 var _cv_cree: bool = false
+var _dialogue_abandon: ConfirmationDialog
 
 # Ces trois éléments sont dans la scène InterfaceEDT.tscn (noms uniques)
 @onready var _cards: VBoxContainer = %Cartes
@@ -73,10 +74,42 @@ func _ready() -> void:
 	manager.availability_changed.connect(_maj_bouton_semaine)
 	_bouton_semaine.pressed.connect(_on_valider_semaine)
 	CardView.utiliser_style_du_theme(_bouton_semaine)
+	_creer_bouton_abandon()
 	_populate()
 	_maj_bouton_semaine()
 	_print_stats("Départ")
 	joueur_modifie.emit.call_deferred(player)
+
+## Bouton « Abandonner la partie » sous le bouton de semaine, avec une confirmation
+func _creer_bouton_abandon() -> void:
+	var bouton := Button.new()
+	bouton.text = "Abandonner la partie"
+	bouton.custom_minimum_size = Vector2(0, 32)
+	CardView.utiliser_style_du_theme(bouton)
+	bouton.pressed.connect(_on_abandon_demande)
+	_bouton_semaine.get_parent().add_child(bouton)
+
+	_dialogue_abandon = ConfirmationDialog.new()
+	_dialogue_abandon.title = "Abandonner ?"
+	_dialogue_abandon.dialog_text = "Tu es sûr de vouloir abandonner ? La partie s'arrête et tu passes directement à l'écran de fin."
+	_dialogue_abandon.ok_button_text = "Abandonner"
+	_dialogue_abandon.cancel_button_text = "Continuer à jouer"
+	_dialogue_abandon.confirmed.connect(_on_abandon_confirme)
+	add_child(_dialogue_abandon)
+
+func _on_abandon_demande() -> void:
+	if _partie_finie:
+		return
+	SoundFX.play_effect(click_sound)
+	_dialogue_abandon.popup_centered()
+
+func _on_abandon_confirme() -> void:
+	if _partie_finie:
+		return
+	_partie_finie = true
+	var resultat: Dictionary = GameResult.abandonner(player)
+	print("FIN : %s | score = %d" % [resultat["fin"], resultat["score"]])
+	get_tree().change_scene_to_file(FIN_SCENE)
 
 ## F11 : plein écran / fenêtre. Échap : quitte le plein écran
 func _unhandled_input(event: InputEvent) -> void:
