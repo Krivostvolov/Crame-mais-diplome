@@ -253,7 +253,12 @@ func _planifier(action: ActionCard, jour: int, slot: int) -> Dictionary:
 	if _nb_cartes_posees() >= NB_CARTES_MAX:
 		refus["message"] = "Tu ne peux placer que %d cartes par semaine." % NB_CARTES_MAX
 		return refus
-
+	
+	var manque := _ce_qui_manque(action)
+	if manque != "":
+		refus["message"] = "Pas assez %s pour « %s »." % [manque, action.title]
+		return refus
+			
 	# Le clic doit tomber dans la plage horaire autorisée de la carte
 	if slot < action.beginnig or slot >= fin_max or fin_max - action.beginnig < duree:
 		refus["message"] = "« %s » ne peut pas se placer ici (%s)." % [action.title, action.format_window()]
@@ -301,6 +306,14 @@ func _planifier(action: ActionCard, jour: int, slot: int) -> Dictionary:
 		return refus
 
 	return {"ok": true, "debut": debut, "message": "", "entree": entree}
+
+## Renvoie ce qui manque pour poser la carte ("" si tout va bien)
+func _ce_qui_manque(action: ActionCard) -> String:
+	var joueur: Player = card_panel.player
+	for id in Player.STAT_IDS:
+		if joueur.get_stat(id) + action.get("effect_" + id) < 0:
+			return "de " + action.STAT_LABELS[id]
+	return ""
 
 func _poser_carte(action: ActionCard, jour: int, slot: int) -> void:
 	var plan: Dictionary = _planifier(action, jour, slot)
