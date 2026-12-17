@@ -51,7 +51,9 @@ func _construire_bilan(resultat: Dictionary) -> String:
 	var argent: int = int(resultat.get("argent", 0))
 	var lignes: PackedStringArray = []
 
-	if sante <= 0:
+	if bool(resultat.get("abandon_volontaire", false)):
+		lignes.append("Tu as abandonné avant la fin. Beaucoup d'étudiants décrochent quand les démarches, l'argent et la fatigue s'accumulent : ce n'est pas un échec personnel. En parler tôt à un enseignant, à l'administration ou au service de santé de l'établissement permet souvent de trouver une solution.")
+	elif sante <= 0:
 		lignes.append("Quand la santé mentale s'effondre, les études passent au second plan : s'épuiser pour réussir peut finir par tout faire abandonner.")
 	elif intelligence < GameResult.SEUIL_REUSSITE:
 		lignes.append("Se ménager est important, mais sans assez de travail la réussite scolaire ne suit pas : il faut trouver un équilibre.")
