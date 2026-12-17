@@ -3,157 +3,91 @@ extends RefCounted
 
 signal changed
 
-const MAX_STAT : int = 10
+const MAX_STAT := PlayerRole.MAX_STAT
+const STAT_IDS = Player.STAT_IDS
 
-const STAT_IDS : Array[StringName] = [
-	&"mental_health",
-	&"intelligence",
-	&"endurance",
-	&"discipline",
-	&"motivation"
-]
-
-var _role : PlayerRole
+var _preview: Player
 
 var _base_stats: Dictionary[StringName, int]
-var _bonuses: Dictionary[StringName, int] = {}
+var _available_points: int
 
-var _starting_points: int
-var _starting_money: int
+var _completed :=false
 
-var _role_buffs: Array[StringName]
-var _role_debuffs : Array[StringName]
+## Starts a draft with the role's base stats, money, and points
+func _init(role: PlayerRole)-> void:
+	assert(role != null, "CharacterDraft requires a role")
+	
+	_base_stats = role.get_base_stats()
+	
+	_available_points = role.starting_points
+	
+	_preview = Player.new(
+		role,
+		_base_stats,
+		role.base_money
+	)
 
-var _completed : bool = false
+## Returns the role selected for this draft
+func get_role() ->PlayerRole:
+	return _preview.role
 
-func _init(selected_role: PlayerRole)-> void:
-	assert(selected_role != null, "CharacterDraft requires a role.")
-	
-	_role = selected_role
-	
-	_base_stats = {
-		&"mental_health" : selected_role.base_mental_health,
-		&"intelligence" : selected_role.base_intelligence,
-		&"endurance" : selected_role.base_endurance,
-		&"discipline" : selected_role.base_discipline,
-		&"motivation" : selected_role.base_motivation
-	}
-	
-	_starting_points = selected_role.starting_points
-	_starting_money = selected_role.base_money
-	
-	_role_buffs = selected_role.starting_buffs.duplicate()
-	_role_debuffs = selected_role.starting_debuffs.duplicate()
-	
-	for stat_id in STAT_IDS:
-		_bonuses[stat_id] = 0
-		
-func get_role() -> PlayerRole:
-	return _role
+## Returns the current stat value, including any points spent on it
+func get_stat(stat_id: StringName)->int:
+	return _preview.get_stat(stat_id)
 
-func get_stat(stat_id : StringName)->int:
-	return _base_stats[stat_id] + _bonuses[stat_id]
-	
-func get_base_stat(stat_id : StringName) ->int:
+## Returns the minimum value for this stat during character creation
+func get_base_stat(stat_id: StringName)->int:
 	return _base_stats[stat_id]
-	
-func get_available_points() -> int:
-	var spent : int = 0
-	for bonus in _bonuses.values():
-		spent += bonus
-	return _starting_points - spent
-	
-func get_remaining_money() ->int:
-	return _starting_money
-	
+
+## Returns the number of unspent stat points
+func get_available_points()->int:
+	return _available_points
+
+## Returns the amount of money shown in the preview
+func get_remaining_money()->int:
+	return _preview.money
+
+## Returns true once the draft is locked
 func is_complete()->bool:
 	return _completed
-	
-func can_increase(stat_id: StringName)->bool:
-	return(not _completed
-	and _base_stats.has(stat_id)
-	and get_available_points() > 0
-	and get_stat(stat_id) < MAX_STAT)
 
-func can_decrease(stat_id : StringName)->bool:
-	return not _completed and  _bonuses.get(stat_id, 0) > 0
-	
-func change_stat(stat_id : StringName, amount: int)->bool:
-	if amount == 1:
-		if not can_increase(stat_id):
-			return false;
-	elif amount == -1:
-		if not can_decrease(stat_id):
-			return false;
-	else:
+## Checks the limits before spending or refunding stat points
+func change_stat(stat_id: StringName, amount: int)->bool:
+	if _completed or amount == 0 or not _base_stats.has(stat_id):
 		return false
+		
+	var new_val := get_stat(stat_id) + amount
 	
-	_bonuses[stat_id] += amount
+	if new_val < get_base_stat(stat_id) or new_val > MAX_STAT:
+		return false
+		
+	if amount > _available_points:
+		return false
+		
+	if not _preview.change_stat(stat_id, amount):
+		return false
+		
+	_available_points -= amount
+	
 	changed.emit()
 	return true
 
-func get_buffs()-> Array[StringName]:
-	var conditional:Array[StringName] = []
-	
-	if get_stat(&"discipline") > 7:
-		conditional.append(&"disciplined")
-		
-	if get_stat(&"motivation") > 7:
-		conditional.append(&"motivated")
-		
-	if get_stat(&"endurance") > 7:
-		conditional.append(&"resilient")
-		
-	return _merge_effects(_role_buffs, conditional)
-	
+## Returns a copy of the active buffs so the UI can track changes
+func get_buffs()->Array[StringName]:
+	return _preview.buffs.duplicate()
+
+## Returns a copy of the active debuffs so the UI can track changes
 func get_debuffs()->Array[StringName]:
-	var conditioanl : Array[StringName] = []
-	
-	if get_stat(&"discipline") < 4:
-		conditioanl.append(&"undisciplined")
-		
-	if get_stat(&"motivation") < 4:
-		conditioanl.append(&"unmotivated")
-		
-	if get_stat(&"endurance") < 4:
-		conditioanl.append(&"delicate")
-		
-	if get_stat(&"mental_health") < 3:
-		conditioanl.append(&"run-down")
-		
-	return _merge_effects(_role_debuffs, conditioanl)
-	
-	
-func _merge_effects(
-	inherited: Array[StringName],
-	conditional: Array[StringName]
-) -> Array[StringName]:
-	var result: Array[StringName] = []
-	
-	for effect_id in inherited + conditional:
-		if not result.has(effect_id):
-			result.append(effect_id)
-			
-	return result
-	
+	return _preview.debuffs.duplicate()
+
+## Locks the draft and returns a player copy, or null if already finished
 func finish()->Player:
 	if _completed:
 		return null
 		
-	var final_stats : Dictionary[StringName, int] = {}
+	var player := _preview.copy()
 	
-	for stat_id in STAT_IDS:
-		final_stats[stat_id] = get_stat(stat_id)
-		
-	var result := Player.new(
-		_role,
-		final_stats,
-		get_remaining_money(),
-		get_buffs(),
-		get_debuffs()
-	)
-	
-	_completed = true;
+	_completed = true
 	changed.emit()
 	
-	return result
+	return player

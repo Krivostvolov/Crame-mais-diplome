@@ -1,12 +1,12 @@
 class_name StatRow
 extends VBoxContainer
 
-signal change_requested(stat_id: StringName, amoun: int)
+signal change_requested(stat_id: StringName, amount: int)
 
 var stat_id :StringName
-var _current_value : int = 0
-var _minimum_value : int = 0
-var _maximum_allowed : int = 10
+var _current_value : int
+var _minimum_value : int
+var _maximum_allowed : int
 
 @onready var stat_name : Label = $StatHeader/StatName
 @onready var stat_icon : TextureRect = $StatHeader/StatIcon
@@ -14,60 +14,60 @@ var _maximum_allowed : int = 10
 @onready var marker : ColorRect = $Controls/Bar/minMarker
 @onready var value_label: Label = $Controls/Value
 
+## Configures the slider and connects the minimum marker updates
 func _ready()->void:
 	bar.step = 1
 	bar.scrollable = false
+	
 	bar.value_changed.connect(_on_value_changed)
 	
 	marker.size = Vector2(2, 8)
 	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
 	bar.resized.connect(_update_marker)
 	bar.theme_changed.connect(_update_marker)
+	
 	_update_marker()
 	
-## sets which stat the row presents
+## Sets the stat ID, label, and icon for this row
 func setup(id: StringName, title : String)->void:
 	stat_id= id
 	stat_name.text = title
-	stat_icon.texture = load("res://Design/icons/%s.svg" % stat_id)
+	stat_icon.texture = load("res://Design/icons/%s.svg"%stat_id)
 
-## updates UI after changes
-func update_view(value : int, minn: int, maxx: int,points: int, editable : bool = true)->void:
-	_current_value = value
-	_minimum_value = minn
-	_maximum_allowed = mini(maxx, value + points)
-	
-	bar.tooltip_text =("Minimum pour cette classe : %d\nChaque niveau supplémentaire coûte 1 point"%_minimum_value)
+# updates UI after changes
+func update_view(val:int, base_val:int, max_val: int, available_points:int, editable:bool=true)->void:
+	_current_value = val
+	_minimum_value = base_val
+	_maximum_allowed = mini(max_val, val+available_points)
 	
 	bar.min_value = 0
-	bar.max_value = maxx
+	bar.max_value = max_val
 	bar.editable = editable
-	bar.set_value_no_signal(value)
+	bar.set_value_no_signal(val)
 	
-	value_label.text = "%d/%d" % [value,maxx]
+	bar.tooltip_text = ("Minimum pour cette classe : %d\nChaque niveau supplémentaire coûte 1 point"%base_val)
+	
+	value_label.text = "%d/%d"%[val, max_val]
 	
 	_update_marker()
 	
-func _on_value_changed(new_value : float)->void:
+func _on_value_changed(new_val :float)->void:
 	bar.set_value_no_signal(_current_value)
 	
 	if not bar.editable:
 		return
 		
 	var target := clampi(
-		int(new_value),
+		int(new_val),
 		_minimum_value,
 		_maximum_allowed
 	)
 	
 	var amount := target - _current_value
-	if amount == 0:
-		return
-		
-	var direction : int = 1 if amount > 0 else -1
-		
-	for _step in range(absi(amount)):
-		change_requested.emit(stat_id, direction)
+	
+	if amount != 0:
+		change_requested.emit(stat_id, amount)
 
 func _update_marker()->void:
 	var fraction := inverse_lerp(
