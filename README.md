@@ -24,8 +24,8 @@ Jeu de gestion d'emploi du temps par cartes, sur cinq semaines. Le joueur crée 
 
 1. Menu principal : « Commencer ».
 2. Création du personnage : choisir un profil, répartir ses points, puis confirmer. Le profil donne des valeurs de départ et des bonus ou des malus.
-3. Emploi du temps : cliquer sur une carte du panneau, puis sur un créneau libre de la grille pour la poser (clic droit ou Échap pour annuler) ; cliquer sur une carte déjà posée pour la retirer. Une carte peut recouvrir une pause ou un cours (un cours recouvert est un cours manqué : deux cours manqués coûtent 1 point d'intelligence). Une même carte ne se pose qu'une fois par jour, et 6 cartes au maximum par semaine. Les cartes obligatoires (courses chaque semaine, inscription et logement en semaine 1, préfecture pour les étudiants étrangers en semaine 2) doivent être placées avant de valider la semaine.
-4. Une nuit blanche rapporte de l'intelligence et de la motivation, mais le lendemain matin est perdu : une sieste remplace les cours (le job a le même effet). À chaque validation de semaine, le loyer (60 €) et la fatigue (-1 santé mentale) sont prélevés, et moins de 2 révisions dans la semaine font oublier une partie du cours. Quand l'argent tombe à zéro, un job et un CV deviennent obligatoires. Toutes les valeurs sont dans `DESCRIPTION.md`.
+3. Emploi du temps : cliquer sur une carte du panneau, puis sur un créneau libre de la grille pour la poser (clic droit ou Échap pour annuler) ; cliquer sur une carte déjà posée pour la retirer. Une carte peut recouvrir une pause ou un cours (un cours recouvert est un cours manqué : deux cours manqués coûtent 1 point d'intelligence). Une même carte ne se pose qu'une fois par jour, et 6 cartes au maximum par semaine (les places des cartes obligatoires encore à placer sont gardées). Les cartes obligatoires (courses chaque semaine, inscription et logement en semaine 1, préfecture pour les étudiants étrangers, chaque semaine à partir de la semaine 2) doivent être placées avant de valider la semaine.
+4. Une nuit blanche rapporte de l'intelligence, mais le lendemain matin est perdu : une sieste remplace les cours (le job a le même effet). À chaque validation de semaine, le loyer (60 €) et la fatigue (-1 santé mentale) sont prélevés, et moins de 2 révisions dans la semaine font oublier une partie du cours. Quand l'argent tombe à zéro, un job et un CV deviennent obligatoires. Toutes les valeurs sont dans `DESCRIPTION.md`.
 5. À la fin de la cinquième semaine, « Passer les examens » affiche la fin de partie et le score. La partie s'arrête plus tôt si la santé mentale tombe à zéro, ou si tu choisis d'abandonner (bouton sous le bouton de semaine).
 
 La touche F11 active le plein écran.
@@ -56,7 +56,7 @@ La touche F11 active le plein écran.
 - `DESCRIPTION.md` : objectifs pédagogiques, description du jeu, actions du joueur, informations renvoyées au joueur, création du personnage.
 - `CONVENTIONS.md` : conventions de code, de nommage et de travail avec Git.
 - `INSTALL.md` : guide d'installation et d'utilisation (Windows, Linux, depuis les sources).
-- `TESTS.md` : suivi des parties de test.
+- `tests/` : simulateur de parties automatiques sur le vrai code du jeu (mode d'emploi dans `tests/LISEZMOI.md`).
 - `installer/` : scripts pour fabriquer le paquet .deb et l'installateur Windows.
 - `LICENSE` et `THIRD_PARTY_NOTICES.txt` : licence du jeu et crédits des composants tiers.
 
@@ -78,7 +78,7 @@ Outils : Godot 4.7 (rendu Compatibility), GDScript, Git et GitLab.
 
 ### Modifier les cours
 
-Les cours sont décrits dans `edt/Scripts/EDTData.gd` : un dictionnaire par semaine, avec pour chaque jour (0 = lundi) une liste de cours (`debut` en créneaux, `duree`, `nom`). Les semaines 2 à 5 reprennent par défaut les cours de la semaine 1 ; pour en définir d'autres, ajouter une entrée dans `emploie_du_temps` (clé 1 pour la semaine 2, et ainsi de suite).
+Les cours sont décrits dans `edt/Scripts/EDTData.gd` : un dictionnaire par semaine, avec pour chaque jour (0 = lundi) une liste de cours (`debut` en créneaux, `duree`, `nom`). Chacune des cinq semaines a son propre emploi du temps (clé 0 pour la semaine 1, clé 1 pour la semaine 2, et ainsi de suite). Une semaine sans entrée reprend les cours de la semaine 1.
 
 ### Autres points d'entrée
 

@@ -14,3 +14,7 @@ Thumbs.db
 # Installateurs : fichiers fabriqués, pas versionnés
 installer/build/
 installer/sortie/
+installer/*.pck
+installer/*.x86_64
+installer/*.exe
+_simu_tmp.gd*
