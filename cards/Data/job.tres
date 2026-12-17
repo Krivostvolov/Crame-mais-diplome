@@ -6,6 +6,7 @@
 script = ExtResource("1_d4trx")
 id = &"job_weekday"
 title = "Job étudiant"
+description = "Travailler apporte de l'argent, mais fatigue et prend du temps d'étude."
 beginnig = 12
 duration_hours = 8
 max_per_week = 2

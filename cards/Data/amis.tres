@@ -6,6 +6,7 @@
 script = ExtResource("1_card")
 id = &"amis"
 title = "Sortir entre amis"
+description = "Voir ses amis soulage le moral, mais ça coûte de l'argent et du temps d'étude."
 duration_hours = 6
 max_per_week = 2
 effect_mental_health = 2

@@ -6,6 +6,7 @@
 script = ExtResource("1_card")
 id = &"courses_semaine"
 title = "Faire les courses"
+description = "Vous devez faire vos courses toutes les semaines pour avoir de quoi manger et ne pas mourir de faim."
 is_mandatory = true
 duration_hours = 4
 effect_mental_health = 2

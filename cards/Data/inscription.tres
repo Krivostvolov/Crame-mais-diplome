@@ -6,6 +6,7 @@
 script = ExtResource("1_card")
 id = &"inscription"
 title = "Inscription"
+description = "Les démarches d'inscription sont obligatoires et stressantes en début d'année."
 is_mandatory = true
 duration_hours = 2
 recurring = false

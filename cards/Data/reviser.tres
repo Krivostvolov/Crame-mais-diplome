@@ -6,10 +6,11 @@
 script = ExtResource("1_card")
 id = &"reviser"
 title = "Réviser"
+description = "Réviser fait progresser l'intelligence et la discipline, mais fatigue : trop de révisions épuisent le moral. Il en faut au moins 2 par semaine, sinon tu oublies une partie du cours."
 end_limit = 28
+duration_hours = 6
 max_per_week = 5
 effect_mental_health = -2
 effect_intelligence = 2
 effect_discipline = 2
-duration_hours = 6
 metadata/_custom_type_script = "uid://c37mgy6b0bscs"

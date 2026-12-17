@@ -6,6 +6,7 @@
 script = ExtResource("1_card")
 id = &"menage"
 title = "Faire le ménage"
+description = "Un logement rangé fait du bien au moral, mais ça prend du temps qu'on ne passe pas à étudier."
 duration_hours = 4
 effect_mental_health = 2
 effect_endurance = -2

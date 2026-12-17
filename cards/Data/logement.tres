@@ -6,6 +6,7 @@
 script = ExtResource("1_card")
 id = &"logement"
 title = "Chercher un logement"
+description = "Trouver un logement est une lourde charge, surtout au début des études."
 is_mandatory = true
 beginnig = 12
 duration_hours = 4

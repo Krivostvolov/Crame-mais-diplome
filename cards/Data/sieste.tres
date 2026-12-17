@@ -6,7 +6,7 @@
 script = ExtResource("1_card")
 id = &"sieste"
 title = "Sieste : tu sèches les cours"
-beginnig = 0
+description = "Après une nuit blanche, tu sèches les cours du lendemain matin."
 end_limit = 10
 duration_hours = 9
 effect_mental_health = -2

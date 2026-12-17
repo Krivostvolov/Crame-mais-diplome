@@ -48,12 +48,19 @@ func setup(c: ActionCard) -> void:
 	_description.text = card.description
 	_effects.text = card.format_effects()
 	_button.text = "Placer"
-	tooltip_text = CardTips.pour(card.id)
+	tooltip_text = c.description
 
 	var style := StyleBoxFlat.new()
 	style.bg_color = couleur_pour(card)
 	add_theme_stylebox_override("panel", style)
 	utiliser_style_du_theme(_button)
+	if _title != null:
+		_title.add_theme_font_size_override("font_size", 13)
+	if _description != null:
+		_description.add_theme_font_size_override("font_size", 10)
+		_description.text = card.format_placement()
+	if _description != null:
+		_description.add_theme_font_size_override("font_size", 10)
 
 func _ready() -> void:
 	_button.pressed.connect(_on_bouton_pressed)
