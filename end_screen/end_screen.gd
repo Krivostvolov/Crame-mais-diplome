@@ -5,8 +5,12 @@ const GAME_SCENE := "res://main_menu/main_menu.tscn"
 
 @onready var _titre: Label = %Titre
 @onready var _message: Label = %Message
-@onready var _score: Label = %Score
-@onready var _stats: Label = %Stats
+@onready var _valeur_score: Label = %ValeurScore
+@onready var _valeur_sante: Label = %ValeurSante
+@onready var _valeur_intelligence: Label = %ValeurIntelligence
+@onready var _valeur_argent: Label = %ValeurArgent
+@onready var _valeur_profil: Label = %ValeurProfil
+@onready var _bilan: Label = %Bilan
 @onready var _bouton_rejouer: Button = %BoutonRejouer
 
 func _ready() -> void:
@@ -14,27 +18,34 @@ func _ready() -> void:
 	if resultat.is_empty():
 		push_warning("Aucun résultat de partie : écran de fin lancé seul (valeurs de test).")
 		resultat = {
-			"fin": "Diplômé serein",
-			"message": "Tu as ton diplôme et tu es en forme. Bravo !",
-			"score": 1234,
-			"sante": 8,
-			"intelligence": 7,
-			"argent": 1800
+			"fin": "Diplômé par chance",
+			"message": "Oupss, le chien du Z. à mangé ton diplôme...",
+			"score": 67,
+			"sante": 1,
+			"intelligence": 1,
+			"argent": 1,
+			"profil": "etudiant"
 		}
 
-	_titre.text = resultat["fin"]
+	_titre.text = str(resultat["fin"]).to_upper()
 	_message.text = resultat["message"]
-	_score.text = "Score : %d" % resultat["score"]
-	_stats.text = "Santé mentale %d | Intelligence %d | Argent %d €" % [resultat["sante"], resultat["intelligence"], resultat["argent"]]
-	_ajouter_bilan(resultat)
+	_valeur_score.text = str(int(resultat["score"]))
+	_valeur_sante.text = str(int(resultat.get("sante", 0)))
+	_valeur_intelligence.text = str(int(resultat.get("intelligence", 0)))
+	_valeur_argent.text = "%d €" % int(resultat.get("argent", 0))
+	_bilan.text = _construire_bilan(resultat)
 	_bouton_rejouer.pressed.connect(_on_rejouer)
+
+	# Apparition en fondu, comme un générique de fin
+	modulate.a = 0.0
+	create_tween().tween_property(self, "modulate:a", 1.0, 1.5)
 
 func _on_rejouer() -> void:
 	SoundFX.play_effect()
 	get_tree().change_scene_to_file(GAME_SCENE)
 
 ## Bilan pédagogique : ce que la partie montre, selon le profil et les choix du joueur
-func _ajouter_bilan(resultat: Dictionary) -> void:
+func _construire_bilan(resultat: Dictionary) -> String:
 	var profil: String = str(resultat.get("profil", ""))
 	var sante: int = int(resultat.get("sante", 0))
 	var intelligence: int = int(resultat.get("intelligence", 0))
@@ -60,19 +71,4 @@ func _ajouter_bilan(resultat: Dictionary) -> void:
 
 	lignes.append("Si tu traverses une période difficile, parles-en à une personne de confiance ou au service de santé de ton établissement.")
 
-	var conteneur: Node = _stats.get_parent()
-	var titre := Label.new()
-	titre.text = "Ce que cette partie montre"
-	titre.add_theme_font_size_override("font_size", 22)
-	titre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var texte := Label.new()
-	texte.text = "\n".join(lignes)
-	texte.add_theme_font_size_override("font_size", 16)
-	texte.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	texte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	texte.custom_minimum_size = Vector2(680, 0)
-	var place: int = _stats.get_index() + 1
-	conteneur.add_child(titre)
-	conteneur.move_child(titre, place)
-	conteneur.add_child(texte)
-	conteneur.move_child(texte, place + 1)
+	return "\n".join(lignes)
