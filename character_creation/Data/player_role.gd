@@ -21,7 +21,7 @@ const MAX_STAT := 10
 @export var starting_points: int = 5
 
 
-## Returns a fresh dictionary of starting stats for this role
+## Renvoie un nouveau dictionnaire des valeurs de départ de ce rôle
 func get_base_stats()->Dictionary[StringName, int]:
 	return{
 		&"mental_health" : base_mental_health,

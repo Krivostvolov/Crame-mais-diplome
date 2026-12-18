@@ -42,7 +42,7 @@ func _init(
 	if not stats.is_empty():
 		refresh_effects()
 
-## Adds an effect once or removes it when its condition fails
+## Ajoute un effet une seule fois, ou le retire quand sa condition n'est plus remplie
 func _set_effect(effects: Array[StringName], id: StringName, active: bool)->void:
 	if active:
 		if not effects.has(id):
@@ -50,7 +50,7 @@ func _set_effect(effects: Array[StringName], id: StringName, active: bool)->void
 	else:
 		effects.erase(id)
 
-## Updates buffs and debuffs based on the current stat values
+## Met à jour les bonus et les malus selon les valeurs actuelles des caractéristiques
 func refresh_effects()->void:
 	# Buffs
 	_set_effect(buffs, &"disciplined", discipline > 7)
@@ -65,14 +65,14 @@ func refresh_effects()->void:
 	_set_effect(debuffs, &"run-down", mental_health < 3)
 	
 	
-## Returns the stat value, or reports an unknown ID and returns zero
+## Renvoie la valeur de la caractéristique, ou signale un identifiant inconnu et renvoie zéro
 func get_stat(stat_id: StringName)->int:
 	if not STAT_IDS.has(stat_id):
 		push_error("Unknown stat : %s"%stat_id)
 		return 0
 	return get(stat_id)
 
-## Changes a known stat and lets its setter update effects
+## Modifie une caractéristique connue et laisse son setter mettre à jour les effets
 func change_stat(stat_id: StringName, amount: int)->bool:
 	if not STAT_IDS.has(stat_id):
 		return false
@@ -80,15 +80,15 @@ func change_stat(stat_id: StringName, amount: int)->bool:
 	set(stat_id, get_stat(stat_id) + amount)
 	return true
 
-## Checks whether the given buff is active
+## Vérifie si le bonus donné est actif
 func has_buff(id: StringName)->bool:
 	return buffs.has(id)
 	
-## Checks whether the given debuff is active
+## Vérifie si le malus donné est actif
 func has_debuff(id: StringName)->bool:
 	return debuffs.has(id)
 
-## Copies the player's stats, role, and effect lists for a new instance
+## Copie les caractéristiques, le rôle et les listes d'effets du joueur pour une nouvelle instance
 func copy()->Player:
 	var stats: Dictionary[StringName, int]={
 		&"mental_health" : mental_health,

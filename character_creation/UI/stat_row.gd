@@ -14,7 +14,7 @@ var _maximum_allowed : int
 @onready var marker : ColorRect = $Controls/Bar/minMarker
 @onready var value_label: Label = $Controls/Value
 
-## Configures the slider and connects the minimum marker updates
+## Configure le curseur et connecte la mise à jour du repère de minimum
 func _ready()->void:
 	bar.step = 1
 	bar.scrollable = false
@@ -29,13 +29,13 @@ func _ready()->void:
 	
 	_update_marker()
 	
-## Sets the stat ID, label, and icon for this row
+## Définit l'identifiant, le libellé et l'icône de cette ligne
 func setup(id: StringName, title : String)->void:
 	stat_id= id
 	stat_name.text = title
 	stat_icon.texture = load("res://Design/icons/%s.svg"%stat_id)
 
-## Displays the confirmed value and limits increases to the available points
+## Affiche la valeur confirmée et limite les hausses aux points disponibles
 func update_view(val:int, base_val:int, max_val: int, available_points:int, editable:bool=true)->void:
 	_current_value = val
 	_minimum_value = base_val
@@ -52,7 +52,7 @@ func update_view(val:int, base_val:int, max_val: int, available_points:int, edit
 	
 	_update_marker()
 
-## Requests a valid change while keeping the last confirmed value
+## Demande un changement valide en gardant la dernière valeur confirmée
 func _on_value_changed(new_val :float)->void:
 	bar.set_value_no_signal(_current_value)
 	
@@ -70,7 +70,7 @@ func _on_value_changed(new_val :float)->void:
 	if amount != 0:
 		change_requested.emit(stat_id, amount)
 
-## Aligns the marker with the role's minimum on the slider track
+## Aligne le repère sur le minimum du rôle le long du curseur
 func _update_marker()->void:
 	var fraction := inverse_lerp(
 		bar.min_value,

@@ -10,15 +10,15 @@ extends Control
 @onready var settings_dialog: AcceptDialog = $Margin/SettingsDialog
 @onready var music_volume: HSlider = $Margin/SettingsDialog/SettingsContent/MusicVolume
 @onready var sfx_volume: HSlider = $Margin/SettingsDialog/SettingsContent/SFXVolume
-@onready var music_OnOff: CheckBox = $Margin/SettingsDialog/SettingsContent/MusicOnOff
-@onready var sfx_OnOff: CheckBox = $Margin/SettingsDialog/SettingsContent/SFXOnOff
+@onready var music_on_off: CheckBox = $Margin/SettingsDialog/SettingsContent/MusicOnOff
+@onready var sfx_on_off: CheckBox = $Margin/SettingsDialog/SettingsContent/SFXOnOff
 
 func _ready()->void:
 	start_button .pressed.connect(_on_start_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
 	exit_button.pressed.connect(_on_exit_pressed)
-	_setup_audio_controls(&"Music", music_OnOff, music_volume)
-	_setup_audio_controls(&"SFX", sfx_OnOff, sfx_volume)
+	_setup_audio_controls(&"Music", music_on_off, music_volume)
+	_setup_audio_controls(&"SFX", sfx_on_off, sfx_volume)
 	
 	settings_dialog.confirmed.connect(SoundFX.play_effect.bind(settings_sound))
 	settings_dialog.canceled.connect(SoundFX.play_effect.bind(settings_sound))

@@ -13,7 +13,7 @@ var _available_points: int
 
 var _completed :=false
 
-## Starts a draft with the role's base stats, money, and points
+## Démarre un brouillon avec les valeurs de base, l'argent et les points du rôle
 func _init(role: PlayerRole)-> void:
 	assert(role != null, "CharacterDraft requires a role")
 	
@@ -27,31 +27,31 @@ func _init(role: PlayerRole)-> void:
 		role.base_money
 	)
 
-## Returns the role selected for this draft
+## Renvoie le rôle choisi pour ce brouillon
 func get_role() ->PlayerRole:
 	return _preview.role
 
-## Returns the current stat value, including any points spent on it
+## Renvoie la valeur actuelle de la caractéristique, points dépensés compris
 func get_stat(stat_id: StringName)->int:
 	return _preview.get_stat(stat_id)
 
-## Returns the minimum value for this stat during character creation
+## Renvoie la valeur minimale de la caractéristique pendant la création
 func get_base_stat(stat_id: StringName)->int:
 	return _base_stats[stat_id]
 
-## Returns the number of unspent stat points
+## Renvoie le nombre de points de caractéristique non dépensés
 func get_available_points()->int:
 	return _available_points
 
-## Returns the amount of money shown in the preview
+## Renvoie l'argent affiché dans l'aperçu
 func get_remaining_money()->int:
 	return _preview.money
 
-## Returns true once the draft is locked
+## Renvoie vrai une fois le brouillon verrouillé
 func is_complete()->bool:
 	return _completed
 
-## Checks the limits before spending or refunding stat points
+## Vérifie les limites avant de dépenser ou de rembourser des points
 func change_stat(stat_id: StringName, amount: int)->bool:
 	if _completed or amount == 0 or not _base_stats.has(stat_id):
 		return false
@@ -74,15 +74,15 @@ func change_stat(stat_id: StringName, amount: int)->bool:
 	changed.emit()
 	return true
 
-## Returns a copy of the active buffs so the UI can track changes
+## Renvoie une copie des bonus actifs pour que l'interface suive les changements
 func get_buffs()->Array[StringName]:
 	return _preview.buffs.duplicate()
 
-## Returns a copy of the active debuffs so the UI can track changes
+## Renvoie une copie des malus actifs pour que l'interface suive les changements
 func get_debuffs()->Array[StringName]:
 	return _preview.debuffs.duplicate()
 
-## Locks the draft and returns a player copy, or null if already finished
+## Verrouille le brouillon et renvoie une copie du joueur, ou null s'il est déjà terminé
 func finish()->Player:
 	if _completed:
 		return null

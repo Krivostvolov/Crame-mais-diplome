@@ -19,18 +19,18 @@ Parmi les objectifs du cahier des charges, nous en avons retenu quatre :
 
 **Personnage :** trois profils (étudiant natif, étranger ou résident) avec cinq caractéristiques sur 10 (santé mentale, intelligence, endurance, discipline, motivation) et de l'argent. Certaines valeurs débloquent des bonus (buffs) ou des malus (débuffs) : une forte discipline réduit les pertes de santé mentale des cartes, une forte motivation augmente les gains d'intelligence, et leurs contraires font l'inverse. La liste complète des effets est dans la partie « Création de personnage ». En partie, les effets sont recalculés au début de chaque semaine.
 
-**Cartes :** réviser, faire du sport, sortir entre amis, repas maison, faire le ménage, job, nuit blanche, rédiger un CV, et des cartes obligatoires : faire les courses (chaque semaine), s'inscrire et chercher un logement (semaine 1), aller à la préfecture (étudiants étrangers, chaque semaine à partir de la semaine 2). Chaque carte a des horaires autorisés, une durée, un nombre de placements par semaine et des effets sur les caractéristiques. Après une nuit blanche (ou un job), une sieste automatique remplace les cours du lendemain matin.
+**Cartes :** réviser, faire du sport, sortir entre amis, repas maison, faire le ménage, pause café, écouter de la musique, fumer, job, nuit blanche, rédiger un CV, et des cartes obligatoires : faire les courses (chaque semaine), s'inscrire et chercher un logement (semaine 1), aller à la préfecture (étudiants étrangers, chaque semaine à partir de la semaine 2), aider ses parents (étudiants résidents, chaque semaine à partir de la semaine 2). Les étudiants natifs ont en plus la carte « Appeler parents » (à partir de la semaine 3), qui rapporte de l'argent. Fumer devient obligatoire chaque semaine dès qu'on l'a posé une fois (dépendance). Chaque carte a des horaires autorisés, une durée, un nombre de placements par semaine et des effets sur les caractéristiques. Après une nuit blanche (ou un job), une sieste automatique remplace les cours du lendemain matin.
 
 **Règles de la grille :**
 - Une carte se pose en cliquant sur son créneau de départ, dans la plage horaire indiquée sur la carte. Elle peut recouvrir une pause ou un cours, mais pas une autre carte.
-- Un cours recouvert est un cours manqué : deux cours manqués dans la semaine coûtent 1 point d'intelligence. Retirer la carte rend le cours et l'intelligence. De plus, chaque semaine où au moins un cours est manqué, la discipline baisse de 1.
+- Un cours recouvert est un cours manqué : chaque cours manqué dans la semaine coûte 1 point d'intelligence. Retirer la carte rend le cours et l'intelligence. De plus, chaque semaine où au moins un cours est manqué, la discipline baisse de 1.
 - Une même carte ne se pose qu'une fois par jour, dans la limite de son nombre de placements par semaine. On ne peut pas poser plus de 6 cartes par semaine (la sieste automatique n'est pas comptée). Les cartes obligatoires encore à placer gardent leur place : les autres cartes ne peuvent pas prendre les 6 places. Les caractéristiques sont recalculées à chaque pose ou retrait de carte, à partir de celles du début de semaine : retirer toutes les cartes les remet exactement comme au début de la semaine, et elles restent entre 0 et 10.
 - Le jeu refuse une pose qui empêcherait de placer une carte obligatoire encore en attente.
-- Plafond à 10 : une carte facultative est refusée si toutes les caractéristiques qu'elle augmente sont déjà au maximum (message « Tu as déjà trop de … »). Si elle en augmente d'autres, elle reste jouable et le surplus est perdu. Les cartes obligatoires ne sont jamais refusées pour cette raison.
+- Plafond à 10 : une carte facultative est refusée si elle ferait dépasser 10 à une caractéristique (message du type « Trop d'endurance pour « Pause café » »). Les cartes obligatoires ne sont jamais refusées pour cette raison.
 - Une nuit blanche (ou un job) est impossible le vendredi : la sieste du lendemain n'entrerait pas dans la semaine. Le lendemain, la sieste remplace les cours du matin, et seulement le premier cours pour une personne endurante. La sieste ne se retire pas seule : elle part avec la carte qui l'a déclenchée.
 
 **Règles de la semaine :**
-- Les cartes obligatoires (courses, inscription, logement, préfecture, et job et CV quand l'argent est à zéro) doivent être placées avant de valider la semaine.
+- Les cartes obligatoires (courses, inscription, logement, préfecture pour les étudiants étrangers, aide aux parents pour les étudiants résidents, fumer une fois la dépendance installée, et job et CV quand l'argent est à zéro) doivent être placées avant de valider la semaine.
 - À la validation, moins de 2 révisions dans la semaine (1 seule pour une personne « vive d'esprit ») font oublier une partie du cours : -1 intelligence. Cette règle s'applique aussi avant les examens.
 - Ensuite, le loyer de 60 € est prélevé et la fatigue coûte 1 point de santé mentale. Une personne épuisée (santé mentale à 2 ou moins) perd en plus 1 point sur toutes ses caractéristiques.
 - Si l'argent tombe à zéro (ou moins), le job et le CV deviennent obligatoires, les repas et les sorties sont bloqués, et la santé mentale baisse de 2. Quand l'argent revient au-dessus de zéro, le job n'est plus obligatoire et la santé mentale remonte de 2.
@@ -40,21 +40,26 @@ Parmi les objectifs du cahier des charges, nous en avons retenu quatre :
 
 | Carte | Durée | Par semaine | Effets |
 |---|---:|---:|---|
-| Réviser | 3 h | 5 | santé mentale -2, intelligence +2, discipline +2 |
+| Réviser | 3 h | 5 | santé mentale -2, intelligence +2, endurance -1, discipline +2 |
 | Séance de sport | 1 h | 2 | santé mentale +2, endurance +1, motivation +1 |
 | Sortir entre amis | 3 h | 2 | santé mentale +2, discipline -2, motivation +2, argent -20 € |
 | Repas maison (18h-20h) | 1 h | 5 | santé mentale +1, motivation +1, argent -10 € |
 | Faire le ménage | 2 h | 1 | santé mentale +2, endurance -2, motivation -2 |
-| Job étudiant (dès 14h) | 4 h | 2 | santé mentale -2, motivation -2, argent +30 € (puis sieste le lendemain) |
-| Nuit blanche (20h-21h) | 1 h | 1 | intelligence +4 (puis sieste le lendemain) |
-| Sieste (automatique) | 4 h 30 | | santé mentale -4, discipline -2 |
+| Pause café (12h30-14h) | 1 h | 5 | endurance +2 |
+| Écouter de la musique (dès 18h) | 1 h 30 | 2 | santé mentale +1, motivation +1 |
+| Fumer | 1 h | 1 | santé mentale +1, endurance -1, argent -10 € (une fois posée, elle devient obligatoire chaque semaine : dépendance) |
+| Job étudiant (dès 17h) | 4 h | 2 | santé mentale -2, motivation -2, argent +40 € (puis sieste le lendemain) |
+| Nuit blanche (dès 20h) | 1 h | 1 | intelligence +4 (puis sieste le lendemain) |
+| Sieste (automatique) | 4 h 30 |  | santé mentale -4, discipline -2 |
 | Rédiger un CV | 2 h | 1 | discipline +2, motivation -1 |
-| Faire les courses (obligatoire) | 2 h | 1 | santé mentale +2, discipline +2, motivation -2, argent -30 € |
-| Inscription (semaine 1) | 1 h | 1 | santé mentale -2, endurance -2 |
-| Chercher un logement (semaine 1, dès 14h) | 2 h | 1 | santé mentale -2 |
-| Préfecture (étranger, chaque semaine dès la semaine 2, matin) | 4 h 30 | 1 | santé mentale -4 |
+| Faire les courses (obligatoire) | 2 h | 1 | santé mentale +2, motivation -2, argent -30 € |
+| Inscription (obligatoire, semaine 1) | 1 h | 1 | santé mentale -2, endurance -2 |
+| Chercher un logement (obligatoire, semaine 1, dès 14h) | 2 h | 1 | santé mentale -2 |
+| Aller à la préfecture (obligatoire, étudiant étranger, dès la semaine 2, avant 12h30) | 4 h 30 | 1 | santé mentale -4 |
+| Aider tes parents (obligatoire, étudiant résident, dès la semaine 2, dès 18h) | 2 h | 1 | santé mentale -2 |
+| Appeler parents (étudiant natif, dès la semaine 3, dès 18h) | 1 h | 1 | santé mentale -1, argent +50 € |
 
-**Fins :** abandon (santé mentale à zéro), abandon volontaire (bouton « Abandonner »), échec académique (intelligence inférieure à 6), diplômé épuisé (santé mentale inférieure à 6), diplômé serein. Le score vaut 100 points par point de santé mentale et d'intelligence, 10 points par point d'endurance, de discipline et de motivation, et 1 point par tranche de 10 € restants.
+**Fins :** abandon (santé mentale à zéro), abandon volontaire (bouton « Abandonner »), échec académique (intelligence inférieure à 6), diplômé épuisé (santé mentale inférieure à 6), diplômé serein. Le score vaut 100 points par point de santé mentale et d'intelligence, 10 points par point d'endurance, de discipline et de motivation, et 1 point par tranche de 10 € restants (le score est nul en cas d'abandon volontaire).
 
 ## Actions du joueur
 
@@ -106,7 +111,7 @@ Chaque cran ajouté coûte un point. Redescendre le curseur restitue le point in
 | Motivation | À partir de 8 → `motivated` | Jusqu’à 3 → `unmotivated` |
 | Endurance | À partir de 8 → `resilient` | Jusqu’à 3 → `delicate` |
 | Santé mentale | — | Jusqu’à 2 → `run-down` |
-| Intelligence | À partir de 9 → `quick-witted` | — |
+| Intelligence | À partir de 8 → `quick-witted` | — |
 
 Effet de chaque buff et débuff en partie :
 

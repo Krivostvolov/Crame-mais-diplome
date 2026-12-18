@@ -1,6 +1,6 @@
 extends Control
 
-const CelluleScene = preload("uid://dmpsthcqgyx3l")
+const CELLULE_SCENE = preload("uid://dmpsthcqgyx3l")
 const NB_CRENEAUX := 26
 const SIESTE_PATH := "res://cards/Data/sieste.tres"
 const JOURS := 5
@@ -96,7 +96,7 @@ func remplir_jour(jour: int, cours_du_jour: Array) -> void:
 
 	var taille: int = int(clampf(_slot_h * 0.62, 9.0, 14.0))
 	for c in cours_du_jour:
-		var cellule = CelluleScene.instantiate()
+		var cellule = CELLULE_SCENE.instantiate()
 		colonne.add_child(cellule)
 		cellule.position = Vector2(1.0, c["debut"] * _slot_h + 1.0)
 		cellule.size = Vector2(_col_w - 2.0, c["duree"] * _slot_h - 2.0)

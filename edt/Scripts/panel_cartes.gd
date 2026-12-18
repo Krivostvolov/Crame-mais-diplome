@@ -7,7 +7,7 @@ signal placer(card: ActionCard)
 signal semaine_changee(semaine: int)
 signal joueur_modifie(joueur: Player)
 
-var CARD_PATHS: Array[String] = [
+const CARD_PATHS: Array[String] = [
 	"res://cards/Data/menage.tres",
 	"res://cards/Data/nuit_blanche.tres",
 	"res://cards/Data/prefecture.tres",
@@ -51,7 +51,7 @@ var _carte_selectionnee: ActionCard = null  # carte en attente d'un clic sur la 
 var _cours_manques: int = 0           # cours manqués cette semaine (comptés par l'emploi du temps)
 var _intel_perdue_semaine: int = 0    # points d'intelligence réellement perdus cette semaine à cause d'eux
 var _cv_cree: bool = false
-var _debut_addiction = false
+var _debut_addiction: bool = false
 var _dialogue_abandon: ConfirmationDialog
 
 # Ces trois éléments sont dans la scène InterfaceEDT.tscn (noms uniques)

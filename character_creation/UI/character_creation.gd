@@ -50,7 +50,7 @@ var _prev_debuffs : Array[StringName] = []
 @onready var stat_container : VBoxContainer = \
 	$Margin/Content/StatsScroll/Stats
 
-## Checks the available roles and prepares the character creation screen
+## Vérifie les rôles disponibles et prépare l'écran de création du personnage
 func _ready()->void:
 	_set_details_visible(false)
 	confirm_button.disabled = true
@@ -64,7 +64,7 @@ func _ready()->void:
 	
 	confirm_button.pressed.connect(_on_confirm_pressed)
 	
-## Reserves index zero for "zero choice" and adds the available roles
+## Réserve l'indice zéro pour « aucun choix » et ajoute les rôles disponibles
 func _setup_role_selector()->void:
 	role_selector.clear()
 	role_selector.add_item("Cliquez pour choisir une classe")
@@ -76,7 +76,7 @@ func _setup_role_selector()->void:
 	role_selector.select(0)
 	role_selector.item_selected.connect(_on_role_selected)
 	
-## Creates one slider row per stat and connects its change requests
+## Crée une ligne de curseur par caractéristique et connecte ses demandes de changement
 func _create_stat_rows()->void:
 	for stat_id in CharacterDraft.STAT_IDS:
 		var row: StatRow = STAT_ROW_SCENE.instantiate()
@@ -88,7 +88,7 @@ func _create_stat_rows()->void:
 		
 		stat_rows.append(row)
 	
-## Toggles character details and clears notifications when hidden
+## Affiche ou masque les détails du personnage, et efface les notifications quand ils sont masqués
 func _set_details_visible(show_details : bool)-> void:
 	role_label.visible = show_details
 	$Margin/Content/Summary.visible = show_details
@@ -100,7 +100,7 @@ func _set_details_visible(show_details : bool)-> void:
 	if not show_details:
 		_reset_notif()
 
-## Starts a new draft without announcing its initial effects
+## Démarre un nouveau brouillon sans annoncer ses effets initiaux
 func _on_role_selected(index : int)->void:
 	if index <= 0 or index > roles.size():
 		return
@@ -127,13 +127,13 @@ func _on_role_selected(index : int)->void:
 	_refresh_ui(false)
 	_set_details_visible(true)
 
-## Asks the draft to validate and apply the requested stat change
+## Demande au brouillon de valider et d'appliquer le changement de caractéristique demandé
 func _on_change_requested(stat_id : StringName, amount : int)->void:
 	if draft == null:
 		return
 	draft.change_stat(stat_id, amount)
 
-## Finalizes the player once, even if saving takes several attempts
+## Finalise le joueur une seule fois, même si l'enregistrement demande plusieurs essais
 func _on_confirm_pressed()->void:
 	if draft == null or confirm_button.disabled:
 		return
@@ -160,7 +160,7 @@ func _on_confirm_pressed()->void:
 	
 	_open_next_scene()
 
-## Creates the output folder if needed and saves the player as a resource
+## Crée le dossier de sortie si besoin et enregistre le joueur comme ressource
 func _save_player()->Error:
 	var err := DirAccess.make_dir_recursive_absolute(PLAYER_PATH.get_base_dir())
 	
@@ -169,7 +169,7 @@ func _save_player()->Error:
 		
 	return ResourceSaver.save(player, PLAYER_PATH)
 
-## Opens the next scene if one is assigned
+## Ouvre la scène suivante si une scène est assignée
 func _open_next_scene()->void:
 	if next_scene == null:
 		return
@@ -179,7 +179,7 @@ func _open_next_scene()->void:
 	if err != OK:
 		push_error("Unable to open scene : %s"%error_string(err))
 
-## Stops the current animation and clears the notification window
+## Arrête l'animation en cours et efface la fenêtre de notification
 func _reset_notif()->void:
 	if _notif_tween != null:
 		if _notif_tween.is_valid():
@@ -190,7 +190,7 @@ func _reset_notif()->void:
 	notif_window.modulate.a=1.0
 	notif.clear()
 
-## Replaces the current message, flashes it twice, then fades it out
+## Remplace le message actuel, le fait clignoter deux fois, puis le fait disparaître en fondu
 func _add_notif(message : String, color: StringName = &"")->void:
 	_reset_notif()
 	
@@ -209,7 +209,7 @@ func _add_notif(message : String, color: StringName = &"")->void:
 	_notif_tween.tween_property(notif_window, "modulate:a", 0.0, 1.0)
 	_notif_tween.tween_callback(notif_window.hide)
 
-## Reports one change, prioritizing new effects over lost ones
+## Signale un changement, en donnant la priorité aux nouveaux effets sur ceux perdus
 func _update_notifs(buffs: Array[StringName], debuffs: Array[StringName])->void:
 	for id in buffs:
 		if id not in _prev_buffs:
@@ -243,7 +243,7 @@ func _update_notifs(buffs: Array[StringName], debuffs: Array[StringName])->void:
 			)
 			return
 
-## Updates the controls and summary to match the current draft
+## Met à jour les contrôles et le résumé selon le brouillon actuel
 func _refresh_ui(show_notifs:bool = true)->void:
 	var points := draft.get_available_points()
 	var editable := not draft.is_complete()
@@ -258,7 +258,7 @@ func _refresh_ui(show_notifs:bool = true)->void:
 	_refresh_stats(points, editable)
 	_refresh_effects(show_notifs)
 
-## Updates each slider with its value, limits, and remaining points
+## Met à jour chaque curseur avec sa valeur, ses limites et les points restants
 func _refresh_stats(points:int, editable: bool)->void:
 	for row in stat_rows:
 		row.update_view(
@@ -269,11 +269,11 @@ func _refresh_stats(points:int, editable: bool)->void:
 			editable
 		)
 
-## Returns the effect description or its ID if no description is available
+## Renvoie la description de l'effet, ou son identifiant s'il n'a pas de description
 func _effect_text(id: StringName)->String:
 	return EFFECT_TEXT.get(id, str(id))
 
-## Displays active effects and remembers them for the next comparison
+## Affiche les effets actifs et les mémorise pour la prochaine comparaison
 func _refresh_effects(show_notif: bool)->void:
 	var buffs := draft.get_buffs()
 	var debuffs := draft.get_debuffs()

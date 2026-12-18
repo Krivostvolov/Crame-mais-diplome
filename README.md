@@ -27,6 +27,7 @@ Télécharge la version de ton ordinateur (liens directs) :
 - [Windows (zip)](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/CrameMaisDiplome-windows.zip) : décompresse le zip, puis double-clique sur `CrameMaisDiplome.exe` (laisse le fichier `.pck` à côté).
 - [Linux (zip)](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/CrameMaisDiplome-linux.zip) : décompresse le zip, puis `chmod +x CrameMaisDiplome.x86_64 && ./CrameMaisDiplome.x86_64`.
 - [Linux (paquet .deb)](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/crame-mais-diplome_1.0_amd64.deb) : `sudo apt install ./crame-mais-diplome_1.0_amd64.deb`.
+- [macOS (.dmg)](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/crame_mais_diplome.dmg) : installeur macOS.
 
 Le détail est dans `INSTALL.md`. Le jeu fonctionne hors ligne, se joue à la souris, et la touche F11 active le plein écran.
 
