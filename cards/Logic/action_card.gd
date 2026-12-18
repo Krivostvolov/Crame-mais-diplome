@@ -1,9 +1,8 @@
 class_name ActionCard
 extends Resource
 
-## Valeurs provisoires, à valider avec l'équipe
-const STAT_MIN: int = 0
-const STAT_MAX: int = 10
+## Malus du débuff « run-down » : -1 sur chaque caractéristique modifiée par une carte
+const MALUS_RUN_DOWN: int = 1
 const NB_CRENEAUX: int = 26  # une journée = 26 créneaux de 30 min (créneau 0 = 8h00)
 const JOURS_COURTS: Array[String] = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"]
 const STAT_LABELS: Dictionary[StringName, String] = {
@@ -51,8 +50,7 @@ func get_effects() -> Dictionary[StringName, int]:
 	}
 
 ## Applique les effets de la carte sur un Player, en tenant compte
-## de ses buffs/debuffs (discipline module les pertes de santé mentale,
-## motivation module les gains d'intelligence). Les stats restent entre STAT_MIN et STAT_MAX.
+## de ses buffs/debuffs (discipline module les pertes de santé mentale,.
 func apply_to(target_player: Player) -> Dictionary:
 	var appliques: Dictionary = {}
 	var effects := get_effects()
@@ -64,8 +62,6 @@ func apply_to(target_player: Player) -> Dictionary:
 		amount = _apply_modifiers(stat_id, amount, target_player)
 		var ancienne_valeur: int = int(target_player.get(stat_id))
 		var nouvelle_valeur: int = ancienne_valeur + amount
-		if stat_id != &"money":
-			nouvelle_valeur = clampi(nouvelle_valeur, STAT_MIN, STAT_MAX)
 		target_player.set(stat_id, nouvelle_valeur)
 		appliques[stat_id] = nouvelle_valeur - ancienne_valeur
 
@@ -75,6 +71,20 @@ func apply_to(target_player: Player) -> Dictionary:
 func retirer_effets(target_player: Player, appliques: Dictionary) -> void:
 	for stat_id in appliques:
 		target_player.set(stat_id, int(target_player.get(stat_id)) - int(appliques[stat_id]))
+
+
+## ou &"" si la pose est possible. Le calcul tient compte des buffs/debuffs (comme apply_to)
+## et du malus « run-down », pour refléter la perte réelle.
+func get_missing_stat(target_player: Player) -> StringName:
+	var effects := get_effects()
+	for stat_id in Player.STAT_IDS:
+		var amount: int = effects[stat_id]
+		if amount == 0:
+			continue
+		amount = _apply_modifiers(stat_id, amount, target_player)
+		if target_player.debuffs.has(&"run-down"):
+			amount -= MALUS_RUN_DOWN
+	return &""
 
 func _apply_modifiers(stat_id: StringName, amount: int, target_player: Player) -> int:
 	if stat_id == &"mental_health" and amount < 0:
