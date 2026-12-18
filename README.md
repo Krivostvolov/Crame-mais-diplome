@@ -35,12 +35,16 @@ Si Windows affiche « Windows a protégé votre ordinateur » : clique sur **Inf
 ### Linux
 
 1. **[Télécharger le jeu pour Linux](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/CrameMaisDiplome-linux.zip)**
-2. Fais un clic droit sur le fichier, puis **Extraire ici**.
-3. Ouvre le dossier obtenu, fais un clic droit dans le dossier, **Ouvrir dans un terminal**, puis colle cette ligne :
+2. Ouvre un terminal dans le dossier où le fichier a été téléchargé (clic droit dans le dossier, puis **Ouvrir dans un terminal**).
+3. Colle ces lignes (elles décompressent le jeu et le lancent) :
 
 ```
+python3 -m zipfile -e CrameMaisDiplome-linux.zip crame
+cd crame
 chmod +x CrameMaisDiplome.x86_64 && ./CrameMaisDiplome.x86_64
 ```
+
+Le clic droit « Extraire ici » ne marche pas sur tous les ordinateurs (il manque parfois le gestionnaire d'archives), c'est pourquoi on passe par le terminal.
 
 Autre possibilité (Ubuntu, Debian) : **[télécharger le paquet .deb](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/crame-mais-diplome_1.0_amd64.deb)**, double-clique dessus et clique sur **Installer**. Le jeu apparaît ensuite dans le menu des applications, sous le nom « Cramé mais Diplômé ».
 

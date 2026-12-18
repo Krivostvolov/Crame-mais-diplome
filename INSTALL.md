@@ -38,8 +38,9 @@ Windows peut afficher « Windows a protégé votre ordinateur », car le jeu n'e
 
 ### Sans installation (archive)
 
-1. Télécharger `CrameMaisDiplome-linux.zip` et le décompresser.
-2. Dans le dossier obtenu, taper `chmod +x CrameMaisDiplome.x86_64`, puis `./CrameMaisDiplome.x86_64`. Le fichier `CrameMaisDiplome.pck` doit rester à côté.
+1. Télécharger `CrameMaisDiplome-linux.zip`.
+2. Dans un terminal, depuis le dossier du téléchargement : `python3 -m zipfile -e CrameMaisDiplome-linux.zip crame` (ou `unzip` si disponible), puis `cd crame`.
+3. Taper `chmod +x CrameMaisDiplome.x86_64`, puis `./CrameMaisDiplome.x86_64`. Le fichier `CrameMaisDiplome.pck` doit rester à côté.
 
 ## Installation sous macOS
 
