@@ -15,8 +15,10 @@ const STAT_COULEURS: Dictionary[StringName, Color] = {
 	&"intelligence": Color("ccd5ae"),
 	&"motivation": Color("cdc1ff"),
 	&"money": Color("d9b26a"),
+	&"discipline": Color("#ebc1b2"),
+	&"endurance": Color("8fc9a8"),
 }
-const COULEUR_OBLIGATOIRE := Color("f4acb7")
+const COULEUR_OBLIGATOIRE := Color("#f5899a")
 const COULEUR_DEFAUT := Color("d1cfe2")
 
 ## Couleur d'une carte : rose si obligatoire, sinon selon la stat qu'elle fait le plus gagner
