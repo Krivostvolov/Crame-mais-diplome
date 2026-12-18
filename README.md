@@ -20,16 +20,37 @@ Jeu de gestion d'emploi du temps par cartes, sur cinq semaines. Le joueur crée 
 | --- | --- |
 | ![Emploi du temps](docs/captures/edt.png) | ![Fin de partie](docs/captures/fin.png) |
 
-## Téléchargement
+## Télécharger et lancer le jeu
 
-Télécharge la version de ton ordinateur (liens directs) :
+Clique sur le lien de ton ordinateur : le téléchargement démarre tout seul. (Il faut être connecté à ton compte du GitLab de l'université.) Le jeu fonctionne sans Internet, se joue à la souris, et la touche F11 active le plein écran.
 
-- [Windows (zip)](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/CrameMaisDiplome-windows.zip) : décompresse le zip, puis double-clique sur `CrameMaisDiplome.exe` (laisse le fichier `.pck` à côté).
-- [Linux (zip)](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/CrameMaisDiplome-linux.zip) : décompresse le zip, puis `chmod +x CrameMaisDiplome.x86_64 && ./CrameMaisDiplome.x86_64`.
-- [Linux (paquet .deb)](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/crame-mais-diplome_1.0_amd64.deb) : `sudo apt install ./crame-mais-diplome_1.0_amd64.deb`.
-- [macOS (.dmg)](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/crame_mais_diplome.dmg) : installeur macOS.
+### Windows
 
-Le détail est dans `INSTALL.md`. Le jeu fonctionne hors ligne, se joue à la souris, et la touche F11 active le plein écran.
+1. **[Télécharger le jeu pour Windows](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/CrameMaisDiplome-windows.zip)**
+2. Fais un clic droit sur le fichier téléchargé, puis **Extraire tout**.
+3. Ouvre le dossier obtenu et double-clique sur **CrameMaisDiplome.exe**. Ne déplace pas le fichier `.pck` : il doit rester à côté.
+
+Si Windows affiche « Windows a protégé votre ordinateur » : clique sur **Informations complémentaires**, puis **Exécuter quand même**.
+
+### Linux
+
+1. **[Télécharger le jeu pour Linux](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/CrameMaisDiplome-linux.zip)**
+2. Fais un clic droit sur le fichier, puis **Extraire ici**.
+3. Ouvre le dossier obtenu, fais un clic droit dans le dossier, **Ouvrir dans un terminal**, puis colle cette ligne :
+
+```
+chmod +x CrameMaisDiplome.x86_64 && ./CrameMaisDiplome.x86_64
+```
+
+Autre possibilité (Ubuntu, Debian) : **[télécharger le paquet .deb](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/crame-mais-diplome_1.0_amd64.deb)**, double-clique dessus et clique sur **Installer**. Le jeu apparaît ensuite dans le menu des applications, sous le nom « Cramé mais Diplômé ».
+
+### Mac
+
+1. **[Télécharger le jeu pour Mac](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/crame_mais_diplome.dmg)**
+2. Double-clique sur le fichier `.dmg`, puis lance « Cramé mais Diplômé ».
+3. Si le Mac refuse de l'ouvrir : fais un clic droit sur le jeu, puis **Ouvrir**, puis **Ouvrir** encore.
+
+Le détail de l'installation est dans [INSTALL.md](INSTALL.md).
 
 ## Comment jouer
 

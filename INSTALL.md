@@ -2,7 +2,7 @@
 
 ## Configuration requise
 
-- Windows 10 ou 11 (64 bits), ou Linux 64 bits (x86_64).
+- Windows 10 ou 11 (64 bits), Linux 64 bits (x86_64), ou macOS.
 - Une carte graphique compatible OpenGL 3.3 (le jeu utilise le rendu « Compatibility » de Godot).
 - Environ 150 Mo d'espace disque et un écran d'au moins 1280 x 720.
 - Aucune connexion Internet : le jeu fonctionne hors ligne.
@@ -40,6 +40,12 @@ Windows peut afficher « Windows a protégé votre ordinateur », car le jeu n'e
 
 1. Télécharger `CrameMaisDiplome-linux.zip` et le décompresser.
 2. Dans le dossier obtenu, taper `chmod +x CrameMaisDiplome.x86_64`, puis `./CrameMaisDiplome.x86_64`. Le fichier `CrameMaisDiplome.pck` doit rester à côté.
+
+## Installation sous macOS
+
+1. Télécharger `crame_mais_diplome.dmg` (lien dans le `README.md`).
+2. Double-cliquer sur le fichier, puis lancer « Cramé mais Diplômé ».
+3. Le jeu n'est pas signé : si le Mac refuse de l'ouvrir, faire un clic droit sur le jeu, puis « Ouvrir », puis « Ouvrir » à nouveau.
 
 ## Lancer le jeu depuis les sources (toutes plateformes, dont macOS)
 
