@@ -60,10 +60,13 @@ func _on_audio_toggled(enabled: bool, bus_index: int)->void:
 func _on_audio_volume_changed(value: float, bus_index: int)->void:
 	AudioServer.set_bus_volume_linear(bus_index, value/100.0)
 	
-func _on_exit_pressed()->void:
-	start_button.disabled = true;
-	settings_button.disabled = true;
-	exit_button.disabled = true;
+func _on_exit_pressed() -> void:
+	start_button.disabled = true
+	settings_button.disabled = true
+	exit_button.disabled = true
+
+	MusicPlayer.stop()
+
 	SoundFX.play_effect(settings_sound)
 	await SoundFX.finished
 	get_tree().quit()

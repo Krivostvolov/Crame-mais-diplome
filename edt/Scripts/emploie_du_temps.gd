@@ -269,7 +269,7 @@ func _planifier(action: ActionCard, jour: int, slot: int) -> Dictionary:
 		return refus
 	
 	var trop := _ce_qui_depasse(action)
-	if trop != "":
+	if not action.is_mandatory and trop != "":
 		refus["message"] = "Trop %s pour « %s »." % [trop, action.title]
 		return refus
 		

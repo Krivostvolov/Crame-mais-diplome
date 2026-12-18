@@ -35,7 +35,7 @@ const CARTES_CHERES: Array[String] = [
 ]
 
 const FIN_SCENE := "res://end_screen/end_screen.tscn"
-const PLAYER_PATH := "res://character_creation/Data/out/created_player.tres"
+const PLAYER_PATH := "user://created_player.tres"
 const LOYER: int = 60
 const FATIGUE_SEMAINE: int = 1  # chaque nouvelle semaine : -1 santé mentale (stress, fatigue)
 var _revisions_min: int = 2  # moins de révisions dans la semaine : -1 intelligence (on oublie)
@@ -51,6 +51,7 @@ var _carte_selectionnee: ActionCard = null  # carte en attente d'un clic sur la 
 var _cours_manques: int = 0           # cours manqués cette semaine (comptés par l'emploi du temps)
 var _intel_perdue_semaine: int = 0    # points d'intelligence réellement perdus cette semaine à cause d'eux
 var _cv_cree: bool = false
+var _debut_addiction = false
 var _dialogue_abandon: ConfirmationDialog
 
 # Ces trois éléments sont dans la scène InterfaceEDT.tscn (noms uniques)
@@ -68,6 +69,8 @@ func _ready() -> void:
 	var carte_cv_depart: ActionCard = load("res://cards/Data/rediger_cv.tres")
 	carte_cv_depart.is_mandatory = false
 	carte_cv_depart.recurring = true
+	var carte_fumer_depart: ActionCard = load("res://cards/Data/fumer.tres")
+	carte_fumer_depart.is_mandatory = false
 
 	var profile: StringName = &""
 	if player.role != null:
@@ -167,6 +170,8 @@ func _maj_bouton_semaine() -> void:
 			_bouton_semaine.text = "Cartes obligatoires à placer"
 			_bouton_semaine.disabled = true
 		return
+		
+		
 	if not manager.can_advance_week():
 		_bouton_semaine.text = "Cartes obligatoires à placer"
 		_bouton_semaine.disabled = true
@@ -196,17 +201,22 @@ func nouvelle_semaine() -> void:
 func _appliquer_oubli() -> String:
 	if manager.get_placed_count(&"reviser") >= _revisions_min or player.intelligence <= 0:
 		return ""
-	if player.intelligence == 10:
-		return "Tu penses être trop intelligent pour réviser ? (-1 intelligence)."
+	
+	var au_max := player.intelligence == 10
+
 	player.intelligence -= 1
 	joueur_modifie.emit(player)
+
+	if au_max:
+		return "Tu penses être trop intelligent pour réviser ? (-1 intelligence)."
+	
 	return "Pas assez de révisions : tu oublies une partie du cours (-1 intelligence)."
 
 func _on_valider_semaine() -> void:
 	if _partie_finie:
 		return
 	
-	if not manager.is_last_week() and not manager.can_advance_week():
+	if not manager.can_advance_week():
 		afficher_message("Place d'abord les cartes obligatoires.")
 		return
 	SoundFX.play_effect(click_sound)
@@ -219,6 +229,10 @@ func _on_valider_semaine() -> void:
 		_terminer_partie()
 		return
 
+	if _debut_addiction :
+		var carte_fumer : ActionCard = load("res://cards/Data/fumer.tres")
+		carte_fumer.is_mandatory = true
+		
 	if not manager.advance_week():
 		afficher_message("Place d'abord les cartes obligatoires.")
 		return
@@ -254,9 +268,7 @@ func _on_valider_semaine() -> void:
 			_effet_precartie(false)
 			message = "Tu as de nouveau de l'argent : le job n'est plus obligatoire."
 			player.mental_health += 2
-	if _debut_addiction :
-		var carte_fumer : ActionCard = load("res://cards/Data/fumer.tres")
-		carte_fumer.is_mandatory = true
+		
 	player.mental_health = clampi(player.mental_health, 0, 10)
 	_rafraichir_effets()
 	_prendre_photo()
