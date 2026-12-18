@@ -2,7 +2,7 @@ extends Control
 
 signal character_created
 
-const PLAYER_PATH := "user://created_player.tres"
+const PLAYER_PATH := "res://character_creation/Data/out/created_player.tres"
 const STAT_ROW_SCENE: PackedScene = preload("res://character_creation/UI/stat_row.tscn")
 
 const STAT_TITLES: Dictionary[StringName, String] = {
