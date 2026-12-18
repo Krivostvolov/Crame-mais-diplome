@@ -253,6 +253,15 @@ func _planifier(action: ActionCard, jour: int, slot: int) -> Dictionary:
 	if _nb_cartes_posees() >= NB_CARTES_MAX:
 		refus["message"] = "Tu ne peux placer que %d cartes par semaine." % NB_CARTES_MAX
 		return refus
+
+	# Les cartes obligatoires encore à placer gardent leur place parmi les 6 cartes de la semaine
+	if not action.is_mandatory:
+		var places_gardees: int = 0
+		for obligatoire in card_panel.manager.get_pending_mandatory_cards():
+			places_gardees += card_panel.manager.get_remaining(obligatoire)
+		if _nb_cartes_posees() + places_gardees >= NB_CARTES_MAX:
+			refus["message"] = "Garde de la place : il te reste %d carte(s) obligatoire(s) à placer cette semaine." % places_gardees
+			return refus
 	
 	var manque := _ce_qui_manque(action)
 	if manque != "":
@@ -260,7 +269,7 @@ func _planifier(action: ActionCard, jour: int, slot: int) -> Dictionary:
 		return refus
 	var stat_de_trop := _ce_qui_est_de_trop(action)
 	if stat_de_trop != "":
-		refus["message"] = "Pas casser la matrice, vous avez trop de %s." % [stat_de_trop]
+		refus["message"] = "Tu as déjà trop de %s pour « %s »." % [stat_de_trop.to_lower(), action.title]
 		return refus
 
 	# Le clic doit tomber dans la plage horaire autorisée de la carte
@@ -322,16 +331,24 @@ func _ce_qui_manque(action: ActionCard) -> String:
 			return "de " + action.STAT_LABELS[id]
 	return ""
 
-## Renvoie ce qui manque pour poser la carte ("" si tout va bien)
+## Renvoie la caractéristique qui bloque la carte ("" si tout va bien).
+## La carte est refusée seulement si TOUTES les caractéristiques qu'elle augmente sont déjà au maximum :
+## sinon elle sert encore à quelque chose (ex. Réviser : l'intelligence monte même si la discipline est à 10).
 func _ce_qui_est_de_trop(action: ActionCard) -> String:
 	# Une carte obligatoire doit toujours pouvoir se poser, sinon la semaine ne peut plus être validée
 	if action.is_mandatory:
 		return ""
 	var joueur: Player = card_panel.player
+	var premiere: String = ""
 	for id in Player.STAT_IDS:
-		if joueur.get_stat(id) + action.get("effect_" + id) > 10:
-			return action.STAT_LABELS[id]
-	return ""
+		var effet: int = action.get("effect_" + id)
+		if effet <= 0:
+			continue
+		if joueur.get_stat(id) + effet <= ActionCard.STAT_MAX:
+			return ""
+		if premiere == "":
+			premiere = action.STAT_LABELS[id]
+	return premiere
 
 func _poser_carte(action: ActionCard, jour: int, slot: int) -> void:
 	var plan: Dictionary = _planifier(action, jour, slot)
