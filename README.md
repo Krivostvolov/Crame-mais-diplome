@@ -20,40 +20,60 @@ Jeu de gestion d'emploi du temps par cartes, sur cinq semaines. Le joueur crée 
 | --- | --- |
 | ![Emploi du temps](docs/captures/edt.png) | ![Fin de partie](docs/captures/fin.png) |
 
-## Comment jouer
-
-1. Menu principal : « Commencer ».
-2. Création du personnage : choisir un profil, répartir ses points, puis confirmer. Le profil donne des valeurs de départ et des bonus ou des malus.
-3. Emploi du temps : cliquer sur une carte du panneau, puis sur un créneau libre de la grille pour la poser (clic droit ou Échap pour annuler) ; cliquer sur une carte déjà posée pour la retirer. Une carte peut recouvrir une pause ou un cours (un cours recouvert est un cours manqué : deux cours manqués coûtent 1 point d'intelligence). Une même carte ne se pose qu'une fois par jour, et 6 cartes au maximum par semaine (les places des cartes obligatoires encore à placer sont gardées). Les cartes obligatoires (courses chaque semaine, inscription et logement en semaine 1, préfecture pour les étudiants étrangers, chaque semaine à partir de la semaine 2) doivent être placées avant de valider la semaine.
-4. Une nuit blanche rapporte de l'intelligence, mais le lendemain matin est perdu : une sieste remplace les cours (le job a le même effet). À chaque validation de semaine, le loyer (60 €) et la fatigue (-1 santé mentale) sont prélevés, et moins de 2 révisions dans la semaine font oublier une partie du cours. Quand l'argent tombe à zéro, un job et un CV deviennent obligatoires. Toutes les valeurs sont dans `DESCRIPTION.md`.
-5. À la fin de la cinquième semaine, « Passer les examens » affiche la fin de partie et le score. La partie s'arrête plus tôt si la santé mentale tombe à zéro, ou si tu choisis d'abandonner (bouton sous le bouton de semaine).
-
-La touche F11 active le plein écran.
-
 ## Téléchargement
 
-Le jeu est fourni prêt à l'emploi dans le dossier `releases/` du dépôt (clic sur un lien pour télécharger) :
+Télécharge la version de ton ordinateur (liens directs) :
 
-- [CrameMaisDiplome-windows.zip](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/CrameMaisDiplome-windows.zip) : Windows 64 bits, à décompresser puis à lancer.
-- [CrameMaisDiplome-linux.zip](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/CrameMaisDiplome-linux.zip) : Linux 64 bits, à décompresser puis à lancer.
-- [crame-mais-diplome_1.0_amd64.deb](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/crame-mais-diplome_1.0_amd64.deb) : paquet Debian/Ubuntu (`sudo apt install ./crame-mais-diplome_1.0_amd64.deb`).
+- [Windows (zip)](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/CrameMaisDiplome-windows.zip) : décompresse le zip, puis double-clique sur `CrameMaisDiplome.exe` (laisse le fichier `.pck` à côté).
+- [Linux (zip)](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/CrameMaisDiplome-linux.zip) : décompresse le zip, puis `chmod +x CrameMaisDiplome.x86_64 && ./CrameMaisDiplome.x86_64`.
+- [Linux (paquet .deb)](https://git.unistra.fr/les-3-trois-mousquetaires/pet26-t4-f/-/raw/main/releases/crame-mais-diplome_1.0_amd64.deb) : `sudo apt install ./crame-mais-diplome_1.0_amd64.deb`.
 
-Le guide complet est dans `INSTALL.md`.
+Le détail est dans `INSTALL.md`. Le jeu fonctionne hors ligne, se joue à la souris, et la touche F11 active le plein écran.
 
-## Lancer le projet
+## Comment jouer
 
-- Installer Godot 4.7 (rendu « Compatibility ») : https://godotengine.org
-- Ouvrir le dossier du projet (fichier `project.godot`) dans Godot, puis appuyer sur F5.
-- Des préréglages d'export pour Windows, Linux et macOS sont fournis (menu Projet, Exporter).
+Tu es un étudiant sur **5 semaines**. Chaque semaine, tu poses des cartes (réviser, faire du sport, travailler, faire tes démarches...) dans ton emploi du temps. Ton but : **être diplômé sans t'épuiser**, avec un budget serré.
 
-## Organisation du dépôt
+### Commencer
 
-- `main_menu/` : menu principal et réglages sonores.
-- `character_creation/` : création du personnage (voir `DESCRIPTION.md`).
-- `cards/` : cartes d'actions, gestionnaire de cartes et calcul de la fin de partie.
-- `edt/` : emploi du temps, panneau de cartes et barre d'informations.
-- `end_screen/` : écran de fin et score.
-- `audio/` et `Design/` : musique, effets sonores, thème graphique et images.
+1. Menu principal : **Commencer**.
+2. Choisis ton profil, répartis tes 5 points, puis clique sur **Créer le personnage**. Tu pars avec 300 €.
+
+| Profil | Santé mentale | Intelligence | Endurance | Discipline | Motivation |
+|---|---:|---:|---:|---:|---:|
+| Étudiant natif | 8 | 5 | 5 | 5 | 5 |
+| Étudiant étranger | 5 | 8 | 5 | 5 | 8 |
+| Étudiant résident | 6 | 4 | 5 | 4 | 4 |
+
+Chaque profil a ses propres contraintes : par exemple, l'étudiant étranger doit faire des démarches à la préfecture à partir de la semaine 2.
+
+### Jouer une semaine
+
+- Clique sur une carte du panneau de gauche, puis sur **Placer**, puis sur un créneau libre de la grille (lundi à vendredi). Clic droit ou Échap pour annuler. Clique sur une carte posée pour la retirer.
+- Les cases bleues sont tes **cours**. Une carte posée sur un cours te le fait manquer, et ça coûte de l'intelligence.
+- Une même carte ne se pose qu'**une fois par jour**, et tu as **6 cartes maximum par semaine**.
+- Les **cartes obligatoires** (courses, démarches selon ton profil...) se placent avant de valider la semaine.
+- Une **nuit blanche** rapporte de l'intelligence, mais le lendemain matin est perdu (sieste). Elle est refusée le vendredi.
+- Clique sur **Valider la semaine** quand tu as fini. Le loyer (60 €) est payé, la fatigue coûte 1 point de santé mentale, et moins de 2 révisions dans la semaine font oublier une partie du cours. Quand l'argent tombe à zéro, un job et un CV deviennent obligatoires.
+
+Les effets de chaque carte sont affichés sur la carte, et toutes les valeurs sont dans `DESCRIPTION.md`. Chaque caractéristique reste entre 0 et 10.
+
+### Comment ça se termine
+
+Après la semaine 5, clique sur **Passer les examens** :
+
+- **Diplômé serein** : intelligence d'au moins 6 et santé mentale d'au moins 6.
+- **Diplômé épuisé** : intelligence d'au moins 6, mais santé mentale plus basse.
+- **Échec académique** : intelligence inférieure à 6.
+- **Abandon** : santé mentale à zéro, ou bouton « Abandonner la partie ».
+
+### Conseils
+
+- Alterne travail et repos : tout réviser t'épuise, ne rien faire te fait échouer.
+- Révise au moins 2 fois par semaine, et surveille ton argent.
+- Le sport et les repas maison font remonter la santé mentale.
+
+Si tu traverses une période difficile, parles-en à une personne de confiance ou au service de santé de ton établissement.
 
 ## Équipe
 
@@ -64,43 +84,18 @@ Le guide complet est dans `INSTALL.md`.
 ## Documentation
 
 - `DESCRIPTION.md` : objectifs pédagogiques, description du jeu, actions du joueur, informations renvoyées au joueur, création du personnage.
-- `CONVENTIONS.md` : conventions de code, de nommage et de travail avec Git.
 - `INSTALL.md` : guide d'installation et d'utilisation (Windows, Linux, depuis les sources).
-- `tests/` : simulateur de parties automatiques sur le vrai code du jeu (mode d'emploi dans `tests/LISEZMOI.md`).
+- `DEVELOPPEMENT.md` : guide du développeur (lancer depuis Godot, organisation du dépôt, ajouter une carte ou un profil, procédure Git).
+- `CONVENTIONS.md` : conventions de code, de nommage et de travail avec Git.
+- `tests/` : simulateur de parties automatiques sur le vrai code du jeu (mode d'emploi dans `tests/README.md`).
 - `installer/` : scripts pour fabriquer le paquet .deb et l'installateur Windows.
 - `LICENSE` et `THIRD_PARTY_NOTICES.txt` : licence du jeu et crédits des composants tiers.
 
 ## Développement
 
-Outils : Godot 4.7 (rendu Compatibility), GDScript, Git et GitLab.
+Outils : Godot 4.7 (rendu Compatibility), GDScript, Git et GitLab. Les tâches sont suivies dans les tickets et le jalon « Livraison finale 18/12/2026 » du GitLab. Pour ouvrir le projet, lancer Godot sur `project.godot` puis appuyer sur F5.
 
-### Ajouter une carte
-
-1. Dans Godot, créer une ressource `ActionCard` dans `cards/Data/` (clic droit, Nouvelle ressource).
-2. Remplir ses champs : `id`, `title`, premier créneau (`beginnig`), limite de fin (`end_limit`), durée (`duration_hours`, en créneaux de 30 minutes), nombre de placements par semaine (`max_per_week`), semaine d'apparition (`first_week`, `recurring`), caractère obligatoire (`is_mandatory`), profil réservé (`profile`, vide pour tous) et effets (`effect_*`). Le créneau 0 correspond à 8h. Un `name_effect` égal à `sieste` impose une sieste le lendemain.
-3. Ajouter le chemin de la carte à la liste `CARD_PATHS` de `edt/Scripts/panel_cartes.gd`.
-
-### Ajouter un profil
-
-1. Créer une ressource `PlayerRole` dans `character_creation/Data/` (valeurs de départ, argent, portrait, description).
-2. L'ajouter au tableau `Roles` de la scène `character_creation/UI/character_creation.tscn` (inspecteur).
-3. Utiliser son `id` dans le champ `profile` d'une carte pour la réserver à ce profil.
-
-### Modifier les cours
-
-Les cours sont décrits dans la ressource `edt/Scripts/EDTData.tres` (sa classe est dans `EDTData.gd`), modifiable dans l'inspecteur de Godot : un dictionnaire par semaine, avec pour chaque jour (0 = lundi) une liste de cours (`debut` en créneaux, `duree`, `nom`). Chacune des cinq semaines a son propre emploi du temps (clé 0 pour la semaine 1, clé 1 pour la semaine 2, et ainsi de suite). Une semaine sans entrée reprend les cours de la semaine 1.
-
-### Autres points d'entrée
-
-- Règles de fin de partie et score : `cards/Logic/game_result.gd`.
-- Effets des buffs et des débuffs sur les cartes : `cards/Logic/action_card.gd` et `edt/Scripts/panel_cartes.gd`. Leurs conditions d'apparition : `character_creation/Data/player.gd`.
-- Équilibrage : valeurs des cartes dans `cards/Data/*.tres` ; loyer, fatigue et oubli de révisions dans les constantes de `edt/Scripts/panel_cartes.gd` ; seuils de réussite dans `game_result.gd`.
-- Sons : `SoundFX.play_effect()` (autoload) et `MusicPlayer` pour la musique.
-- Le personnage créé est enregistré dans `user://created_player.tres`, hors du dépôt.
-
-## Procédure de travail avec Git
-
-Chaque ajout est développé sur sa propre branche, testé dans Godot, puis intégré dans `main` par une merge request relue et approuvée par un autre membre de l'équipe. Les commits sont courts et décrits en français. Les tâches sont suivies dans les issues et le milestone « Livraison finale 18/12/2026 » du GitLab. Les conventions complètes sont dans `CONVENTIONS.md`.
+Le détail (organisation du dépôt, ajouter une carte ou un profil, modifier les cours, équilibrage, procédure de travail avec Git) est dans `DEVELOPPEMENT.md`.
 
 ## Licence et crédits
 
