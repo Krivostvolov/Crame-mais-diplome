@@ -10,7 +10,6 @@ description = "Tu dois faire tes courses chaque semaine pour avoir de quoi mange
 is_mandatory = true
 duration_hours = 4
 effect_mental_health = 2
-effect_discipline = 2
 effect_motivation = -2
 effect_money = -30
 metadata/_custom_type_script = "uid://c37mgy6b0bscs"
