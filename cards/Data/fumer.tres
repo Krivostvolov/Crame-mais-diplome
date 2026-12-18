@@ -7,6 +7,7 @@ script = ExtResource("1_3frxb")
 id = &"fumer"
 title = "Fumer"
 description = "Prends une pause clope pour te détandre ;)"
+duration_hours = 2
 effect_mental_health = 1
 effect_endurance = -1
 effect_money = -10
