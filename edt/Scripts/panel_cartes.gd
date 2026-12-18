@@ -29,11 +29,11 @@ const CARTES_CHERES: Array[String] = [
 ]
 
 const FIN_SCENE := "res://end_screen/end_screen.tscn"
-const PLAYER_PATH := "user://created_player.tres"
+const PLAYER_PATH := "res://character_creation/Data/out/created_player.tres"
 const LOYER: int = 60
 const FATIGUE_SEMAINE: int = 1  # chaque nouvelle semaine : -1 santé mentale (stress, fatigue)
 var _revisions_min: int = 2  # moins de révisions dans la semaine : -1 intelligence (on oublie)
-const COURS_PAR_POINT: int = 2  # 2 cours manqués dans la semaine = -1 point d'intelligence
+const COURS_PAR_POINT: int = 1  # 1 cours manqués dans la semaine = -1 point d'intelligence
 const STATS_EPUISE: Array[StringName] = [&"mental_health", &"intelligence", &"endurance", &"discipline", &"motivation"]
 
 var card_view_scene: PackedScene = preload("res://cards/CardView.tscn")
@@ -190,6 +190,8 @@ func nouvelle_semaine() -> void:
 func _appliquer_oubli() -> String:
 	if manager.get_placed_count(&"reviser") >= _revisions_min or player.intelligence <= 0:
 		return ""
+	if player.intelligence == 10:
+		return "Tu penses être trop intelligent pour réviser ? (-1 intelligence)."
 	player.intelligence -= 1
 	joueur_modifie.emit(player)
 	return "Pas assez de révisions : tu oublies une partie du cours (-1 intelligence)."
@@ -247,7 +249,7 @@ func _on_valider_semaine() -> void:
 			message = "Tu as de nouveau de l'argent : le job n'est plus obligatoire."
 			player.mental_health += 2
 
-	player.mental_health = clampi(player.mental_health, 0, ActionCard.STAT_MAX)
+	player.mental_health = clampi(player.mental_health, 0, 10)
 	_rafraichir_effets()
 	_prendre_photo()
 	joueur_modifie.emit(player)
@@ -270,7 +272,7 @@ const STATS_JOUEUR: Array[StringName] = [
 ]
 
 ## « run-down » : -1 sur chaque caractéristique modifiée par la carte
-const MALUS_RUN_DOWN: int = 1
+const MALUS_RUN_DOWN: int = ActionCard.MALUS_RUN_DOWN
 
 # Les caractéristiques sont recalculées à chaque pose / retrait : on repart de la photo du début de
 # semaine et on rejoue les cartes posées dans l'ordre. Retirer toutes les cartes remet donc exactement
@@ -301,7 +303,7 @@ func _appliquer_effets_a_la_pose(avant: Dictionary) -> Dictionary:
 		var voulu: int = delta
 		if _a_effet(&"run-down"):
 			voulu -= MALUS_RUN_DOWN
-		var cible : int = clampi(avant[stat] + voulu, 0, ActionCard.STAT_MAX)
+		var cible : int = clampi(avant[stat] + voulu, 0, 10)
 		if cible != actuel:
 			supplements[stat] = cible - actuel
 			player.set(stat, cible)
@@ -309,7 +311,7 @@ func _appliquer_effets_a_la_pose(avant: Dictionary) -> Dictionary:
 	
 ## Game over si la santé mentale est tombée à 0 (vérifié à la validation de la semaine)
 func _verifier_game_over() -> void:
-	if not _partie_finie and GameResult.est_abandon(player):
+	if not _partie_finie and player.mental_health <= 0:
 		_terminer_partie()
 
 ## Vrai dès que la partie est finie (la scène de fin est en cours de chargement)
