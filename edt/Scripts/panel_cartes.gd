@@ -20,6 +20,12 @@ var CARD_PATHS: Array[String] = [
 	"res://cards/Data/repas.tres",
 	"res://cards/Data/courses_semaine.tres",
 	"res://cards/Data/rediger_cv.tres",
+	"res://cards/Data/boire_cafe.tres",
+	"res://cards/Data/aider_parents.tres",
+	"res://cards/Data/musique.tres",
+	"res://cards/Data/appeler_parents.tres",
+	"res://cards/Data/fumer.tres",
+	
 ]
 
 var _cartes_cheres_actives: bool = true
@@ -41,6 +47,7 @@ var manager: CardManager
 var player: Player
 var _partie_finie: bool = false
 var _carte_selectionnee: ActionCard = null  # carte en attente d'un clic sur la grille
+var _debut_addiction :bool = false
 
 var _cours_manques: int = 0           # cours manqués cette semaine (comptés par l'emploi du temps)
 var _intel_perdue_semaine: int = 0    # points d'intelligence réellement perdus cette semaine à cause d'eux
@@ -62,6 +69,9 @@ func _ready() -> void:
 	var carte_cv_depart: ActionCard = load("res://cards/Data/rediger_cv.tres")
 	carte_cv_depart.is_mandatory = false
 	carte_cv_depart.recurring = true
+	
+	var carte_fumer_depart: ActionCard = load("res://cards/Data/fumer.tres")
+	carte_fumer_depart.is_mandatory = false
 
 	var profile: StringName = &""
 	if player.role != null:
@@ -246,7 +256,9 @@ func _on_valider_semaine() -> void:
 			_effet_precartie(false)
 			message = "Tu as de nouveau de l'argent : le job n'est plus obligatoire."
 			player.mental_health += 2
-
+	if _debut_addiction :
+		var carte_fumer : ActionCard = load("res://cards/Data/fumer.tres")
+		carte_fumer.is_mandatory = true
 	player.mental_health = clampi(player.mental_health, 0, ActionCard.STAT_MAX)
 	_rafraichir_effets()
 	_prendre_photo()
@@ -410,6 +422,8 @@ func valider_placement(card: ActionCard) -> Dictionary:
 	if card.id == "rediger_cv":
 		_cv_cree = true
 		card.recurring = false
+	if card.id == "fumer":
+		_debut_addiction = true
 	return appliques
 
 ## Retire une carte posée : ses effets sont annulés et elle redevient disponible
@@ -419,6 +433,8 @@ func retirer_carte(card: ActionCard, appliques: Dictionary) -> void:
 	if card.id == "rediger_cv":
 		_cv_cree = false
 		card.recurring = true
+	if card.id == "fumer":
+		_debut_addiction = false
 	if appliques.is_empty():
 		return  # carte posée sans effet (2e sieste de la semaine) : rien à retirer
 	manager.unplace_card(card, player, {})  # les effets sont recalculés juste après

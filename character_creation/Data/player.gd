@@ -56,7 +56,7 @@ func refresh_effects()->void:
 	_set_effect(buffs, &"disciplined", discipline > 7)
 	_set_effect(buffs, &"motivated", motivation > 7)
 	_set_effect(buffs, &"resilient", endurance > 7)
-	_set_effect(buffs, &"quick-witted", intelligence > 8)
+	_set_effect(buffs, &"quick-witted", intelligence > 7)
 	
 	# Debuffs
 	_set_effect(debuffs, &"undisciplined", discipline < 4)

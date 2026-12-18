@@ -20,8 +20,6 @@ const MAX_STAT := 10
 @export var base_money: int = 0
 @export var starting_points: int = 5
 
-@export_group("Cards")
-@export var cards : Array[ActionCard] = []
 
 ## Returns a fresh dictionary of starting stats for this role
 func get_base_stats()->Dictionary[StringName, int]:

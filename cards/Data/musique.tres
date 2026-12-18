@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ActionCard" format=3 uid="uid://dqo7ys2s43ot8"]
+
+[ext_resource type="Script" uid="uid://c37mgy6b0bscs" path="res://cards/Logic/action_card.gd" id="1_qwa2t"]
+
+[resource]
+script = ExtResource("1_qwa2t")
+id = &"musique"
+title = "Écouter de la musique"
+description = "Profite de ta soirée pour écouter ta musique préférée."
+beginnig = 20
+duration_hours = 3
+max_per_week = 2
+effect_mental_health = 1
+effect_motivation = 1
+metadata/_custom_type_script = "uid://c37mgy6b0bscs"
