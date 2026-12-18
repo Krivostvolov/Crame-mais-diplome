@@ -25,7 +25,7 @@ var CARD_PATHS: Array[String] = [
 	"res://cards/Data/musique.tres",
 	"res://cards/Data/appeler_parents.tres",
 	"res://cards/Data/fumer.tres",
-	
+
 ]
 
 var _cartes_cheres_actives: bool = true
@@ -35,11 +35,11 @@ const CARTES_CHERES: Array[String] = [
 ]
 
 const FIN_SCENE := "res://end_screen/end_screen.tscn"
-const PLAYER_PATH := "user://created_player.tres"
+const PLAYER_PATH := "res://character_creation/Data/out/created_player.tres"
 const LOYER: int = 60
 const FATIGUE_SEMAINE: int = 1  # chaque nouvelle semaine : -1 santé mentale (stress, fatigue)
 var _revisions_min: int = 2  # moins de révisions dans la semaine : -1 intelligence (on oublie)
-const COURS_PAR_POINT: int = 2  # 2 cours manqués dans la semaine = -1 point d'intelligence
+const COURS_PAR_POINT: int = 1  # 1 cours manqués dans la semaine = -1 point d'intelligence
 const STATS_EPUISE: Array[StringName] = [&"mental_health", &"intelligence", &"endurance", &"discipline", &"motivation"]
 
 var card_view_scene: PackedScene = preload("res://cards/CardView.tscn")
@@ -47,7 +47,6 @@ var manager: CardManager
 var player: Player
 var _partie_finie: bool = false
 var _carte_selectionnee: ActionCard = null  # carte en attente d'un clic sur la grille
-var _debut_addiction :bool = false
 
 var _cours_manques: int = 0           # cours manqués cette semaine (comptés par l'emploi du temps)
 var _intel_perdue_semaine: int = 0    # points d'intelligence réellement perdus cette semaine à cause d'eux
@@ -69,9 +68,6 @@ func _ready() -> void:
 	var carte_cv_depart: ActionCard = load("res://cards/Data/rediger_cv.tres")
 	carte_cv_depart.is_mandatory = false
 	carte_cv_depart.recurring = true
-	
-	var carte_fumer_depart: ActionCard = load("res://cards/Data/fumer.tres")
-	carte_fumer_depart.is_mandatory = false
 
 	var profile: StringName = &""
 	if player.role != null:
@@ -200,6 +196,8 @@ func nouvelle_semaine() -> void:
 func _appliquer_oubli() -> String:
 	if manager.get_placed_count(&"reviser") >= _revisions_min or player.intelligence <= 0:
 		return ""
+	if player.intelligence == 10:
+		return "Tu penses être trop intelligent pour réviser ? (-1 intelligence)."
 	player.intelligence -= 1
 	joueur_modifie.emit(player)
 	return "Pas assez de révisions : tu oublies une partie du cours (-1 intelligence)."
@@ -259,7 +257,7 @@ func _on_valider_semaine() -> void:
 	if _debut_addiction :
 		var carte_fumer : ActionCard = load("res://cards/Data/fumer.tres")
 		carte_fumer.is_mandatory = true
-	player.mental_health = clampi(player.mental_health, 0, ActionCard.STAT_MAX)
+	player.mental_health = clampi(player.mental_health, 0, 10)
 	_rafraichir_effets()
 	_prendre_photo()
 	joueur_modifie.emit(player)
@@ -313,7 +311,7 @@ func _appliquer_effets_a_la_pose(avant: Dictionary) -> Dictionary:
 		var voulu: int = delta
 		if _a_effet(&"run-down"):
 			voulu -= MALUS_RUN_DOWN
-		var cible : int = clampi(avant[stat] + voulu, 0, ActionCard.STAT_MAX)
+		var cible : int = clampi(avant[stat] + voulu, 0, 10)
 		if cible != actuel:
 			supplements[stat] = cible - actuel
 			player.set(stat, cible)
@@ -321,7 +319,7 @@ func _appliquer_effets_a_la_pose(avant: Dictionary) -> Dictionary:
 	
 ## Game over si la santé mentale est tombée à 0 (vérifié à la validation de la semaine)
 func _verifier_game_over() -> void:
-	if not _partie_finie and GameResult.est_abandon(player):
+	if not _partie_finie and player.mental_health <= 0:
 		_terminer_partie()
 
 ## Vrai dès que la partie est finie (la scène de fin est en cours de chargement)

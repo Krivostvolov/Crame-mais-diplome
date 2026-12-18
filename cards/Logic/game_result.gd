@@ -8,10 +8,6 @@ const SEUIL_SEREIN: int = 6    # santé mentale minimale pour finir "serein"
 ## Dernier résultat calculé, lu par l'écran de fin (end_screen/end_screen.tscn)
 static var dernier_resultat: Dictionary = {}
 
-## Fin immédiate : la santé mentale est tombée à 0
-static func est_abandon(joueur: Player) -> bool:
-	return joueur.mental_health <= 0
-
 static func calculer_score(joueur: Player) -> int:
 	var bonus: int = joueur.endurance + joueur.discipline + joueur.motivation
 	return joueur.mental_health * 100 + joueur.intelligence * 100 + bonus * 10 + int(joueur.money / 10.0)
@@ -24,7 +20,7 @@ static func abandonner(joueur: Player) -> Dictionary:
 	dernier_resultat = {
 		"fin": "Abandon volontaire",
 		"message": "Tu as décidé d'arrêter ta partie avant la fin des cinq semaines.",
-		"score": calculer_score(joueur),
+		"score": 0,
 		"sante": joueur.mental_health,
 		"intelligence": joueur.intelligence,
 		"argent": joueur.money,
@@ -40,7 +36,7 @@ static func evaluer(joueur: Player) -> Dictionary:
 		profil = str(joueur.role.id)
 	var fin: String
 	var message: String
-	if est_abandon(joueur):
+	if joueur.mental_health <= 0:
 		fin = "Abandon pour santé mentale"
 		message = "Ta santé mentale est tombée à zéro : tu as décroché."
 	elif joueur.intelligence < SEUIL_REUSSITE:
