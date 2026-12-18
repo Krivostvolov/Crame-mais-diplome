@@ -49,13 +49,16 @@ func setup(c: ActionCard) -> void:
 	_title.text = card.title
 	_description.text = card.description
 	_effects.text = card.format_effects()
-	_button.text = "Placer"
 	tooltip_text = c.description
 
 	var style := StyleBoxFlat.new()
 	style.bg_color = couleur_pour(card)
 	add_theme_stylebox_override("panel", style)
+
 	utiliser_style_du_theme(_button)
+	_button.text = "Placer"
+	_button.theme_type_variation = &"BoutonObligatoire" if card.is_mandatory else &""
+
 	if _description != null:
 		_description.text = card.format_placement()
 
