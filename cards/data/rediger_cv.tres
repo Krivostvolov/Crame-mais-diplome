@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ActionCard" format=3 uid="uid://dmjfbqaolk12t"]
+
+[ext_resource type="Script" uid="uid://c37mgy6b0bscs" path="res://cards/logic/action_card.gd" id="1_card"]
+
+[resource]
+script = ExtResource("1_card")
+id = &"rediger_cv"
+title = "Rédiger un CV"
+description = "Il faut rédiger ton CV pour pouvoir travailler. Il devient obligatoire quand tu n'as plus d'argent."
+duration_hours = 4
+effect_discipline = 2
+effect_motivation = -1
+metadata/_custom_type_script = "uid://c37mgy6b0bscs"

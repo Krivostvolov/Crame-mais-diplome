@@ -87,7 +87,7 @@ Parmi les objectifs du cahier des charges, nous en avons retenu quatre :
 
 # Création de personnage
 
-La scène [character_creation.tscn](character_creation/UI/character_creation.tscn) est ouverte par le bouton « Commencer » du menu principal. Dans Godot, lancer le projet avec **F5**, choisir un rôle, puis répartir les points à l’aide des curseurs. La confirmation enregistre le personnage dans `user://created_player.tres`, hors du dépôt. Ce fichier sert de modèle aux autres scènes.
+La scène [character_creation.tscn](character_creation/ui/character_creation.tscn) est ouverte par le bouton « Commencer » du menu principal. Dans Godot, lancer le projet avec **F5**, choisir un rôle, puis répartir les points à l’aide des curseurs. La confirmation enregistre le personnage dans `user://created_player.tres`, hors du dépôt. Ce fichier sert de modèle aux autres scènes.
 
 ## Choix du rôle et répartition des points
 
@@ -103,7 +103,7 @@ Chaque cran ajouté coûte un point. Redescendre le curseur restitue le point in
 
 ## Effets et notifications
 
-[CharacterDraft](character_creation/Data/character_draft.gd) combine les effets initiaux du rôle et ceux débloqués par les caractéristiques, sans doublons. Les seuils s’appliquent aux valeurs affichées pendant la création.
+[CharacterDraft](character_creation/data/character_draft.gd) combine les effets initiaux du rôle et ceux débloqués par les caractéristiques, sans doublons. Les seuils s’appliquent aux valeurs affichées pendant la création.
 
 | Caractéristique | Bonus | Malus |
 |---|---|---|
@@ -126,16 +126,16 @@ Effet de chaque buff et débuff en partie :
 | `run-down` | Épuisé | Chaque semaine, les cinq caractéristiques baissent de 1, et chaque carte posée coûte 1 point de plus sur les caractéristiques qu'elle modifie. |
 | `quick-witted` | Vif d'esprit | Une seule séance de révision par semaine suffit (au lieu de deux). |
 
-La liste des effets actifs est visible dès le choix du rôle. Ensuite, lorsqu’un effet apparaît ou disparaît, une notification s’affiche à droite du portrait centré. Gagner un bonus ou perdre un malus affiche un message vert. Perdre un bonus ou gagner un malus affiche un message rouge. Les couleurs viennent des variantes `NotificationGood` et `NotificationBad` du [thème commun](Design/themes/theme_commun.tres).
+La liste des effets actifs est visible dès le choix du rôle. Ensuite, lorsqu’un effet apparaît ou disparaît, une notification s’affiche à droite du portrait centré. Gagner un bonus ou perdre un malus affiche un message vert. Perdre un bonus ou gagner un malus affiche un message rouge. Les couleurs viennent des variantes `NotificationGood` et `NotificationBad` du [thème commun](design/themes/theme_commun.tres).
 
 Chaque message remplace le précédent, clignote deux fois et relance le décompte. Le fondu commence 6 secondes après son apparition et dure une seconde.
 
 ## Configuration et sauvegarde
 
-- [PlayerRole](character_creation/Data/player_role.gd) définit le nom, le portrait, les valeurs de départ, et les effets initiaux. Pour proposer un nouveau rôle, créer une ressource `PlayerRole`, puis l’ajouter au tableau **Roles** de la scène dans l’inspecteur. Une carte réservée à un rôle indique son identifiant dans son champ `profile` (le champ `cards` du rôle n’est pas utilisé par le jeu).
-- [StatRow](character_creation/UI/stat_row.gd) transmet les mouvements de son curseur au brouillon. Celui-ci vérifie le budget et les limites, puis avertit l’interface via le signal `changed`.
-- À la confirmation, `CharacterDraft.finish()` verrouille la répartition et crée un [Player](character_creation/Data/player.gd) contenant le rôle, les cinq valeurs finales, l’argent et les identifiants des effets. La logique de jeu peut ensuite utiliser ces identifiants pour appliquer les effets.
-- [L’interface](character_creation/UI/character_creation.gd) enregistre une copie dans `user://created_player.tres`, en remplaçant le modèle précédent. Après une sauvegarde réussie, elle émet `character_created` sans argument et ouvre l'emploi du temps (`InterfaceEDT.tscn`).
+- [PlayerRole](character_creation/data/player_role.gd) définit le nom, le portrait, les valeurs de départ, et les effets initiaux. Pour proposer un nouveau rôle, créer une ressource `PlayerRole`, puis l’ajouter au tableau **Roles** de la scène dans l’inspecteur. Une carte réservée à un rôle indique son identifiant dans son champ `profile` (le champ `cards` du rôle n’est pas utilisé par le jeu).
+- [StatRow](character_creation/ui/stat_row.gd) transmet les mouvements de son curseur au brouillon. Celui-ci vérifie le budget et les limites, puis avertit l’interface via le signal `changed`.
+- À la confirmation, `CharacterDraft.finish()` verrouille la répartition et crée un [Player](character_creation/data/player.gd) contenant le rôle, les cinq valeurs finales, l’argent et les identifiants des effets. La logique de jeu peut ensuite utiliser ces identifiants pour appliquer les effets.
+- [L’interface](character_creation/ui/character_creation.gd) enregistre une copie dans `user://created_player.tres`, en remplaçant le modèle précédent. Après une sauvegarde réussie, elle émet `character_created` sans argument et ouvre l'emploi du temps (`interface_edt.tscn`).
 
 ## Utiliser le personnage dans une autre scène
 

@@ -18,7 +18,7 @@ install -d -m 755 "$PKG/DEBIAN" "$PKG/opt/$NOM" "$PKG/usr/bin" "$PKG/usr/share/a
 install -m 755 "$EXPORT_DIR/CrameMaisDiplome.x86_64" "$PKG/opt/$NOM/"
 install -m 644 "$EXPORT_DIR/CrameMaisDiplome.pck" "$PKG/opt/$NOM/"
 install -m 644 "$RACINE/LICENSE" "$RACINE/THIRD_PARTY_NOTICES.txt" "$PKG/opt/$NOM/"
-install -m 644 "$RACINE/Design/miniLogo.png" "$PKG/usr/share/pixmaps/$NOM.png"
+install -m 644 "$RACINE/design/mini_logo.png" "$PKG/usr/share/pixmaps/$NOM.png"
 
 cat > "$PKG/usr/bin/$NOM" <<'EOF'
 #!/bin/sh

@@ -14,7 +14,7 @@ config/name="Cramé mais Diplômé"
 run/main_scene="uid://d2jvrb1a735rp"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="uid://cef0hk6ynenbq"
-config/windows_native_icon="res://Design/crame_mais_diplome.ico"
+config/windows_native_icon="res://design/crame_mais_diplome.ico"
 
 [autoload]
 

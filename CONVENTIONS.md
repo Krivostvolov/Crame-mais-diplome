@@ -4,7 +4,7 @@ Ces conventions sont celles suivies dans le code du projet. Elles sont rédigée
 
 ## Nommage
 
-- **Fichiers et dossiers :** minuscules avec des tirets bas (`panel_cartes.gd`, `character_creation/`), sans accent ni espace. Exceptions, qui suivent l'usage de Godot : les scènes (`CardView.tscn`, `EmploieDuTemps.tscn`) et les scripts de classes de données (`EDTData.gd`) sont en PascalCase, les sous-dossiers de ressources ont une majuscule (`Data/`, `Logic/`, `UI/`, `Scenes/`, `Scripts/`, `Design/`), quelques images aussi (`Logo_big.png`), et les fichiers de documentation sont en majuscules (`README.md`, `LICENSE`).
+- **Fichiers et dossiers :** minuscules avec des tirets bas, sans accent ni espace, pour tout le code du jeu : scripts (`panel_cartes.gd`), scènes (`card_view.tscn`), ressources (`edt_data.tres`), images (`mini_logo.png`) et dossiers (`character_creation/`). Le fichier d'une classe porte son nom en minuscules avec des tirets bas (la classe `EDTData` est dans `edt_data.gd`). Exceptions : les documents à la racine et les `README.md` (en majuscules), les noms imposés par Godot (`project.godot`, `export_presets.cfg`), et les fichiers livrés des dossiers `releases/` et `installer/` (exécutables, archives, installateurs), qui gardent leur nom de livraison, dont le paquet Debian (`crame-mais-diplome_1.0_amd64.deb`).
 - **Classes (`class_name`) :** PascalCase (`ActionCard`, `CardManager`, `PlayerRole`).
 - **Variables, fonctions et signaux :** snake_case (`place_card`, `joueur_modifie`). Les fonctions et variables privées commencent par `_`.
 - **Constantes :** majuscules avec tirets bas (`MAX_WEEK`, `NB_CRENEAUX`).

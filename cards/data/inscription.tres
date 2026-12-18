@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ActionCard" format=3 uid="uid://dqv6pp1s1mddh"]
+
+[ext_resource type="Script" uid="uid://c37mgy6b0bscs" path="res://cards/logic/action_card.gd" id="1_card"]
+
+[resource]
+script = ExtResource("1_card")
+id = &"inscription"
+title = "Inscription"
+description = "Les démarches d'inscription sont obligatoires et stressantes en début d'année."
+is_mandatory = true
+duration_hours = 2
+recurring = false
+effect_mental_health = -2
+effect_endurance = -2
+metadata/_custom_type_script = "uid://c37mgy6b0bscs"

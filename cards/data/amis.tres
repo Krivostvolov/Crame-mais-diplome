@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ActionCard" format=3 uid="uid://mwsh6xonjfkv"]
+
+[ext_resource type="Script" uid="uid://c37mgy6b0bscs" path="res://cards/logic/action_card.gd" id="1_card"]
+
+[resource]
+script = ExtResource("1_card")
+id = &"amis"
+title = "Sortir entre amis"
+description = "Voir ses amis soulage le moral, mais ça coûte de l'argent et du temps d'étude."
+duration_hours = 6
+max_per_week = 2
+effect_mental_health = 2
+effect_discipline = -2
+effect_motivation = 2
+effect_money = -20
+metadata/_custom_type_script = "uid://c37mgy6b0bscs"

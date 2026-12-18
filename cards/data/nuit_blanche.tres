@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ActionCard" format=3 uid="uid://dkvuwdehvqdxi"]
+
+[ext_resource type="Script" uid="uid://c37mgy6b0bscs" path="res://cards/logic/action_card.gd" id="1_wakas"]
+
+[resource]
+script = ExtResource("1_wakas")
+id = &"nuit_blanche"
+title = "Nuit blanche"
+description = "Travailler la nuit rapporte de l'intelligence et de la motivation à court terme, mais le lendemain matin est perdu."
+beginnig = 24
+duration_hours = 2
+effect_intelligence = 4
+name_effect = "sieste"
+metadata/_custom_type_script = "uid://c37mgy6b0bscs"

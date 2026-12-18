@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://ot6omeu17j50"]
+
+[ext_resource type="Script" uid="uid://bfy7qvjb62mpo" path="res://character_creation/ui/character_creation.gd" id="1_36c1c"]
+[ext_resource type="Texture2D" uid="uid://vwd30vquldgd" path="res://icon.svg" id="1_fmm3y"]
+[ext_resource type="Theme" uid="uid://bx18p6aeshkao" path="res://design/themes/theme_commun.tres" id="1_g65ol"]
+[ext_resource type="Script" uid="uid://dlcehdx71qjd" path="res://character_creation/data/player_role.gd" id="2_hk65n"]
+[ext_resource type="Resource" uid="uid://cfwbtflmg0xcu" path="res://character_creation/data/etudiant_natif.tres" id="3_0mlfk"]
+[ext_resource type="Resource" uid="uid://cb0bo7muun57u" path="res://character_creation/data/etudiant_etranger.tres" id="4_0mlfk"]
+[ext_resource type="Resource" uid="uid://d3yv2bgu2scpc" path="res://character_creation/data/etudiant_resident.tres" id="5_xtxo8"]
+[ext_resource type="PackedScene" uid="uid://baxrll0xbymjm" path="res://edt/scenes/interface_edt.tscn" id="7_5wbmy"]
+[ext_resource type="Script" uid="uid://ubf0jpbt3hmc" path="res://character_creation/ui/points_counter.gd" id="8_rjtxf"]
+
+[node name="CharacterCreation" type="Control" unique_id=84887927]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_g65ol")
+script = ExtResource("1_36c1c")
+roles = Array[ExtResource("2_hk65n")]([ExtResource("3_0mlfk"), ExtResource("4_0mlfk"), ExtResource("5_xtxo8")])
+next_scene = ExtResource("7_5wbmy")
+
+[node name="BackGround" type="ColorRect" parent="." unique_id=155587909]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_g65ol")
+color = Color(1, 0.99215686, 0.96862745, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=395814806]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=752902065]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Margin/Content" unique_id=1415746371]
+layout_mode = 2
+text = "Création d'un personnage"
+horizontal_alignment = 1
+
+[node name="RoleSelector" type="OptionButton" parent="Margin/Content" unique_id=949912473]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="Margin/Content" unique_id=1361744994]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LeftSpace" type="Control" parent="Margin/Content/Header" unique_id=45487196]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Description" type="Label" parent="Margin/Content/Header/LeftSpace" unique_id=1110265002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"RoleDescription"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Portrait" type="TextureRect" parent="Margin/Content/Header" unique_id=190732656]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+texture = ExtResource("1_fmm3y")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RightSpace" type="Control" parent="Margin/Content/Header" unique_id=194576958]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NotifWindow" type="PanelContainer" parent="Margin/Content/Header/RightSpace" unique_id=1914770835]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="Notification" type="RichTextLabel" parent="Margin/Content/Header/RightSpace/NotifWindow" unique_id=1288664550]
+layout_mode = 2
+
+[node name="Role" type="Label" parent="Margin/Content" unique_id=1566449232]
+layout_mode = 2
+text = "Classe : XXXXX"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Summary" type="VBoxContainer" parent="Margin/Content" unique_id=332516196]
+layout_mode = 2
+
+[node name="Money" type="Label" parent="Margin/Content/Summary" unique_id=603389365]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Argent : 2000 €"
+horizontal_alignment = 1
+
+[node name="Points" type="RichTextLabel" parent="Margin/Content/Summary" unique_id=1656551017]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vous avez : x points"
+horizontal_alignment = 1
+script = ExtResource("8_rjtxf")
+
+[node name="StatsScroll" type="ScrollContainer" parent="Margin/Content" unique_id=236948483]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+scroll_hint_mode = 1
+
+[node name="Stats" type="VBoxContainer" parent="Margin/Content/StatsScroll" unique_id=2075568354]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Effects" type="Label" parent="Margin/Content" unique_id=874798452]
+layout_mode = 2
+text = "Effets actifs :"
+autowrap_mode = 3
+
+[node name="Confirm" type="Button" parent="Margin/Content" unique_id=488038736]
+layout_mode = 2
+text = "Créer le personnage"

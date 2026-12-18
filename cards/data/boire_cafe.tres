@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ActionCard" format=3 uid="uid://dqajyosbft6tv"]
+
+[ext_resource type="Script" uid="uid://c37mgy6b0bscs" path="res://cards/logic/action_card.gd" id="1_vtde5"]
+
+[resource]
+script = ExtResource("1_vtde5")
+id = &"cafe"
+title = "Pause café"
+description = "Profite de ta pause pour prendre un café et retrouver un peu d’énergie et discuter avec tes amis."
+beginnig = 9
+end_limit = 12
+duration_hours = 2
+max_per_week = 5
+effect_endurance = 2
+metadata/_custom_type_script = "uid://c37mgy6b0bscs"

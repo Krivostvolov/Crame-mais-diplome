@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cpiyh2r7mgean"]
+
+[ext_resource type="Script" uid="uid://bc114pq8bqd86" path="res://character_creation/ui/stat_row.gd" id="1_nh0ot"]
+[ext_resource type="Theme" uid="uid://bx18p6aeshkao" path="res://design/themes/theme_commun.tres" id="1_qksdc"]
+
+[node name="StatRow" type="VBoxContainer" unique_id=1380926722]
+theme = ExtResource("1_qksdc")
+script = ExtResource("1_nh0ot")
+
+[node name="StatHeader" type="HBoxContainer" parent="." unique_id=6675642]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StatName" type="Label" parent="StatHeader" unique_id=2147162192]
+layout_mode = 2
+text = "Santé mentale"
+
+[node name="StatIcon" type="TextureRect" parent="StatHeader" unique_id=774934329]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Controls" type="HBoxContainer" parent="." unique_id=2109722189]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Bar" type="HSlider" parent="Controls" unique_id=447392005]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Faites glisser le curseur pour modifier cette caractéristique. Chaque niveau coûte 1 point"
+max_value = 10.0
+value = 6.0
+
+[node name="minMarker" type="ColorRect" parent="Controls/Bar" unique_id=582854936]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(1, 0, 0, 1)
+
+[node name="Value" type="Label" parent="Controls" unique_id=1543888732]
+custom_minimum_size = Vector2(72, 36)
+layout_mode = 2
+text = "X/XX"
+horizontal_alignment = 1
+vertical_alignment = 1

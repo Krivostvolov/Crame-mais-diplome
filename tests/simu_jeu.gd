@@ -4,15 +4,15 @@ extends SceneTree
 ## Arguments après "--" : nombre de parties (500 par défaut), graine aléatoire (facultatif).
 
 const PLAYER_PATH := "user://created_player.tres"
-const SCENE_EDT := "res://edt/Scenes/InterfaceEDT.tscn"
-const SCENE_CREATION := "res://character_creation/UI/character_creation.tscn"
+const SCENE_EDT := "res://edt/scenes/interface_edt.tscn"
+const SCENE_CREATION := "res://character_creation/ui/character_creation.tscn"
 const SCENE_FIN := "res://end_screen/end_screen.tscn"
 const SCENE_MENU := "res://main_menu/main_menu.tscn"
 const RAPPORT := "/tmp/simu_rapport.txt"
 const ROLES: Array[String] = [
-	"res://character_creation/Data/etudiant_natif.tres",
-	"res://character_creation/Data/etudiant_etranger.tres",
-	"res://character_creation/Data/etudiant_resident.tres",
+	"res://character_creation/data/etudiant_natif.tres",
+	"res://character_creation/data/etudiant_etranger.tres",
+	"res://character_creation/data/etudiant_resident.tres",
 ]
 const METHODES_EDT: Array[String] = [
 	"_planifier", "_poser_carte", "_retirer_carte_posee", "_cours_du_jour",
@@ -72,9 +72,9 @@ func _initialize() -> void:
 
 func _tout_jouer(nb: int) -> void:
 	await process_frame
-	PlayerCls = load("res://character_creation/Data/player.gd")
-	GameResultCls = load("res://cards/Logic/game_result.gd")
-	CharacterDraftCls = load("res://character_creation/Data/character_draft.gd")
+	PlayerCls = load("res://character_creation/data/player.gd")
+	GameResultCls = load("res://cards/logic/game_result.gd")
+	CharacterDraftCls = load("res://character_creation/data/character_draft.gd")
 	if not _verifier_api():
 		_restaurer_perso()
 		quit(2)

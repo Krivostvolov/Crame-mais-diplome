@@ -19,16 +19,16 @@ Le fichier icon.svg est l'icône par défaut des projets Godot. Elle contient le
 
 Images générées par intelligence artificielle
 Les images suivantes ont été générées avec ChatGPT (OpenAI) à partir de consignes de l'équipe :
-- Design/Logo_big.png et Design/miniLogo.png (logos du jeu) ;
-- Design/crame_mais_diplome.ico (icône de l'application) ;
-- Design/portraits/etudiant_natif.png, etudiant_etranger.png et etudiant_resident.png (portraits des trois profils).
+- design/logo_big.png et design/mini_logo.png (logos du jeu) ;
+- design/crame_mais_diplome.ico (icône de l'application) ;
+- design/portraits/etudiant_natif.png, etudiant_etranger.png et etudiant_resident.png (portraits des trois profils).
 Les conditions d'utilisation d'OpenAI attribuent à l'utilisateur les droits sur les résultats générés, sous réserve du respect de ces conditions.
 
-Son de clic d'interface (audio/soundFX/ui_click.mp3)
+Son de clic d'interface (audio/sound_fx/ui_click.mp3)
 « Button Press » par DRAGON-STUDIO, obtenu sur Pixabay (https://pixabay.com/sound-effects/film-special-effects-button-press-382713/), publié sous la licence de contenu Pixabay : usage libre, y compris commercial, attribution non obligatoire.
 
 Musique du menu (audio/main_menu_music.mp3)
 « Arcade Drift » par kissan4, obtenue sur Pixabay (https://pixabay.com/music/video-games-arcade-drift-578099/), publiée sous la licence de contenu Pixabay : usage libre, y compris commercial, attribution non obligatoire. Le morceau est signalé « AI generated » sur Pixabay.
 
 Icône crayon du compteur de points
-Dessin vectoriel (SVG) écrit directement dans le code du jeu (character_creation/UI/points_counter.gd).
+Dessin vectoriel (SVG) écrit directement dans le code du jeu (character_creation/ui/points_counter.gd).

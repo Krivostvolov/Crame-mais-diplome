@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ActionCard" format=3 uid="uid://bgofexa5xsffg"]
+
+[ext_resource type="Script" uid="uid://c37mgy6b0bscs" path="res://cards/logic/action_card.gd" id="1_hd152"]
+
+[resource]
+script = ExtResource("1_hd152")
+id = &"aider_parents"
+title = "Aider tes parents"
+description = "Aides tes parents en leur traduisant les documents pour une démarche administrative."
+is_mandatory = true
+profile = &"etudiant_resident"
+beginnig = 20
+duration_hours = 4
+first_week = 2
+effect_mental_health = -2
+metadata/_custom_type_script = "uid://c37mgy6b0bscs"

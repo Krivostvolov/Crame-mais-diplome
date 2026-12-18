@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://d2jvrb1a735rp"]
 
-[ext_resource type="Theme" uid="uid://bx18p6aeshkao" path="res://Design/themes/theme_commun.tres" id="1_3shxk"]
+[ext_resource type="Theme" uid="uid://bx18p6aeshkao" path="res://design/themes/theme_commun.tres" id="1_3shxk"]
 [ext_resource type="Script" uid="uid://bkmj4gqhtnnwo" path="res://main_menu/main_menu.gd" id="1_oa53l"]
-[ext_resource type="PackedScene" uid="uid://ot6omeu17j50" path="res://character_creation/UI/character_creation.tscn" id="3_3f7m4"]
-[ext_resource type="AudioStream" uid="uid://dwn2sistx57nk" path="res://audio/soundFX/ui_click.mp3" id="4_6tl50"]
-[ext_resource type="Texture2D" uid="uid://b0v4bww0veu54" path="res://Design/Logo_big.png" id="5_3f7m4"]
+[ext_resource type="PackedScene" uid="uid://ot6omeu17j50" path="res://character_creation/ui/character_creation.tscn" id="3_3f7m4"]
+[ext_resource type="AudioStream" uid="uid://dwn2sistx57nk" path="res://audio/sound_fx/ui_click.mp3" id="4_6tl50"]
+[ext_resource type="Texture2D" uid="uid://b0v4bww0veu54" path="res://design/logo_big.png" id="5_3f7m4"]
 
 [node name="MainMenu" type="Control" unique_id=4749719]
 layout_mode = 3

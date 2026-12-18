@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://spuoxoxcynmd"]
 
 [ext_resource type="Script" uid="uid://b88tnst55a1vw" path="res://end_screen/end_screen.gd" id="1_end"]
-[ext_resource type="Theme" uid="uid://bx18p6aeshkao" path="res://Design/themes/theme_commun.tres" id="9_theme"]
+[ext_resource type="Theme" uid="uid://bx18p6aeshkao" path="res://design/themes/theme_commun.tres" id="9_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_fond"]
 bg_color = Color(0.98039216, 0.9607843, 0.9098039, 1)

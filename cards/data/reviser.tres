@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ActionCard" format=3 uid="uid://7yy60o8o16y4"]
+
+[ext_resource type="Script" uid="uid://c37mgy6b0bscs" path="res://cards/logic/action_card.gd" id="1_card"]
+
+[resource]
+script = ExtResource("1_card")
+id = &"reviser"
+title = "Réviser"
+description = "Réviser fait progresser l'intelligence et la discipline, mais fatigue : trop de révisions épuisent le moral. Il en faut au moins 2 par semaine, sinon tu oublies une partie du cours."
+end_limit = 28
+duration_hours = 6
+max_per_week = 5
+effect_mental_health = -2
+effect_intelligence = 2
+effect_endurance = -1
+effect_discipline = 2
+metadata/_custom_type_script = "uid://c37mgy6b0bscs"
