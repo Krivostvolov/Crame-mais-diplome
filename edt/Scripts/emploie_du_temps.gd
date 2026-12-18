@@ -257,21 +257,23 @@ func _planifier(action: ActionCard, jour: int, slot: int) -> Dictionary:
 	# Les cartes obligatoires encore à placer gardent leur place parmi les 6 cartes de la semaine
 	if not action.is_mandatory:
 		var places_gardees: int = 0
+
 		for obligatoire in card_panel.manager.get_pending_mandatory_cards():
 			places_gardees += card_panel.manager.get_remaining(obligatoire)
+
 		if _nb_cartes_posees() + places_gardees >= NB_CARTES_MAX:
-			refus["message"] = "Garde de la place : il te reste %d carte(s) obligatoire(s) à placer cette semaine." % places_gardees
+			refus["message"] = "Garde de la place pour les cartes obligatoires."
 			return refus
-				
-	var manque := _ce_qui_manque(action)
-	if manque != "":
-		refus["message"] = "Pas assez %s pour « %s »." % [manque, action.title]
-		return refus
-	
-	var trop := _ce_qui_depasse(action)
-	if not action.is_mandatory and trop != "":
-		refus["message"] = "Trop %s pour « %s »." % [trop, action.title]
-		return refus
+
+		var manque := _ce_qui_manque(action)
+
+		if manque != "":
+			refus["message"] = "Pas assez %s pour « %s »." % [manque, action.title]
+			return refus
+
+		if _gains_au_max(action):
+			refus["message"] = "Toutes les caractéristiques améliorées sont déjà au maximum."
+			return refus
 		
 	# Le clic doit tomber dans la plage horaire autorisée de la carte
 	if slot < action.beginnig or slot >= fin_max or fin_max - action.beginnig < duree:
@@ -323,22 +325,38 @@ func _planifier(action: ActionCard, jour: int, slot: int) -> Dictionary:
 
 ## Renvoie ce qui manque pour poser la carte ("" si tout va bien)
 func _ce_qui_manque(action: ActionCard) -> String:
-	var stat_id: StringName = action.get_missing_stat(card_panel.player)
-	if stat_id == &"" and action.name_effect == "sieste":
-		var sieste: ActionCard = load(SIESTE_PATH)
-		stat_id = sieste.get_missing_stat(card_panel.player)
+	var sieste: ActionCard = null
+
+	if action.name_effect == "sieste" and not card_panel.manager.is_card_placed(&"sieste"):
+		sieste = load(SIESTE_PATH)
+
+	var stat_id := action.get_missing_stat(card_panel.player, sieste)
+
 	if stat_id == &"":
 		return ""
+
 	var label: String = String(ActionCard.STAT_LABELS[stat_id]).to_lower()
+
 	return ("d'" if label[0] in "aeiouéè" else "de ") + label
 	
 ## Renvoie la stat qui dépasserait 10 si on posait la carte ("" si tout va bien)
-func _ce_qui_depasse(action: ActionCard) -> String:
+func _gains_au_max(action: ActionCard) -> bool:
+	if action.effect_money > 0:
+		return false
+
+	var effects := action.get_effects()
+	var has_gain := false
+
 	for id in Player.STAT_IDS:
-		if card_panel.player.get_stat(id) + action.get("effect_" + id) > 10:
-			var label: String = String(ActionCard.STAT_LABELS[id]).to_lower()
-			return ("d'" if label[0] in "aeiouéè" else "de ") + label
-	return ""
+		if effects[id] <= 0:
+			continue
+
+		has_gain = true
+
+		if card_panel.player.get_stat(id) < PlayerRole.MAX_STAT:
+			return false
+
+	return has_gain
 
 func _poser_carte(action: ActionCard, jour: int, slot: int) -> void:
 	var plan: Dictionary = _planifier(action, jour, slot)

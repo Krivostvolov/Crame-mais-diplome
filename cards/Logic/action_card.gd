@@ -75,15 +75,29 @@ func retirer_effets(target_player: Player, appliques: Dictionary) -> void:
 
 ## ou &"" si la pose est possible. Le calcul tient compte des buffs/debuffs (comme apply_to)
 ## et du malus « run-down », pour refléter la perte réelle.
-func get_missing_stat(target_player: Player) -> StringName:
-	var effects := get_effects()
+func get_missing_stat(target_player: Player, extra: ActionCard = null) -> StringName:
 	for stat_id in Player.STAT_IDS:
-		var amount: int = effects[stat_id]
-		if amount == 0:
-			continue
-		amount = _apply_modifiers(stat_id, amount, target_player)
-		if target_player.debuffs.has(&"run-down"):
-			amount -= MALUS_RUN_DOWN
+		var value := target_player.get_stat(stat_id)
+
+		for card: ActionCard in [self, extra]:
+			if card == null:
+				continue
+
+			var amount: int = card.get("effect_" + stat_id)
+
+			if amount == 0:
+				continue
+
+			amount = card._apply_modifiers(stat_id, amount, target_player)
+
+			if target_player.has_debuff(&"run-down"):
+				amount -= MALUS_RUN_DOWN
+
+			value = mini(value + amount, PlayerRole.MAX_STAT)
+
+			if value < 0:
+				return stat_id
+
 	return &""
 
 func _apply_modifiers(stat_id: StringName, amount: int, target_player: Player) -> int:
